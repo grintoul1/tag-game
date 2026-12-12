@@ -551,6 +551,11 @@ BattleScript_WaitMessage::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_PrintSavedMessage::
+	printsavedstring
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_MoveEffectSubstitute::
 	healthbarupdate BS_EFFECT_BATTLER
 	datahpupdate BS_EFFECT_BATTLER, ASSURANCE_IGNORE
@@ -1108,7 +1113,6 @@ BattleScript_PowerHerbActivation::
 BattleScript_TwoTurnMoveCharging::
 	waitmessage B_WAIT_TIME_LONG
 	twoturnmoveschargestringandanimation
-	setadditionaleffects @ only onChargeTurnOnly effects will work here
 	return
 
 BattleScript_TwoTurnMovesSecondTurnRet:
@@ -3122,12 +3126,16 @@ BattleScript_MoveEffectBurn::
 	destroyitempopup
 	goto BattleScript_UpdateEffectStatusIconRet
 
+BattleScript_FrostOrbActivates::
+	call BattleScript_ItemPopUpScripting
 BattleScript_MoveEffectFrostbite::
 	statusanimation BS_EFFECT_BATTLER
 	printfromtable gGotFrostbiteStringIds
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_UpdateEffectStatusIconRet
 
+BattleScript_IcyOrbActivates::
+	call BattleScript_ItemPopUpScripting
 BattleScript_MoveEffectFreeze::
 	statusanimation BS_EFFECT_BATTLER
 	printfromtable gGotFrozenStringIds

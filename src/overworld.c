@@ -395,6 +395,12 @@ void DoWhiteOut(void)
     HealPlayerParty();
     Overworld_ResetStateAfterWhiteOut();
     SetWarpDestinationToLastHealLocation();
+    if (GetSafariZoneFlag())
+    {
+        VarSet(VAR_SAFARI_WARP_STATE, SAFARI_WARP_WHITEOUT);
+        if (ShouldRetireFromSafariOnWhiteout())
+            SetSafariExitWarp();
+    }
     WarpIntoMap();
 }
 
@@ -403,10 +409,9 @@ void Overworld_ResetStateAfterFly(void)
     ResetInitialPlayerAvatarState();
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_CRUISE_MODE);
-    FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
+    ResetSafariZoneFlag();
 }
 
 void Overworld_ResetStateAfterTeleport(void)
@@ -414,10 +419,9 @@ void Overworld_ResetStateAfterTeleport(void)
     ResetInitialPlayerAvatarState();
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_CRUISE_MODE);
-    FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
+    ResetSafariZoneFlag();
     RunScriptImmediately(EventScript_ResetMrBriney);
 }
 
@@ -426,10 +430,9 @@ void Overworld_ResetStateAfterDigEscRope(void)
     ResetInitialPlayerAvatarState();
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_CRUISE_MODE);
-    FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
+    ResetSafariZoneFlag();
 }
 
 #if B_RESET_FLAGS_VARS_AFTER_WHITEOUT == TRUE
@@ -461,8 +464,7 @@ static void Overworld_ResetStateAfterWhiteOut(void)
     ResetInitialPlayerAvatarState();
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_CRUISE_MODE);
-    FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
+    VarSet(VAR_SAFARI_WARP_STATE, 0);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
     if (B_RESET_FLAGS_VARS_AFTER_WHITEOUT == TRUE)
@@ -479,8 +481,6 @@ static void Overworld_ResetStateAfterWhiteOut(void)
 
 static void UpdateMiscOverworldStates(void)
 {
-    FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
     ChooseAmbientCrySpecies();
     ResetCyclingRoadChallengeData();
     UpdateLocationHistoryForRoamer();
@@ -638,7 +638,7 @@ static void SetWarpData(struct WarpData *warp, s8 mapGroup, s8 mapNum, s8 warpId
     warp->y = y;
 }
 
-static bool32 IsDummyWarp(struct WarpData *warp)
+bool32 IsDummyWarp(struct WarpData *warp)
 {
     if (warp->mapGroup != (s8)MAP_GROUP(MAP_UNDEFINED))
         return FALSE;
@@ -711,6 +711,11 @@ void WarpIntoMap(void)
 void SetWarpDestination(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
 {
     SetWarpData(&sWarpDestination, mapGroup, mapNum, warpId, x, y);
+}
+
+void SetWarpDestinationFromWarpData(struct WarpData warp)
+{
+    sWarpDestination = warp;
 }
 
 void SetWarpDestinationToMapWarp(s8 mapGroup, s8 mapNum, s8 warpId)
@@ -1744,11 +1749,6 @@ void CleanupOverworldWindowsAndTilemaps(void)
     TRY_FREE_AND_SET_NULL(gOverworldTilemapBuffer_Bg1);
 }
 
-static void ResetSafariZoneFlag_(void)
-{
-    ResetSafariZoneFlag();
-}
-
 bool32 IsOverworldLinkActive(void)
 {
     if (gMain.callback1 == CB1_OverworldLink)
@@ -2037,7 +2037,7 @@ void CB2_NewGame(void)
 {
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
-    ResetSafariZoneFlag_();
+    ResetSafariZoneFlag();
     NewGameInitData();
     ResetInitialPlayerAvatarState();
     PlayTimeCounter_Start();
@@ -2066,15 +2066,19 @@ void CB2_WhiteOut(void)
     {
         FieldClearVBlankHBlankCallbacks();
         StopMapMusic();
-        ResetSafariZoneFlag_();
         DoWhiteOut();
         ResetInitialPlayerAvatarState();
         ScriptContext_Init();
         UnlockPlayerFieldControls();
         if (IsWhiteoutCutscene())
+        {
             gFieldCallback = FieldCB_RushInjuredPokemonToCenter;
+        }
         else
+        {
+            ResetSafariZoneFlag(); // needs to happen after cutscene if there is a cutscene
             gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+        }
         state = 0;
         SetFollowerNPCData(FNPC_DATA_SURF_BLOB, FNPC_SURF_BLOB_NONE);
         DoMapLoadLoop(&state);
@@ -2223,7 +2227,6 @@ void CB2_ContinueSavedGame(void)
 
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
-    ResetSafariZoneFlag_();
     if (gSaveFileStatus == SAVE_STATUS_ERROR)
         ResetWinStreaks();
 
@@ -4137,7 +4140,7 @@ static void Task_OvwldCredits_WaitFade(u8 taskId)
 #define LOCATION_MUSIC_NO_OVERRIDE MUS_DUMMY
 
 
-// Tracks re-checked up to and including HG
+// Tracks re-checked up to and including BW
 static const u16 sLocMusicOverrides_Petalburg[MUSIC_MODE_COUNT - 1] =
 {
     MUS_RB_CERULEAN, // DONE
@@ -4147,7 +4150,7 @@ static const u16 sLocMusicOverrides_Petalburg[MUSIC_MODE_COUNT - 1] =
     MUS_OREBURGH_CITY, // DONE
     MUS_HG_GOLDENROD, // DONE
     MUS_UNOVA_ANVILLE_TOWN, // DONE
-    MUS_PMD_WIGGLYTUFFS_GUILD, // TODO
+    MUS_PMD_WIGGLYTUFFS_GUILD, // DONE
     MUS_AGATE_VILLAGE, // TODO
 };
 
@@ -4160,7 +4163,7 @@ static const u16 sLocMusicOverrides_Oldale[MUSIC_MODE_COUNT - 1] =
     MUS_DP_SANDGEM_NIGHT, // DONE
     MUS_HG_CHERRYGROVE, // DONE
     MUS_UNOVA_LACONUSA_TOWN, // DONE
-    MUS_PMD_AT_THE_END_OF_THE_DAY, // TODO
+    MUS_PMD_AT_THE_END_OF_THE_DAY, // DONE
     LOCATION_MUSIC_NO_OVERRIDE,
 };
 
@@ -4173,7 +4176,7 @@ static const u16 sLocMusicOverrides_Gym[MUSIC_MODE_COUNT - 1] =
     MUS_DP_GYM, // DONE
     MUS_HG_GYM, // DONE
     MUS_UNOVA_GYM, // DONE
-    MUS_PMD_TEMPORAL_TOWER, // TODO
+    MUS_PMD_TEMPORAL_TOWER, // DONE
     MUS_COLOSSEUM_TRETRE, // TODO
 };
 
@@ -4183,10 +4186,10 @@ static const u16 sLocMusicOverrides_Surf[MUSIC_MODE_COUNT - 1] =
     MUS_GS_SURFING, // DONE
     MUS_RG_SURF, // DONE
     LOCATION_MUSIC_NO_OVERRIDE, // RSE
-    MUS_DP_SURF, // DONE
+    MUS_DP_SURF, // TODO
     MUS_HG_SURF, // DONE
     MUS_BW_SURF, // DONE
-    MUS_PMD_THROUGH_THE_SEA_OF_TIME, // TODO
+    MUS_PMD_THROUGH_THE_SEA_OF_TIME, // DONE
     LOCATION_MUSIC_NO_OVERRIDE,
 };
 
@@ -4212,7 +4215,7 @@ static const u16 sLocMusicOverrides_LilycoveMuseum[MUSIC_MODE_COUNT - 1] =
     MUS_FLOAROMA_TOWN, // DONE
     MUS_CIANWOOD_CITY, // DONE
     MUS_FLOCCESY_TOWN, // DONE
-    MUS_PMD_A_WISH_FOR_PEACE, // TODO
+    MUS_PMD_A_WISH_FOR_PEACE, // DONE
     LOCATION_MUSIC_NO_OVERRIDE,
 };
 
@@ -4223,7 +4226,7 @@ static const u16 sLocMusicOverrides_Route101[MUSIC_MODE_COUNT - 1] =
     MUS_RG_ROUTE1, // DONE
     LOCATION_MUSIC_NO_OVERRIDE, // RSE
     MUS_DP_ROUTE_201, // DONE
-    MUS_HG_ROUTE29, // TODO
+    MUS_HG_ROUTE29, // DONE
     MUS_UNOVA_ROUTE_1, // DONE
     MUS_PMD_JOB_CLEAR, // DONE
     LOCATION_MUSIC_NO_OVERRIDE,
@@ -4235,7 +4238,7 @@ static const u16 sLocMusicOverrides_Route122[MUSIC_MODE_COUNT - 1] =
     MUS_GS_38, // DONE
     MUS_RG_SEVII_ROUTE, // DONE
     LOCATION_MUSIC_NO_OVERRIDE, // RSE
-    MUS_SINNOH_ROUTE_213, // DONE
+    MUS_SINNOH_ROUTE_213, // TODO
     MUS_HG_ROUTE38, // DONE
     MUS_UNOVA_ROUTE_22, // DONE
     MUS_PMD_CRAGGY_COAST, // DONE
@@ -4250,8 +4253,8 @@ static const u16 sLocMusicOverrides_OceanicMuseum[MUSIC_MODE_COUNT - 1] =
     LOCATION_MUSIC_NO_OVERRIDE, // RSE
     MUS_FLOAROMA_TOWN, // COVERED
     MUS_CIANWOOD_CITY, // DONE
-    MUS_FLOCCESY_TOWN, // DONE
-    MUS_PMD_A_WISH_FOR_PEACE, // TODO
+    MUS_FLOCCESY_TOWN, // COVERED
+    MUS_PMD_A_WISH_FOR_PEACE, // COVERED
     LOCATION_MUSIC_NO_OVERRIDE,
 };
 
@@ -4274,7 +4277,7 @@ static const u16 sLocMusicOverrides_Fortree[MUSIC_MODE_COUNT - 1] =
     MUS_GS_AZALEA, // DONE
     MUS_RG_CELADON, // DONE
     LOCATION_MUSIC_NO_OVERRIDE, // RSE
-    MUS_ETERNA_CITY, // DONE
+    MUS_ETERNA_CITY, // TODO
     MUS_AZALEA_TOWN, // DONE
     MUS_UNOVA_ASPERTIA_CITY, // DONE
     MUS_PMD_ON_THE_BEACH_AT_DUSK, // DONE
@@ -4316,7 +4319,7 @@ static const u16 sLocMusicOverrides_Verdanturf[MUSIC_MODE_COUNT - 1] =
     MUS_JUBILIFE_VILLAGE, // DONE
     MUS_HG_PALLET, // DONE
     MUS_BW_ICIRRUS, // DONE
-    MUS_PMD_HEARTWARMING, // TODO
+    MUS_PMD_HEARTWARMING, // DONE
     MUS_COLOSSEUM_RELIC_STONE_SHRINE, // DONE
 };
 
@@ -4329,7 +4332,7 @@ static const u16 sLocMusicOverrides_Rustboro[MUSIC_MODE_COUNT - 1] =
     MUS_JUBILIFE_CITY, // DONE
     MUS_HG_VIOLET, // DONE
     MUS_UNOVA_HUMILAU_CITY, // DONE
-    MUS_PMD_TREASURE_TOWN, // TODO
+    MUS_PMD_TREASURE_TOWN, // DONE
     LOCATION_MUSIC_NO_OVERRIDE,
 };
 
@@ -4339,10 +4342,10 @@ static const u16 sLocMusicOverrides_PokeCenter[MUSIC_MODE_COUNT - 1] =
     MUS_GS_CENTER, // DONE
     MUS_RG_POKE_CENTER, // DONE
     LOCATION_MUSIC_NO_OVERRIDE, // RSE
-    MUS_DP_POKE_CENTER, // DONE
+    MUS_DP_POKE_CENTER, // TODO
     MUS_HG_POKE_CENTER, // DONE
     MUS_BW_POKE_CENTER, // DONE
-    MUS_PMD_SPINDAS_CAFE, // TODO
+    MUS_PMD_SPINDAS_CAFE, // DONE
     LOCATION_MUSIC_NO_OVERRIDE,
 };
 
@@ -4355,7 +4358,7 @@ static const u16 sLocMusicOverrides_Route104[MUSIC_MODE_COUNT - 1] =
     MUS_SINNOH_ROUTE_205, // DONE
     MUS_HG_ROUTE30, // DONE
     MUS_BW_ROUTE2_SUMMER, // DONE
-    MUS_PMD_DRENCHED_BLUFF, // TODO
+    MUS_PMD_DRENCHED_BLUFF, // DONE
     LOCATION_MUSIC_NO_OVERRIDE,
 };
 
@@ -4365,10 +4368,10 @@ static const u16 sLocMusicOverrides_Route110[MUSIC_MODE_COUNT - 1] =
     MUS_GS_36, // DONE
     MUS_RG_ROUTE11, // DONE
     LOCATION_MUSIC_NO_OVERRIDE, // RSE
-    MUS_SINNOH_ROUTE_210, // DONE
+    MUS_SINNOH_ROUTE_210, // TODO
     MUS_HG_ROUTE34, // DONE
     MUS_BW_ROUTE4_SUMMER, // DONE
-    MUS_PMD_APPLE_WOODS, // TODO
+    MUS_PMD_APPLE_WOODS, // DONE
     LOCATION_MUSIC_NO_OVERRIDE,
 };
 
@@ -4378,7 +4381,7 @@ static const u16 sLocMusicOverrides_Route119[MUSIC_MODE_COUNT - 1] =
     MUS_GS_38, // COVERED
     MUS_RG_ROUTE24, // DONE
     LOCATION_MUSIC_NO_OVERRIDE, // RSE
-    MUS_SINNOH_ROUTE_210, // DONE
+    MUS_SINNOH_ROUTE_210, // COVERED
     MUS_HG_ROUTE38, // DONE
     MUS_BW_ROUTE12_AUTUMN, // DONE
     MUS_PMD_SOUTHERN_JUNGLE, // TODO
@@ -4394,7 +4397,7 @@ static const u16 sLocMusicOverrides_Cycling[MUSIC_MODE_COUNT - 1] =
     MUS_BICYCLE, // DONE
     MUS_HG_CYCLING, // DONE
     MUS_BW_CYCLING, // DONE
-    MUS_PMD_DO_YOUR_BEST_AS_ALWAYS, // TODO
+    MUS_PMD_DO_YOUR_BEST_AS_ALWAYS, // DONE
     LOCATION_MUSIC_NO_OVERRIDE,
 };
 
@@ -4407,7 +4410,7 @@ static const u16 sLocMusicOverrides_PokeMart[MUSIC_MODE_COUNT - 1] =
     MUS_DP_POKE_MART, // DONE
     MUS_HG_POKE_MART, // DONE
     MUS_BW_POKE_MART, // DONE
-    MUS_PMD_KECLEONS_SHOP, // TODO
+    MUS_PMD_KECLEONS_SHOP, // DONE
     LOCATION_MUSIC_NO_OVERRIDE,
 };
 
@@ -4419,8 +4422,8 @@ static const u16 sLocMusicOverrides_Littleroot[MUSIC_MODE_COUNT - 1] =
     LOCATION_MUSIC_NO_OVERRIDE, // RSE
     MUS_TWINLEAF_TOWN, // DONE
     MUS_HG_NEWBARK, // DONE
-    MUS_BW_NUVEMA,
-    MUS_PMD_GOODNIGHT, // TODO
+    MUS_BW_NUVEMA, // DONE
+    MUS_PMD_ON_THE_BEACH_AT_DUSK, // DONE
     LOCATION_MUSIC_NO_OVERRIDE,
 };
 
@@ -4433,7 +4436,7 @@ static const u16 sLocMusicOverrides_MtChimney[MUSIC_MODE_COUNT - 1] =
     MUS_DP_STARK_MOUNTAIN, // DONE
     MUS_HG_ROCKET_TAKEOVER, // DONE
     MUS_BW_TROUBLE, // DONE
-    MUS_PMD_SPACIAL_CLIFFS, // TODO
+    MUS_PMD_SPACIAL_CLIFFS, // DONE
     MUS_COLOSSEUM_DARKUNDER, // TODO
 };
 
@@ -4443,10 +4446,10 @@ static const u16 sLocMusicOverrides_Lilycove[MUSIC_MODE_COUNT - 1] =
     MUS_GS_VERMILION, // DONE
     MUS_RG_VERMILLION, // DONE
     LOCATION_MUSIC_NO_OVERRIDE, // RSE
-    MUS_VEILSTONE_CITY, // DONE
+    MUS_VEILSTONE_CITY, // TODO
     MUS_HG_VERMILLION, // DONE
-    MUS_BW_DRIFTVEIL, // DONE
-    MUS_VEILSTONE_CITY, // DONE
+    MUS_BW_DRIFTVEIL, // TODO
+    MUS_VEILSTONE_CITY, // COVERED
     MUS_COLOSSEUM_PYRITE_TOWN, // DONE
 };
 
@@ -4472,7 +4475,7 @@ static const u16 sLocMusicOverrides_Underwater[MUSIC_MODE_COUNT - 1] =
     LOCATION_MUSIC_NO_OVERRIDE,
     LOCATION_MUSIC_NO_OVERRIDE,
     LOCATION_MUSIC_NO_OVERRIDE,
-    MUS_PMD_TEMPORAL_SPIRE,
+    MUS_PMD_TEMPORAL_SPIRE, // DONE
     MUS_PMD_TEMPORAL_SPIRE,
 };
 
@@ -4498,7 +4501,7 @@ static const u16 sLocMusicOverrides_FollowMe[MUSIC_MODE_COUNT - 1] =
     MUS_DP_FOLLOW_ME, // DONE
     MUS_HG_FOLLOW_ME_2, // DONE
     MUS_BW_FOLLOW_ME_2, // DONE
-    MUS_PMD_WIGGLYTUFFS_GUILD_REMIX, // TODO
+    MUS_PMD_WIGGLYTUFFS_GUILD_REMIX, // DONE
     LOCATION_MUSIC_NO_OVERRIDE,
 };
 
@@ -4510,8 +4513,8 @@ static const u16 sLocMusicOverrides_Dewford[MUSIC_MODE_COUNT - 1] =
     LOCATION_MUSIC_NO_OVERRIDE, // RSE
     MUS_DP_FIGHT_AREA_DAY, // DONE
     MUS_HG_VERMILLION, // COVERED
-    MUS_BW_DRIFTVEIL, // DONE
-    MUS_PMD_PELIPPER_ISLAND, // TODO
+    MUS_BW_DRIFTVEIL, // COVERED
+    MUS_PMD_PELIPPER_ISLAND, // DONE
     MUS_COLOSSEUM_WATERCITY, // TODO
 };
 
@@ -4521,10 +4524,10 @@ static const u16 sLocMusicOverrides_SafariZone[MUSIC_MODE_COUNT - 1] =
     MUS_GS_CONTEST, // DONE
     MUS_EVOLUTION, // DONE
     LOCATION_MUSIC_NO_OVERRIDE, // RSE
-    MUS_DP_UNDERGROUND, // DONE
+    MUS_DP_UNDERGROUND, // TODO
     MUS_HG_BUG_CATCHING_CONTEST, // DONE
     MUS_BW_TUBELINE_BRIDGE, // DONE
-    MUS_PMD_SKY_PEAK_FOREST, // TODO
+    MUS_PMD_SKY_PEAK_FOREST, // DONE
     LOCATION_MUSIC_NO_OVERRIDE,
 };
 
@@ -4547,10 +4550,10 @@ static const u16 sLocMusicOverrides_MtPyre[MUSIC_MODE_COUNT - 1] =
     MUS_GS_TOWER3, // DONE
     MUS_RG_POKE_TOWER, // DONE
     LOCATION_MUSIC_NO_OVERRIDE, // RSE
-    MUS_OLD_CHATEAU, // DONE
+    MUS_OLD_CHATEAU, // TODO
     MUS_HG_BELL_TOWER, // DONE
     MUS_BW_N_CASTLE, // DONE
-    MUS_PMD_HIDDEN_LAND, // TODO
+    MUS_PMD_HIDDEN_LAND, // DONE
     LOCATION_MUSIC_NO_OVERRIDE,
 };
 
@@ -4563,7 +4566,7 @@ static const u16 sLocMusicOverrides_Slateport[MUSIC_MODE_COUNT - 1] =
     MUS_DP_FIGHT_AREA_DAY, // DONE
     MUS_AZALEA_TOWN, // COVERED
     MUS_BW_CASTELIA, // DONE
-    MUS_PMD_SHAYMIN_VILLAGE, // TODO
+    MUS_PMD_SHAYMIN_VILLAGE, // DONE
     LOCATION_MUSIC_NO_OVERRIDE,
 };
 
@@ -4586,10 +4589,10 @@ static const u16 sLocMusicOverrides_School[MUSIC_MODE_COUNT - 1] =
     MUS_GS_MOM, // DONE
     MUS_RG_TEACHY_TV_MENU,
     LOCATION_MUSIC_NO_OVERRIDE, // RSE
-    MUS_DP_FOLLOW_ME, // DONE
+    MUS_DP_FOLLOW_ME, // COVERED
     MUS_HG_FOLLOW_ME_2, // COVERED
-    MUS_BW_FOLLOW_ME_2, // DONE
-    MUS_PMD_WIGGLYTUFFS_GUILD_REMIX,
+    MUS_BW_FOLLOW_ME_2, // COVERED
+    MUS_PMD_WIGGLYTUFFS_GUILD_REMIX, // COVERED
     LOCATION_MUSIC_NO_OVERRIDE,
 };
 
@@ -4599,10 +4602,10 @@ static const u16 sLocMusicOverrides_SealedChamber[MUSIC_MODE_COUNT - 1] =
     MUS_GS_TOWER1, // DONE
     MUS_RG_POKE_TOWER, // DONE
     LOCATION_MUSIC_NO_OVERRIDE, // RSE
-    MUS_OLD_CHATEAU, // DONE
+    MUS_OLD_CHATEAU, // COVERED
     MUS_HG_SPROUT_TOWER, // DONE
-    MUS_BW_N_CASTLE, // DONE
-    MUS_PMD_ILLUSION_STONE_CHAMBER, // TODO
+    MUS_BW_N_CASTLE, // COVERED
+    MUS_PMD_ILLUSION_STONE_CHAMBER, // DONE
     LOCATION_MUSIC_NO_OVERRIDE,
 };
 
@@ -4615,7 +4618,7 @@ static const u16 sLocMusicOverrides_AbnormalWeather[MUSIC_MODE_COUNT - 1] =
     MUS_PL_DISTORTION_WORLD, // DONE
     MUS_HG_ICE_PATH, // DONE
     MUS_BW_SAGE, // DONE
-    MUS_PMD_FAR_AMP_PLAINS, // TODO
+    MUS_PMD_FAR_AMP_PLAINS, // DONE
     MUS_COLOSSEUM_DUNGEON, // TODO
 };
 
@@ -4628,7 +4631,7 @@ static const u16 sLocMusicOverrides_WeatherGroudon[MUSIC_MODE_COUNT - 1] =
     MUS_PL_DISTORTION_WORLD, // COVERED
     MUS_HG_TEAM_ROCKET_HQ, // DONE
     MUS_BW_BLACK_CITY, // DONE
-    MUS_PMD_IN_THE_FUTURE, // TODO
+    MUS_PMD_IN_THE_FUTURE, // DONE
     MUS_COLOSSEUM_DUNGEON, // TODO
 };
 
@@ -4641,8 +4644,8 @@ static const u16 sLocMusicOverrides_Sootopolis[MUSIC_MODE_COUNT - 1] =
     MUS_SUNNYSHORE_CITY, // DONE
     MUS_HG_ROUTE47, // DONE
     MUS_BW_SKYARROW_BRIDGE, // DONE
-    MUS_PMD_ON_THE_BEACH_AT_DUSK,
-    LOCATION_MUSIC_NO_OVERRIDE,
+    MUS_PMD_GOODNIGHT, // DONE
+    MUS_PMD_GOODNIGHT, // DONE
 };
 
 static const u16 sLocMusicOverrides_EverGrande[MUSIC_MODE_COUNT - 1] =
@@ -4654,7 +4657,7 @@ static const u16 sLocMusicOverrides_EverGrande[MUSIC_MODE_COUNT - 1] =
     MUS_SINNOH_PKMN_LEAGUE_EXTERIOR, // DONE
     MUS_HG_POKEMON_LEAGUE, // DONE
     MUS_BW_POKEMON_LEAGUE, // DONE
-    MUS_PMD_ENDING_THEME, // DONE
+    MUS_PMD_ENDING_THEME, // COVERED
     MUS_COLOSSEUM_MT_BATTLE, // DONE
 };
 
@@ -4667,8 +4670,8 @@ static const u16 sLocMusicOverrides_EncounterBrendan[MUSIC_MODE_COUNT - 1] =
     MUS_DP_RIVAL, // DONE
     MUS_HG_ENCOUNTER_RIVAL, // DONE
     MUS_BW_BIANCA, // DONE
-    MUS_PMD_A_FUN_EXPLORATION, // TODO
-    LOCATION_MUSIC_NO_OVERRIDE,
+    MUS_PMD_A_FUN_EXPLORATION, // DONE
+    MUS_PMD_A_FUN_EXPLORATION, // DONE
 };
 
 static const u16 sLocMusicOverrides_EncounterMay[MUSIC_MODE_COUNT - 1] =
@@ -4677,11 +4680,11 @@ static const u16 sLocMusicOverrides_EncounterMay[MUSIC_MODE_COUNT - 1] =
     MUS_GS_RIVAL,
     MUS_RG_ENCOUNTER_RIVAL,
     LOCATION_MUSIC_NO_OVERRIDE, // RSE
-    MUS_DP_RIVAL, // DONE
+    MUS_DP_RIVAL, // COVERED
     MUS_HG_ENCOUNTER_RIVAL, // DONE
     MUS_BW_CHEREN, // DONE
-    MUS_PMD_TEAM_CHARMS_THEME, // TODO
-    LOCATION_MUSIC_NO_OVERRIDE,
+    MUS_PMD_TEAM_CHARMS_THEME, // DONE
+    MUS_PMD_TEAM_CHARMS_THEME, // DONE
 };
 
 static const u16 sLocMusicOverrides_EverGrandeInternal[MUSIC_MODE_COUNT - 1] =
@@ -4690,10 +4693,10 @@ static const u16 sLocMusicOverrides_EverGrandeInternal[MUSIC_MODE_COUNT - 1] =
     MUS_GS_INDIGO, // DONE
     MUS_RG_VICTORY_ROAD, // DONE
     MUS_VICTORY_ROAD,
-    MUS_DP_VICTORY_ROAD, // DONE
+    MUS_DP_VICTORY_ROAD, // COVERED
     MUS_HG_VICTORY_ROAD, // COVERED
     MUS_BW_VICTORY_ROAD, // DONE
-    MUS_PMD_ENDING_THEME, // DONE
+    MUS_PMD_ENDING_THEME, // COVERED
     MUS_COLOSSEUM_MT_BATTLE, // DONE
 };
 

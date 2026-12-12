@@ -154,6 +154,8 @@ extern const u8 BattleScript_MoveEffectSleep[];
 extern const u8 BattleScript_YawnMakesAsleep[];
 extern const u8 BattleScript_MoveEffectPoison[];
 extern const u8 BattleScript_FlameOrbActivates[];
+extern const u8 BattleScript_FrostOrbActivates[];
+extern const u8 BattleScript_IcyOrbActivates[];
 extern const u8 BattleScript_MoveEffectBurn[];
 extern const u8 BattleScript_MoveEffectFrostbite[];
 extern const u8 BattleScript_MoveEffectFreeze[];
@@ -622,6 +624,11 @@ extern const u8 BattleScript_Instruct[];
 extern const u8 BattleScript_StuffCheeks[];
 extern const u8 BattleScript_MoveEffectIonDeluge[];
 extern const u8 BattleScript_WaitMessage[];
+
+// Used for when a battler was already marked for controller execution.
+// It not possible not use PrepareStringBattleWithWait because the write would get out of synch
+extern const u8 BattleScript_PrintSavedMessage[];
+
 extern const u8 BattleScript_MoveEffectTeatime[];
 extern const u8 BattleScript_RestoreHpEffectBattler[];
 extern const u8 BattleScript_Purify[];

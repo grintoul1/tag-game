@@ -61,6 +61,7 @@ static u32 GetWindAbilityScore(enum BattlerId battlerAtk, enum BattlerId battler
 EWRAM_DATA const u8 *gAIScriptPtr = NULL;   // Still used in contests
 EWRAM_DATA AiScoreFunc sDynamicAiFunc = NULL;
 EWRAM_DATA AiSwitchFunc gDynamicAiSwitchFunc = NULL;
+EWRAM_DATA AiMonChoiceFunc gDynamicAiMonChoiceFunc = NULL;
 
 // const rom data
 static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
@@ -543,16 +544,16 @@ void AI_TrySwitchOrUseItem(enum BattlerId battler)
         {
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_SWITCH, 0);
             SetAIUsingGimmick(battler, NO_GIMMICK);
-            if (gBattleStruct->AI_monToSwitchIntoId[battler] == PARTY_MON_NONE)
+            if (gBattleStruct->AI_monToSwitchIntoId[battler] == PARTY_SLOT_NONE)
             {
-                enum PartyMon monToSwitchId = gAiLogicData->mostSuitableMonId[battler];
-                if (monToSwitchId == PARTY_MON_NONE)
+                enum PartySlot monToSwitchId = gAiLogicData->mostSuitableMonId[battler];
+                if (monToSwitchId == PARTY_SLOT_NONE)
                 {
                     GetActiveBattlerIds(battler, &battlerIn1, &battlerIn2);
 
                     for (s32 candidate = lastId - 1; candidate >= 0; candidate--)
                     {
-                        enum PartyMon partyCandidate = (enum PartyMon)candidate;
+                        enum PartySlot partyCandidate = (enum PartySlot)candidate;
 
                         if (!IsValidForBattle(&party[partyCandidate]))
                             continue;
@@ -566,7 +567,7 @@ void AI_TrySwitchOrUseItem(enum BattlerId battler)
                         break;
                     }
 
-                    if (monToSwitchId == PARTY_MON_NONE)
+                    if (monToSwitchId == PARTY_SLOT_NONE)
                     {
                         enum BattlerId battler1, battler2;
 
@@ -580,7 +581,7 @@ void AI_TrySwitchOrUseItem(enum BattlerId battler)
                             battler2 = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
                         }
 
-                        for (enum PartyMon candidate = PARTY_MON_0; candidate < lastId; candidate++)
+                        for (enum PartySlot candidate = PARTY_SLOT_0; candidate < lastId; candidate++)
                         {
                             if (IsValidForBattle(&gParties[GetBattlerTrainer(battler)][candidate])
                              && !IsPartyMonOnFieldOrChosenToSwitch(battler, candidate, battler1, battler2))
@@ -685,7 +686,7 @@ void Ai_InitPartyStruct(void)
         if (!TrainerHasParty(trainer))
             continue;
 
-        for (enum PartyMon monIndex = PARTY_MON_0; monIndex < PARTY_MON_NONE; monIndex++)
+        for (enum PartySlot monIndex = PARTY_SLOT_0; monIndex < PARTY_SLOT_NONE; monIndex++)
         {
             mon = &gParties[trainer][monIndex];
             if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE)
@@ -966,7 +967,7 @@ static u32 PpStallReduction(enum Move move, enum BattlerId battlerAtk, enum Batt
     ctx.weather = GetWeather();
     ctx.terrain = gFieldTimers.terrain;
     memcpy(&backupBattleMon, &gBattleMons[tempBattleMonIndex], sizeof(struct BattlePokemon));
-    for (enum PartyMon partyIndex = PARTY_MON_0; partyIndex < PARTY_MON_NONE; partyIndex++)
+    for (enum PartySlot partyIndex = PARTY_SLOT_0; partyIndex < PARTY_SLOT_NONE; partyIndex++)
     {
         u32 currentStallValue = gAiBattleData->playerStallMons[partyIndex];
         if (currentStallValue == 0 || GetMonData(&party[partyIndex], MON_DATA_HP) == 0)
@@ -2178,7 +2179,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         if (!hasPartner
           || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove)
           || (aiData->partnerMove != MOVE_NONE && IsBattleMoveStatus(aiData->partnerMove))
-          || gBattleStruct->monToSwitchIntoId[GetPartnerBattler(battlerAtk)] != PARTY_MON_NONE)
+          || gBattleStruct->monToSwitchIntoId[GetPartnerBattler(battlerAtk)] != PARTY_SLOT_NONE)
             ADJUST_SCORE(-20);
         break;
     case EFFECT_HELPING_HAND:
@@ -2186,7 +2187,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
           || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove)
           || aiData->abilities[GetPartnerBattler(battlerAtk)] == ABILITY_GOOD_AS_GOLD
           || (aiData->partnerMove != MOVE_NONE && IsBattleMoveStatus(aiData->partnerMove))
-          || gBattleStruct->monToSwitchIntoId[GetPartnerBattler(battlerAtk)] != PARTY_MON_NONE) //Partner is switching out.
+          || gBattleStruct->monToSwitchIntoId[GetPartnerBattler(battlerAtk)] != PARTY_SLOT_NONE) //Partner is switching out.
             ADJUST_SCORE(-20);
         break;
     case EFFECT_TRICK:
@@ -2616,7 +2617,9 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         if (gBattleMons[battlerDef].volatiles.yawn)
             ADJUST_SCORE(-10);
         else if ((aiData->holdEffects[battlerDef] == HOLD_EFFECT_FLAME_ORB && CanBeBurned(battlerDef, battlerDef, abilityDef))
-              || (aiData->holdEffects[battlerDef] == HOLD_EFFECT_TOXIC_ORB && CanBePoisoned(battlerDef, battlerDef, abilityDef, abilityDef)))
+              || (aiData->holdEffects[battlerDef] == HOLD_EFFECT_TOXIC_ORB && CanBePoisoned(battlerDef, battlerDef, abilityDef, abilityDef))
+              || (aiData->holdEffects[battlerDef] == HOLD_EFFECT_FROST_ORB && CanBeFrozen(battlerDef, battlerDef, abilityDef))
+              || (aiData->holdEffects[battlerDef] == HOLD_EFFECT_ICY_ORB && CanBeFrozen(battlerDef, battlerDef, abilityDef)))
             ADJUST_SCORE(-10);
         else if (!AI_CanPutToSleep(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
             ADJUST_SCORE(-10);
@@ -3010,7 +3013,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             ADJUST_SCORE(-10);
         break;
     case EFFECT_REVIVAL_BLESSING:
-        if (GetFirstFaintedPartyIndex(battlerAtk) == PARTY_MON_NONE)
+        if (GetFirstFaintedPartyIndex(battlerAtk) == PARTY_SLOT_NONE)
             ADJUST_SCORE(-10);
         else if (CanAIFaintTarget(battlerAtk, battlerDef, 0))
             ADJUST_SCORE(-10);
@@ -3108,7 +3111,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         // Don't use a status move if the mon is the last one in the party, has no good switchin, or is trapped
         else if (GetBattleMoveCategory(move) == DAMAGE_CATEGORY_STATUS
             && (CountUsablePartyMons(battlerAtk) < 1
-            || gAiLogicData->mostSuitableMonId[battlerAtk] == PARTY_MON_NONE
+            || gAiLogicData->mostSuitableMonId[battlerAtk] == PARTY_SLOT_NONE
             || IsBattlerTrapped(battlerDef, battlerAtk)))
             ADJUST_SCORE(-30);
     }
@@ -5233,6 +5236,20 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
                 ADJUST_SCORE(DECENT_EFFECT);
             }
             break;
+        case HOLD_EFFECT_FROST_ORB:
+            if (!ShouldFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk])
+             || (gBattleMons[battlerAtk].status1 & STATUS1_FROSTBITE))
+            {
+                ADJUST_SCORE(DECENT_EFFECT);
+            }
+            break;
+        case HOLD_EFFECT_ICY_ORB:
+            if (!ShouldFreezeOrFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk])
+             || (gBattleMons[battlerAtk].status1 & STATUS1_FROSTBITE))
+            {
+                ADJUST_SCORE(DECENT_EFFECT);
+            }
+            break;
         case HOLD_EFFECT_BLACK_SLUDGE:
             if (!IS_BATTLER_OF_TYPE(battlerDef, TYPE_POISON) && aiData->abilities[battlerDef] != ABILITY_MAGIC_GUARD)
                 ADJUST_SCORE(DECENT_EFFECT);
@@ -5273,6 +5290,14 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
                     break;
                 case HOLD_EFFECT_FLAME_ORB:
                     if (ShouldBurn(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
+                        ADJUST_SCORE(DECENT_EFFECT);
+                    break;
+                case HOLD_EFFECT_FROST_ORB:
+                    if (ShouldFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
+                        ADJUST_SCORE(DECENT_EFFECT);
+                    break;
+                case HOLD_EFFECT_ICY_ORB:
+                    if (ShouldFreezeOrFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
                         ADJUST_SCORE(DECENT_EFFECT);
                     break;
                 case HOLD_EFFECT_BLACK_SLUDGE:
@@ -5746,12 +5771,12 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_REVIVAL_BLESSING:
-        if (GetFirstFaintedPartyIndex(battlerAtk) != PARTY_MON_NONE)
+        if (GetFirstFaintedPartyIndex(battlerAtk) != PARTY_SLOT_NONE)
         {
             ADJUST_SCORE(DECENT_EFFECT);
             if (aiData->shouldSwitch & (1u << battlerAtk)) // Bad matchup
                 ADJUST_SCORE(WEAK_EFFECT);
-            if (aiData->mostSuitableMonId[battlerAtk] != PARTY_MON_NONE) // Good mon to send in after
+            if (aiData->mostSuitableMonId[battlerAtk] != PARTY_SLOT_NONE) // Good mon to send in after
                 ADJUST_SCORE(WEAK_EFFECT);
         }
         break;
@@ -5828,6 +5853,14 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
                     break;
                 case HOLD_EFFECT_FLAME_ORB:
                     if (ShouldBurn(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
+                        ADJUST_SCORE(DECENT_EFFECT);
+                    break;
+                case HOLD_EFFECT_FROST_ORB:
+                    if (ShouldFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
+                        ADJUST_SCORE(DECENT_EFFECT);
+                    break;
+                case HOLD_EFFECT_ICY_ORB:
+                    if (ShouldFreezeOrFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
                         ADJUST_SCORE(DECENT_EFFECT);
                     break;
                 case HOLD_EFFECT_BLACK_SLUDGE:
@@ -6143,7 +6176,10 @@ static s32 AI_CalcAdditionalEffectScore(enum BattlerId battlerAtk, enum BattlerI
                 {
                     if (ShouldCureStatus(battlerAtk, battlerDef, aiData))
                         ADJUST_SCORE(DECENT_EFFECT);
-                    else if (aiData->holdEffects[battlerDef] == HOLD_EFFECT_FLAME_ORB || aiData->holdEffects[battlerDef] == HOLD_EFFECT_TOXIC_ORB)
+                    else if (aiData->holdEffects[battlerDef] == HOLD_EFFECT_FLAME_ORB
+                          || aiData->holdEffects[battlerDef] == HOLD_EFFECT_TOXIC_ORB
+                          || aiData->holdEffects[battlerDef] == HOLD_EFFECT_FROST_ORB
+                          || aiData->holdEffects[battlerDef] == HOLD_EFFECT_ICY_ORB)
                         ADJUST_SCORE(WEAK_EFFECT);
                     else
                         ADJUST_SCORE(BAD_EFFECT);
@@ -6956,10 +6992,19 @@ void ScriptSetDynamicAiSwitchFunc(struct ScriptContext *ctx)
     gDynamicAiSwitchFunc = func;
 }
 
+void ScriptSetDynamicAiMonChoiceFunc(struct ScriptContext *ctx)
+{
+    Script_RequestEffects(SCREFF_V1);
+
+    AiMonChoiceFunc func = (AiMonChoiceFunc)ScriptReadWord(ctx);
+    gDynamicAiMonChoiceFunc = func;
+}
+
 void ResetDynamicAiFunctions(void)
 {
     sDynamicAiFunc = NULL;
     gDynamicAiSwitchFunc = NULL;
+    gDynamicAiMonChoiceFunc = NULL;
 }
 
 static s32 AI_PartnerTrainer(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
@@ -8510,8 +8555,11 @@ static s32 AI_PartnerTrainer(enum BattlerId battlerAtk, enum BattlerId battlerDe
                 break;
             case EFFECT_TAILWIND:
                 if (gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_TAILWIND
-                || PartnerMoveEffectIs(battlerAtkPartner, aiData->partnerMove, EFFECT_TAILWIND)
-                || (gFieldStatuses & STATUS_FIELD_TRICK_ROOM && gFieldTimers.trickRoomTimer == 1))
+                 || PartnerMoveEffectIs(battlerAtkPartner, aiData->partnerMove, EFFECT_TAILWIND)
+                 || (gFieldStatuses & STATUS_FIELD_TRICK_ROOM && gFieldTimers.trickRoomTimer > 1)
+                 || ((CanTargetFaintAi(battlerDef, battlerAtk)
+                 || CanTargetFaintAi(battlerDefPartner, battlerAtk))
+                 && !HasPartner(battlerAtk) && (CountUsablePartyMons(battlerAtk) == 0)))
                     ADJUST_AND_RETURN_SCORE(NO_DAMAGE_OR_FAILS);
                 break;
             case EFFECT_LUCKY_CHANT:
@@ -10675,7 +10723,7 @@ static s32 AI_PartnerTrainer(enum BattlerId battlerAtk, enum BattlerId battlerDe
             else if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_PARTNER) // Partner trainers only
             {
                 // If target has Fake out, it's target first turn but user is faster
-                if (HasMove(battlerDef, MOVE_FAKE_OUT) && gBattleStruct->battlerState[battlerDef].isFirstTurn
+                if ((HasMove(battlerDef, MOVE_FAKE_OUT) || HasMove(battlerDef, MOVE_ASTONISH)) && gBattleStruct->battlerState[battlerDef].isFirstTurn
                  && AI_WhoStrikesFirst(battlerAtk, battlerDef, MOVE_NONE, MOVE_NONE, DONT_CONSIDER_PRIORITY) == AI_IS_FASTER)
                 {
                     ADJUST_SCORE(BEST_DAMAGE_MOVE + FAST_KILL + 3); // +21; 1 above fast KO for partner
@@ -10690,9 +10738,15 @@ static s32 AI_PartnerTrainer(enum BattlerId battlerAtk, enum BattlerId battlerDe
                     ADJUST_SCORE(BEST_DAMAGE_MOVE + FAST_KILL + 3); // +21; 1 above fast KO for partner
                     break;
                 }
-                else
+                else if (CanIndexMoveFaintTarget(battlerAtk, battlerDef, gAiThinkingStruct->movesetIndex, AI_ATTACKING))
                 {
-                    ADJUST_SCORE(BEST_DAMAGE_MOVE + SLOW_KILL + 1); // +13; 1 below slow KO for partner
+                    ADJUST_SCORE(BEST_DAMAGE_MOVE + SLOW_KILL + 1); // +13; 1 below slow KO for partner for highest dmg fake out target
+                    break;
+                }
+                else if ((AI_GetDamage(battlerAtk, battlerDef, gAiThinkingStruct->movesetIndex, AI_ATTACKING, gAiLogicData)*1000)/(gBattleMons[battlerDef].hp)
+                        >= (AI_GetDamage(battlerAtk, GetPartnerBattler(battlerDef), gAiThinkingStruct->movesetIndex, AI_ATTACKING, gAiLogicData)*1000)/(gBattleMons[GetPartnerBattler(battlerDef)].hp))
+                {
+                    ADJUST_SCORE(BEST_DAMAGE_MOVE + SLOW_KILL + 1); // +13; 1 below slow KO for partner for highest dmg fake out target
                     break;
                 }
             }
@@ -10945,6 +10999,14 @@ static s32 AI_PartnerTrainer(enum BattlerId battlerAtk, enum BattlerId battlerDe
                     if (!ShouldBurn(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
                         ADJUST_SCORE(DECENT_EFFECT);
                     break;
+                case HOLD_EFFECT_FROST_ORB:
+                    if (!ShouldFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
+                        ADJUST_SCORE(DECENT_EFFECT);
+                    break;
+                case HOLD_EFFECT_ICY_ORB:
+                    if (!ShouldFreezeOrFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
+                        ADJUST_SCORE(DECENT_EFFECT);
+                    break;
                 case HOLD_EFFECT_BLACK_SLUDGE:
                     if (!IS_BATTLER_OF_TYPE(battlerDef, TYPE_POISON) && aiData->abilities[battlerDef] != ABILITY_MAGIC_GUARD)
                         ADJUST_SCORE(DECENT_EFFECT);
@@ -10995,6 +11057,14 @@ static s32 AI_PartnerTrainer(enum BattlerId battlerAtk, enum BattlerId battlerDe
                             break;
                         case HOLD_EFFECT_FLAME_ORB:
                             if (ShouldBurn(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
+                                ADJUST_SCORE(DECENT_EFFECT);
+                            break;
+                        case HOLD_EFFECT_FROST_ORB:
+                            if (ShouldFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
+                                ADJUST_SCORE(DECENT_EFFECT);
+                            break;
+                        case HOLD_EFFECT_ICY_ORB:
+                            if (ShouldFreezeOrFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
                                 ADJUST_SCORE(DECENT_EFFECT);
                             break;
                         case HOLD_EFFECT_BLACK_SLUDGE:
@@ -11878,6 +11948,14 @@ static s32 AI_PartnerTrainer(enum BattlerId battlerAtk, enum BattlerId battlerDe
                             if (ShouldBurn(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
                                 ADJUST_SCORE(DECENT_EFFECT);
                             break;
+                        case HOLD_EFFECT_FROST_ORB:
+                            if (ShouldFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
+                                ADJUST_SCORE(DECENT_EFFECT);
+                            break;
+                        case HOLD_EFFECT_ICY_ORB:
+                            if (ShouldFreezeOrFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
+                                ADJUST_SCORE(DECENT_EFFECT);
+                            break;
                         case HOLD_EFFECT_BLACK_SLUDGE:
                             if (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_POISON))
                                 ADJUST_SCORE(DECENT_EFFECT);
@@ -11937,7 +12015,7 @@ static s32 AI_TagOpponent(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
     enum BattlerId battlerAtkPartner = GetPartnerBattler(battlerAtk);
     enum Move UNUSED *moves = GetMovesArray(battlerAtk);
     enum Move UNUSED *atkPartnerMove = GetMovesArray(battlerAtkPartner);
-    u32 partnerEffect = GetMoveEffect(aiData->partnerMove);
+    u32 UNUSED partnerEffect = GetMoveEffect(aiData->partnerMove);
     u32 atkPartnerAbility = aiData->abilities[battlerAtkPartner];
     u32 atkPartnerHoldEffect = aiData->holdEffects[battlerAtkPartner];
     bool32 partnerProtecting = IsAllyProtectingFromMove(battlerAtk, move, aiData->partnerMove) && !MoveIgnoresProtect(move);
@@ -13812,8 +13890,11 @@ static s32 AI_TagOpponent(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
                 break;
             case EFFECT_TAILWIND:
                 if (gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_TAILWIND
-                || PartnerMoveEffectIs(battlerAtkPartner, aiData->partnerMove, EFFECT_TAILWIND)
-                || (gFieldStatuses & STATUS_FIELD_TRICK_ROOM && gFieldTimers.trickRoomTimer == 1))
+                 || PartnerMoveEffectIs(battlerAtkPartner, aiData->partnerMove, EFFECT_TAILWIND)
+                 || (gFieldStatuses & STATUS_FIELD_TRICK_ROOM && gFieldTimers.trickRoomTimer == 1)
+                 || ((CanTargetFaintAi(battlerDef, battlerAtk)
+                 || CanTargetFaintAi(battlerDefPartner, battlerAtk))
+                 && !HasPartner(battlerAtk) && (CountUsablePartyMons(battlerAtk) == 0)))
                     ADJUST_AND_RETURN_SCORE(NO_DAMAGE_OR_FAILS);
                 break;
             case EFFECT_LUCKY_CHANT:
@@ -14046,7 +14127,7 @@ static s32 AI_TagOpponent(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
     // AI_DoubleBattle
     {
         // check what effect partner is using
-        if (aiData->partnerMove != 0 && hasPartner)
+        /*if (aiData->partnerMove != 0 && hasPartner) TODO
         {
             // This catches weather, terrain, screens, etc
             //if (AreMovesEquivalent(battlerAtk, battlerAtkPartner, move, aiData->partnerMove))
@@ -14071,6 +14152,7 @@ static s32 AI_TagOpponent(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
                 break;
             }
         } // check partner move effect
+         */
 
         // Adjust for always crit moves
         if (MoveAlwaysCrits(aiData->partnerMove) && aiData->abilities[battlerAtk] == ABILITY_ANGER_POINT)
@@ -15853,6 +15935,14 @@ static s32 AI_TagOpponent(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
                     if (!ShouldBurn(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
                         ADJUST_SCORE(DECENT_EFFECT);
                     break;
+                case HOLD_EFFECT_FROST_ORB:
+                    if (!ShouldFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
+                        ADJUST_SCORE(DECENT_EFFECT);
+                    break;
+                case HOLD_EFFECT_ICY_ORB:
+                    if (!ShouldFreezeOrFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
+                        ADJUST_SCORE(DECENT_EFFECT);
+                    break;
                 case HOLD_EFFECT_BLACK_SLUDGE:
                     if (!IS_BATTLER_OF_TYPE(battlerDef, TYPE_POISON) && aiData->abilities[battlerDef] != ABILITY_MAGIC_GUARD)
                         ADJUST_SCORE(DECENT_EFFECT);
@@ -15903,6 +15993,14 @@ static s32 AI_TagOpponent(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
                             break;
                         case HOLD_EFFECT_FLAME_ORB:
                             if (ShouldBurn(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
+                                ADJUST_SCORE(DECENT_EFFECT);
+                            break;
+                        case HOLD_EFFECT_FROST_ORB:
+                            if (ShouldFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
+                                ADJUST_SCORE(DECENT_EFFECT);
+                            break;
+                        case HOLD_EFFECT_ICY_ORB:
+                            if (ShouldFreezeOrFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
                                 ADJUST_SCORE(DECENT_EFFECT);
                             break;
                         case HOLD_EFFECT_BLACK_SLUDGE:
@@ -16318,7 +16416,7 @@ static s32 AI_TagOpponent(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
                 else if (!(gFieldStatuses & STATUS_FIELD_TRICK_ROOM) && !hasPartner && (CountUsablePartyMons(battlerAtk) != 0))
                     ADJUST_SCORE(DECENT_EFFECT);   
                 // Don't unset it on last turn.
-                else if (gFieldStatuses & STATUS_FIELD_TRICK_ROOM && gFieldTimers.trickRoomTimer == 1 && ShouldClearFieldStatus(battlerAtk, STATUS_FIELD_TRICK_ROOM))
+                else if (gFieldStatuses & STATUS_FIELD_TRICK_ROOM && gFieldTimers.trickRoomTimer != 1 && ShouldClearFieldStatus(battlerAtk, STATUS_FIELD_TRICK_ROOM))
                     ADJUST_SCORE(PERFECT_EFFECT);
             }
             break;
@@ -16790,6 +16888,14 @@ static s32 AI_TagOpponent(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
                             break;
                         case HOLD_EFFECT_FLAME_ORB:
                             if (ShouldBurn(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
+                                ADJUST_SCORE(DECENT_EFFECT);
+                            break;
+                        case HOLD_EFFECT_FROST_ORB:
+                            if (ShouldFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
+                                ADJUST_SCORE(DECENT_EFFECT);
+                            break;
+                        case HOLD_EFFECT_ICY_ORB:
+                            if (ShouldFreezeOrFrostbite(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
                                 ADJUST_SCORE(DECENT_EFFECT);
                             break;
                         case HOLD_EFFECT_BLACK_SLUDGE:

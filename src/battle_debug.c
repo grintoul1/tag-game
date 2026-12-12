@@ -354,8 +354,8 @@ static const struct ListMenuItem sMainListItems[] =
     {COMPOUND_STRING("AI Info"),      LIST_ITEM_AI_INFO},
     {COMPOUND_STRING("AI Party"),     LIST_ITEM_AI_PARTY},
     {COMPOUND_STRING("Various"),      LIST_ITEM_VARIOUS},
-    {COMPOUND_STRING("Instant Win"),  LIST_ITEM_INSTANT_WIN},
-    {COMPOUND_STRING("Instant Loss"), LIST_ITEM_INSTANT_LOSE},
+    {COMPOUND_STRING("Lose Battle"),  LIST_ITEM_INSTANT_LOSE},
+    {COMPOUND_STRING("Win Battle"),   LIST_ITEM_INSTANT_WIN},
 };
 
 static const struct ListMenuItem sStatsListItems[] =
@@ -2269,6 +2269,8 @@ static const u8 *const sHoldEffectNames[HOLD_EFFECT_COUNT] =
     [HOLD_EFFECT_FOCUS_SASH]       = COMPOUND_STRING("Focus Sash"),
     [HOLD_EFFECT_FLAME_ORB]        = COMPOUND_STRING("Flame Orb"),
     [HOLD_EFFECT_TOXIC_ORB]        = COMPOUND_STRING("Toxic Orb"),
+    [HOLD_EFFECT_FROST_ORB]        = COMPOUND_STRING("Frost Orb"),
+    [HOLD_EFFECT_ICY_ORB]          = COMPOUND_STRING("Icy Orb"),
     [HOLD_EFFECT_STICKY_BARB]      = COMPOUND_STRING("Sticky Barb"),
     [HOLD_EFFECT_IRON_BALL]        = COMPOUND_STRING("Iron Ball"),
     [HOLD_EFFECT_BLACK_SLUDGE]     = COMPOUND_STRING("Black Sludge"),

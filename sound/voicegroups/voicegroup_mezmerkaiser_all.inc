@@ -1,130 +1,130 @@
-@ Combined group: slot 127 is the SF2 drum kit; slots 0..126 are melodic programs 0..126.
+
 voice_group mezmerkaiser_all
-	voice_keysplit voicegroup_mezmerkaiser_000_keysplit, keysplit_mezmerkaiser_000
-	voice_keysplit voicegroup_mezmerkaiser_001_keysplit, keysplit_mezmerkaiser_001
-	voice_keysplit voicegroup_mezmerkaiser_002_keysplit, keysplit_mezmerkaiser_002
-	voice_keysplit voicegroup_mezmerkaiser_003_keysplit, keysplit_mezmerkaiser_003
-	voice_keysplit voicegroup_mezmerkaiser_004_keysplit, keysplit_mezmerkaiser_004
-	voice_keysplit voicegroup_mezmerkaiser_005_keysplit, keysplit_mezmerkaiser_005
-	voice_keysplit voicegroup_mezmerkaiser_006_keysplit, keysplit_mezmerkaiser_006
+	voice_keysplit voicegroup_piano_keysplit, keysplit_piano
+	voice_directsound 60, 0, DirectSoundWaveData_mezmerkaiser_190_piano_2_0, 255, 0, 255, 127
+	voice_directsound 84, 0, DirectSoundWaveData_mezmerkaiser_173_e_piano, 255, 0, 255, 127
+	voice_directsound 60, 0, DirectSoundWaveData_mezmerkaiser_261_pb_honky_tonk_piano, 255, 0, 255, 127
+	voice_directsound 60, 0, DirectSoundWaveData_mezmerkaiser_075_e_piano_2, 255, 0, 255, 127
+	voice_directsound 60, 0, DirectSoundWaveData_mezmerkaiser_221_e_piano_3, 255, 0, 255, 127
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 6
 	voice_keysplit voicegroup_mezmerkaiser_007_keysplit, keysplit_mezmerkaiser_007
-	voice_keysplit voicegroup_mezmerkaiser_008_keysplit, keysplit_mezmerkaiser_008
-	voice_keysplit voicegroup_mezmerkaiser_009_keysplit, keysplit_mezmerkaiser_009
-	voice_keysplit voicegroup_mezmerkaiser_010_keysplit, keysplit_mezmerkaiser_010
-	voice_keysplit voicegroup_mezmerkaiser_011_keysplit, keysplit_mezmerkaiser_011
-	voice_keysplit voicegroup_mezmerkaiser_012_keysplit, keysplit_mezmerkaiser_012
-	voice_keysplit voicegroup_mezmerkaiser_013_keysplit, keysplit_mezmerkaiser_013
-	voice_keysplit voicegroup_mezmerkaiser_014_keysplit, keysplit_mezmerkaiser_014
-	voice_keysplit voicegroup_mezmerkaiser_015_keysplit, keysplit_mezmerkaiser_015
-	voice_keysplit voicegroup_mezmerkaiser_016_keysplit, keysplit_mezmerkaiser_016
-	voice_keysplit voicegroup_mezmerkaiser_017_keysplit, keysplit_mezmerkaiser_017
-	voice_keysplit voicegroup_mezmerkaiser_018_keysplit, keysplit_mezmerkaiser_018
-	voice_keysplit voicegroup_mezmerkaiser_019_keysplit, keysplit_mezmerkaiser_019
-	voice_keysplit voicegroup_mezmerkaiser_020_keysplit, keysplit_mezmerkaiser_020
-	voice_keysplit voicegroup_mezmerkaiser_021_keysplit, keysplit_mezmerkaiser_021
-	voice_keysplit voicegroup_mezmerkaiser_022_keysplit, keysplit_mezmerkaiser_022
-	voice_keysplit voicegroup_mezmerkaiser_023_keysplit, keysplit_mezmerkaiser_023
-	voice_keysplit voicegroup_mezmerkaiser_024_keysplit, keysplit_mezmerkaiser_024
-	voice_keysplit voicegroup_mezmerkaiser_025_keysplit, keysplit_mezmerkaiser_025
-	voice_keysplit voicegroup_mezmerkaiser_026_keysplit, keysplit_mezmerkaiser_026
-	voice_keysplit voicegroup_mezmerkaiser_027_keysplit, keysplit_mezmerkaiser_027
-	voice_keysplit voicegroup_mezmerkaiser_028_keysplit, keysplit_mezmerkaiser_028
-	voice_keysplit voicegroup_mezmerkaiser_029_keysplit, keysplit_mezmerkaiser_029
-	voice_keysplit voicegroup_mezmerkaiser_030_keysplit, keysplit_mezmerkaiser_030
-	voice_keysplit voicegroup_mezmerkaiser_031_keysplit, keysplit_mezmerkaiser_031
-	voice_keysplit voicegroup_mezmerkaiser_032_keysplit, keysplit_mezmerkaiser_032
-	voice_keysplit voicegroup_mezmerkaiser_033_keysplit, keysplit_mezmerkaiser_033
-	voice_keysplit voicegroup_mezmerkaiser_034_keysplit, keysplit_mezmerkaiser_034
-	voice_keysplit voicegroup_mezmerkaiser_035_keysplit, keysplit_mezmerkaiser_035
-	voice_keysplit voicegroup_mezmerkaiser_036_keysplit, keysplit_mezmerkaiser_036
-	voice_keysplit voicegroup_mezmerkaiser_037_keysplit, keysplit_mezmerkaiser_037
-	voice_keysplit voicegroup_mezmerkaiser_038_keysplit, keysplit_mezmerkaiser_038
-	voice_keysplit voicegroup_mezmerkaiser_039_keysplit, keysplit_mezmerkaiser_039
-	voice_keysplit voicegroup_mezmerkaiser_040_keysplit, keysplit_mezmerkaiser_040
-	voice_keysplit voicegroup_mezmerkaiser_041_keysplit, keysplit_mezmerkaiser_041
-	voice_keysplit voicegroup_mezmerkaiser_042_keysplit, keysplit_mezmerkaiser_042
-	voice_keysplit voicegroup_mezmerkaiser_043_keysplit, keysplit_mezmerkaiser_043
-	voice_keysplit voicegroup_mezmerkaiser_044_keysplit, keysplit_mezmerkaiser_044
-	voice_keysplit voicegroup_mezmerkaiser_045_keysplit, keysplit_mezmerkaiser_045
-	voice_keysplit voicegroup_mezmerkaiser_046_keysplit, keysplit_mezmerkaiser_046
-	voice_keysplit voicegroup_mezmerkaiser_047_keysplit, keysplit_mezmerkaiser_047
-	voice_keysplit voicegroup_mezmerkaiser_048_keysplit, keysplit_mezmerkaiser_048
-	voice_keysplit voicegroup_mezmerkaiser_049_keysplit, keysplit_mezmerkaiser_049
-	voice_keysplit voicegroup_mezmerkaiser_050_keysplit, keysplit_mezmerkaiser_050
-	voice_keysplit voicegroup_mezmerkaiser_051_keysplit, keysplit_mezmerkaiser_051
-	voice_keysplit voicegroup_mezmerkaiser_052_keysplit, keysplit_mezmerkaiser_052
-	voice_keysplit voicegroup_mezmerkaiser_053_keysplit, keysplit_mezmerkaiser_053
-	voice_keysplit voicegroup_mezmerkaiser_054_keysplit, keysplit_mezmerkaiser_054
-	voice_keysplit voicegroup_mezmerkaiser_055_keysplit, keysplit_mezmerkaiser_055
-	voice_keysplit voicegroup_mezmerkaiser_056_keysplit, keysplit_mezmerkaiser_056
-	voice_keysplit voicegroup_mezmerkaiser_057_keysplit, keysplit_mezmerkaiser_057
-	voice_keysplit voicegroup_mezmerkaiser_058_keysplit, keysplit_mezmerkaiser_058
-	voice_keysplit voicegroup_mezmerkaiser_059_keysplit, keysplit_mezmerkaiser_059
-	voice_keysplit voicegroup_mezmerkaiser_060_keysplit, keysplit_mezmerkaiser_060
-	voice_keysplit voicegroup_mezmerkaiser_061_keysplit, keysplit_mezmerkaiser_061
-	voice_keysplit voicegroup_mezmerkaiser_062_keysplit, keysplit_mezmerkaiser_062
-	voice_keysplit voicegroup_mezmerkaiser_063_keysplit, keysplit_mezmerkaiser_063
-	voice_keysplit voicegroup_mezmerkaiser_064_keysplit, keysplit_mezmerkaiser_064
-	voice_keysplit voicegroup_mezmerkaiser_065_keysplit, keysplit_mezmerkaiser_065
-	voice_keysplit voicegroup_mezmerkaiser_066_keysplit, keysplit_mezmerkaiser_066
-	voice_keysplit voicegroup_mezmerkaiser_067_keysplit, keysplit_mezmerkaiser_067
-	voice_keysplit voicegroup_mezmerkaiser_068_keysplit, keysplit_mezmerkaiser_068
-	voice_keysplit voicegroup_mezmerkaiser_069_keysplit, keysplit_mezmerkaiser_069
-	voice_keysplit voicegroup_mezmerkaiser_070_keysplit, keysplit_mezmerkaiser_070
-	voice_keysplit voicegroup_mezmerkaiser_071_keysplit, keysplit_mezmerkaiser_071
-	voice_keysplit voicegroup_mezmerkaiser_072_keysplit, keysplit_mezmerkaiser_072
-	voice_keysplit voicegroup_mezmerkaiser_073_keysplit, keysplit_mezmerkaiser_073
-	voice_keysplit voicegroup_mezmerkaiser_074_keysplit, keysplit_mezmerkaiser_074
-	voice_keysplit voicegroup_mezmerkaiser_075_keysplit, keysplit_mezmerkaiser_075
-	voice_keysplit voicegroup_mezmerkaiser_076_keysplit, keysplit_mezmerkaiser_076
-	voice_keysplit voicegroup_mezmerkaiser_077_keysplit, keysplit_mezmerkaiser_077
-	voice_keysplit voicegroup_mezmerkaiser_078_keysplit, keysplit_mezmerkaiser_078
-	voice_keysplit voicegroup_mezmerkaiser_079_keysplit, keysplit_mezmerkaiser_079
-	voice_keysplit voicegroup_mezmerkaiser_080_keysplit, keysplit_mezmerkaiser_080
-	voice_keysplit voicegroup_mezmerkaiser_081_keysplit, keysplit_mezmerkaiser_081
+	voice_keysplit voicegroup_pmd_celesta, KeySplitTableCelesta
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_glockenspiel, 255, 165, 51, 235
+	voice_keysplit voicegroup343, keysplit_hg_marimba    @ music box
+	voice_directsound 73, 0, DirectSoundWaveData_mezmerkaiser_232_pb_vibraphone, 255, 0, 255, 127
+	voice_directsound 84, 0, DirectSoundWaveData_mezmerkaiser_023_marimba, 255, 0, 255, 127
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_xylophone, 255, 235, 0, 204
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_tubular_bell, 255, 165, 90, 216
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 15
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_organ2, 255, 0, 255, 127
+	voice_directsound 72, 0, DirectSoundWaveData_mezmerkaiser_095_percussive_organ, 255, 0, 255, 127
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 18
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_church_organ3_low, 255, 76, 154, 188
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_church_organ3_high, 255, 76, 154, 188
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_accordion, 255, 0, 255, 165
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 22
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 23
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_nylon_str_guitar, 255, 249, 25, 76
+	voice_keysplit voicegroup348, keysplit_hg_nylon_guitar    @ martin guitar
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 26
+	voice_directsound 127, 64, DirectSoundWaveData_dp_clean_gt_c3_16, 255, 246, 0, 171
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 28
+	voice_directsound 60, 0, DirectSoundWaveData_mezmerkaiser_066_overdriven_guitar, 255, 0, 255, 127
+	voice_keysplit voicegroup349, keysplit_hg_distortion_guitar    @ distortion guitar 1
+	voice_keysplit voicegroup350, keysplit_hg_distortion_guitar    @ distortion guitar 2
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 32
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_fingered_bass, 255, 253, 0, 149
+	voice_directsound 70, 0, DirectSoundWaveData_mezmerkaiser_230_pb_picked_bass, 255, 0, 255, 127
+	voice_directsound 36, 0, DirectSoundWaveData_mezmerkaiser_073_fretless_bass, 255, 0, 255, 127
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_slap_bass, 255, 235, 128, 115
+	voice_directsound 48, 0, DirectSoundWaveData_mezmerkaiser_247_pb_slap_bass, 255, 0, 255, 127
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_synth_bass, 255, 252, 0, 115
+	voice_directsound 51, 0, DirectSoundWaveData_mezmerkaiser_081_synth_bass_2, 255, 0, 255, 127
+	voice_keysplit voicegroup356, keysplit_hg_violin    @ violin
+	voice_keysplit voicegroup_viola, KeySplitTableViola
+	voice_keysplit voicegroup357, keysplit_hg_trombone    @ cello
+	voice_directsound 55, 0, DirectSoundWaveData_mezmerkaiser_271_pb_contrabass, 255, 0, 255, 127
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 44
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_pizzicato_strings, 255, 63, 127, 127
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_harp, 255, 242, 51, 242
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 204, 193, 239
+	voice_keysplit voicegroup_strings_keysplit, keysplit_strings
+	voice_keysplit voicegroup_strings_keysplit, keysplit_strings @ Str ensemble 2 TODO
+	voice_directsound 48, 0, DirectSoundWaveData_mezmerkaiser_234_sample_0x57b0c8, 255, 0, 255, 127
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 51
+	voice_directsound 60, 0, DirectSoundWaveData_classical_choir_voice_ahhs, 255, 0, 255, 0
+	voice_directsound 60, 0, DirectSoundWaveData_mezmerkaiser_082_voice_oohs, 255, 0, 255, 127
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 54
+	voice_keysplit voicegroup369, keysplit_hg_orchestra_hit    @ orchestra hit
+	voice_keysplit voicegroup_trumpet_keysplit, keysplit_trumpet
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 57
+	voice_keysplit voicegroup_tuba_keysplit, keysplit_tuba
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 59
+	voice_keysplit voicegroup_french_horn_keysplit, keysplit_french_horn
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 61
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 62
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 63
+	voice_keysplit voicegroup_soprano_sax, keysplit_dp_trumpet
+	voice_directsound 60, 0, DirectSoundWaveData_dp_altosax_c3_16, 255, 216, 252, 192
+	voice_keysplit voicegroup_tenor_sax, keysplit_hg_tubular_bell
+	voice_keysplit voicegroup_baritone_sax, KeySplitTableBaritoneSax
+	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_oboe, 255, 165, 154, 127
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 69
+	voice_keysplit voicegroup368, keysplit_hg_bassoon    @ bassoon
+	voice_directsound 60, 0, DirectSoundWaveData_dp_sy_clarinet_c3_16, 255, 0, 255, 127
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 72
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_flute, 255, 0, 255, 127
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 74
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 75
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 76
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 77
+	voice_directsound 60, 0, DirectSoundWaveData_mezmerkaiser_079_whistle, 255, 0, 255, 127
+	voice_directsound 60, 0, DirectSoundWaveData_mezmerkaiser_874_oriental_flute, 255, 0, 255, 127
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_square_wave, 255, 0, 255, 127
+	voice_keysplit voicegroup_gs_vs_kantonian_sabrina_square, keysplit_hg_saw @ Saw
 	voice_keysplit voicegroup_mezmerkaiser_082_keysplit, keysplit_mezmerkaiser_082
-	voice_keysplit voicegroup_mezmerkaiser_083_keysplit, keysplit_mezmerkaiser_083
-	voice_keysplit voicegroup_mezmerkaiser_084_keysplit, keysplit_mezmerkaiser_084
-	voice_keysplit voicegroup_mezmerkaiser_085_keysplit, keysplit_mezmerkaiser_085
-	voice_keysplit voicegroup_mezmerkaiser_086_keysplit, keysplit_mezmerkaiser_086
-	voice_keysplit voicegroup_mezmerkaiser_087_keysplit, keysplit_mezmerkaiser_087
-	voice_keysplit voicegroup_mezmerkaiser_088_keysplit, keysplit_mezmerkaiser_088
-	voice_keysplit voicegroup_mezmerkaiser_089_keysplit, keysplit_mezmerkaiser_089
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 83
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 84
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 85
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 86
+	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_1, 0, 7, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 88
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 89
 	voice_keysplit voicegroup_mezmerkaiser_090_keysplit, keysplit_mezmerkaiser_090
-	voice_keysplit voicegroup_mezmerkaiser_091_keysplit, keysplit_mezmerkaiser_091
-	voice_keysplit voicegroup_mezmerkaiser_092_keysplit, keysplit_mezmerkaiser_092
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 91
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 92
 	voice_keysplit voicegroup_mezmerkaiser_093_keysplit, keysplit_mezmerkaiser_093
-	voice_keysplit voicegroup_mezmerkaiser_094_keysplit, keysplit_mezmerkaiser_094
-	voice_keysplit voicegroup_mezmerkaiser_095_keysplit, keysplit_mezmerkaiser_095
-	voice_keysplit voicegroup_mezmerkaiser_096_keysplit, keysplit_mezmerkaiser_096
-	voice_keysplit voicegroup_mezmerkaiser_097_keysplit, keysplit_mezmerkaiser_097
-	voice_keysplit voicegroup_mezmerkaiser_098_keysplit, keysplit_mezmerkaiser_098
-	voice_keysplit voicegroup_mezmerkaiser_099_keysplit, keysplit_mezmerkaiser_099
-	voice_keysplit voicegroup_mezmerkaiser_100_keysplit, keysplit_mezmerkaiser_100
-	voice_keysplit voicegroup_mezmerkaiser_101_keysplit, keysplit_mezmerkaiser_101
-	voice_keysplit voicegroup_mezmerkaiser_102_keysplit, keysplit_mezmerkaiser_102
-	voice_keysplit voicegroup_mezmerkaiser_103_keysplit, keysplit_mezmerkaiser_103
-	voice_keysplit voicegroup_mezmerkaiser_104_keysplit, keysplit_mezmerkaiser_104
-	voice_keysplit voicegroup_mezmerkaiser_105_keysplit, keysplit_mezmerkaiser_105
-	voice_keysplit voicegroup_mezmerkaiser_106_keysplit, keysplit_mezmerkaiser_106
-	voice_keysplit voicegroup_mezmerkaiser_107_keysplit, keysplit_mezmerkaiser_107
-	voice_keysplit voicegroup_mezmerkaiser_108_keysplit, keysplit_mezmerkaiser_108
-	voice_keysplit voicegroup_mezmerkaiser_109_keysplit, keysplit_mezmerkaiser_109
-	voice_keysplit voicegroup_mezmerkaiser_110_keysplit, keysplit_mezmerkaiser_110
-	voice_keysplit voicegroup_mezmerkaiser_111_keysplit, keysplit_mezmerkaiser_111
-	voice_keysplit voicegroup_mezmerkaiser_112_keysplit, keysplit_mezmerkaiser_112
-	voice_keysplit voicegroup_mezmerkaiser_113_keysplit, keysplit_mezmerkaiser_113
-	voice_keysplit voicegroup_mezmerkaiser_114_keysplit, keysplit_mezmerkaiser_114
-	voice_keysplit voicegroup_mezmerkaiser_115_keysplit, keysplit_mezmerkaiser_115
-	voice_keysplit voicegroup_mezmerkaiser_116_keysplit, keysplit_mezmerkaiser_116
-	voice_keysplit voicegroup_mezmerkaiser_117_keysplit, keysplit_mezmerkaiser_117
-	voice_keysplit voicegroup_mezmerkaiser_118_keysplit, keysplit_mezmerkaiser_118
-	voice_keysplit voicegroup_mezmerkaiser_119_keysplit, keysplit_mezmerkaiser_119
-	voice_keysplit voicegroup_mezmerkaiser_120_keysplit, keysplit_mezmerkaiser_120
-	voice_keysplit voicegroup_mezmerkaiser_121_keysplit, keysplit_mezmerkaiser_121
-	voice_keysplit voicegroup_mezmerkaiser_122_keysplit, keysplit_mezmerkaiser_122
-	voice_keysplit voicegroup_mezmerkaiser_123_keysplit, keysplit_mezmerkaiser_123
-	voice_keysplit voicegroup_mezmerkaiser_124_keysplit, keysplit_mezmerkaiser_124
-	voice_keysplit voicegroup_mezmerkaiser_125_keysplit, keysplit_mezmerkaiser_125
-	voice_keysplit voicegroup_mezmerkaiser_126_keysplit, keysplit_mezmerkaiser_126
-	voice_keysplit_all voicegroup_mezmerkaiser_drumset
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 94
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 95
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 96
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 97
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 98
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 99
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 100
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 101
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 102
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 103
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 104
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 105
+	voice_keysplit voicegroup372, keysplit_hg_shamisen    @ shamisen
+	voice_keysplit voicegroup371, keysplit_hg_koto    @ koto
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 108
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 109
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 110
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 111
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_sc88pro_jingle_bell, 255, 0, 255, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 113
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 114
+	voice_directsound 60, 0, DirectSoundWaveData_dp_woodblock_16, 255, 0, 255, 0
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_taiko, 255, 0, 255, 0
+	voice_directsound 60, 0, DirectSoundWaveData_sd90_ambient_tom, 255, 0, 255, 226
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 118
+	voice_directsound 60, 0, DirectSoundWaveData_mezmerkaiser_236_reverse_cymbal, 255, 0, 255, 127
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_tr909_hand_clap, 255, 255, 255, 127
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 121
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 122
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 123
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 124
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 125
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0 @ 126
+	voice_keysplit_all voicegroup_rs_drumset

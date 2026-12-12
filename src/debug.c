@@ -4694,6 +4694,18 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_RG_VS_GYM_LEADER_MINUS_2)         \
     X(MUS_RG_VS_GYM_LEADER_MINUS_3)         \
     X(MUS_HG_ENCOUNTER_ROCKET)         \
+    X(MUS_HG_VICTORY_WILD)         \
+    X(MUS_HG_VICTORY_TRAINER)         \
+    X(MUS_HG_VICTORY_GYM_LEADER)         \
+    X(MUS_HG_SS_AQUA)         \
+    X(MUS_HG_PEWTER)         \
+    X(MUS_HG_OBTAIN_BADGE)         \
+    X(MUS_HG_LAVENDER)         \
+    X(MUS_HG_HALL_OF_FAME)         \
+    X(MUS_HG_GAME_CORNER)         \
+    X(MUS_VS_POKEMON_SINNOH)         \
+    X(MUS_GS_VS_FRONTIER_BRAIN)     \
+    X(MUS_GS_VS_SINNOH_FRONTIER_BRAIN)     \
 
 #define SOUND_LIST_SE               \
     X(SE_USE_ITEM)                  \
@@ -5229,8 +5241,6 @@ void DebugNative_Party_SetFriendship(void)
     }
 }
 
-#undef tFriendship
-
 static void DebugSelectionStep_UpdatePokerusStrain(u8 taskId, u8 digits, u32 min, u32 max)
 {
     StringCopy(gStringVar1, COMPOUND_STRING("Strain:"));
@@ -5305,7 +5315,6 @@ void DebugNative_Party_SetPokerus(void)
     }
 }
 
-#undef tStrain
 #undef tPartyId
 
 #undef tMenuTaskId

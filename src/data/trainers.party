@@ -960,7 +960,6 @@ Naive Nature
 Klang @ Eviolite  
 Ability: Plus  
 Level: 30  
-Tera Type: Steel  
 Lax Nature  
 - Flash Cannon  
 - Signal Beam  
@@ -1263,7 +1262,6 @@ Multi Party: Half
 Bastiodon @ Smooth Rock  
 Ability: Sturdy  
 Level: 34  
-Tera Type: Rock  
 Impish Nature  
 - Foul Play  
 - Body Press  
@@ -1273,7 +1271,6 @@ Impish Nature
 Carracosta @ Muscle Band  
 Ability: Sturdy  
 Level: 33  
-Tera Type: Water  
 Brave Nature  
 - Razor Shell  
 - Zen Headbutt  
@@ -1283,7 +1280,6 @@ Brave Nature
 Aurorus @ Ice Gem  
 Ability: Refrigerate  
 Level: 34  
-Tera Type: Rock  
 Naive Nature  
 - Hyper Voice  
 - Body Slam  
@@ -1358,7 +1354,6 @@ Multi Party: Half
 Archeops @ Chilan Berry  
 Ability: Defeatist  
 Level: 34  
-Tera Type: Rock  
 Hasty Nature  
 - Rock Slide  
 - Acrobatics  
@@ -1368,7 +1363,6 @@ Hasty Nature
 Cradily @ Leftovers  
 Ability: Storm Drain  
 Level: 33  
-Tera Type: Rock  
 Bold Nature  
 - Giga Drain  
 - Ancient Power  
@@ -1378,7 +1372,6 @@ Bold Nature
 Tyrantrum @ Twisted Spoon  
 Ability: Strong Jaw  
 Level: 34  
-Tera Type: Rock  
 Jolly Nature  
 - High Horsepower  
 - Psychic Fangs  
@@ -1599,7 +1592,7 @@ Battle Type: Doubles
 AI: Tag Trainer
 Multi Party: Half
 
-Spinda @ Adrenaline Orb
+Spinda @ Black Belt
 Ability: Contrary
 Level: 36
 Jolly Nature
@@ -1760,8 +1753,8 @@ Ability: Tangled Feet
 Level: 37
 Jolly Nature
 - Thrash
+- Drill Peck
 - Stomping Tantrum
-- Quick Attack
 - Swords Dance
 
 === TRAINER_BRENDAN_ROUTE_110_TREECKO ===
@@ -3301,8 +3294,8 @@ Hasty Nature
 
 === TRAINER_ROCKETS_ROUTE109_1 ===
 Name: ???? & ???? /* Route 109 #1*/
-Class: Suspicious Grunts
-Pic: Suspicious Grunts
+Class: Suspicious Grunts Aqua
+Pic: Suspicious Grunts Aqua
 Gender: Female
 Music: Girl
 Battle Type: Singles
@@ -3348,8 +3341,8 @@ Adamant Nature
 
 === TRAINER_ROCKETS_ROUTE109_2 ===
 Name: ???? & ???? /* Route 109 #2*/
-Class: Suspicious Grunts
-Pic: Suspicious Grunts
+Class: Suspicious Grunts Aqua
+Pic: Suspicious Grunts Aqua
 Gender: Female
 Music: Girl
 Battle Type: Singles
@@ -3395,8 +3388,8 @@ Jolly Nature
 
 === TRAINER_ROCKETS_ROUTE109_3 ===
 Name: ???? & ???? /* Route 109 #3*/
-Class: Suspicious Grunts
-Pic: Suspicious Grunts
+Class: Suspicious Grunts Aqua
+Pic: Suspicious Grunts Aqua
 Gender: Female
 Music: Girl
 Battle Type: Singles
@@ -6176,8 +6169,8 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MT_PYRE_3 ===
 Name: Grunt /* Mt Pyre #6*/
-Class: Team Aqua Mixed
-Pic: Aqua Grunt F
+Class: Suspicious Grunt Aqua F
+Pic: Suspicious Grunt Aqua F
 Gender: Male
 Music: Aqua
 Battle Type: Doubles
@@ -6194,8 +6187,8 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MT_PYRE_4 ===
 Name: Grunt /* Mt Pyre #8*/
-Class: Team Magma Mixed
-Pic: Magma Grunt M
+Class: Suspicious Grunt Magma M
+Pic: Suspicious Grunt Magma M
 Gender: Male
 Music: Aqua
 Battle Type: Doubles

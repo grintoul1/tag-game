@@ -95,6 +95,7 @@ static void EncryptBoxMon(struct BoxPokemon *boxMon);
 static void DecryptBoxMon(struct BoxPokemon *boxMon);
 static void Task_PlayMapChosenOrBattleBGM(u8 taskId);
 void TrySpecialOverworldEvo();
+static bool32 IsLevelUpEvoMethod(enum EvolutionMethods method);
 
 EWRAM_DATA static u8 sLearningMoveTableID = 0;
 EWRAM_DATA u8 gPartiesCount[MAX_BATTLE_TRAINERS] = {0};
@@ -3433,7 +3434,7 @@ void PokemonToBattleMon(struct Pokemon *src, struct BattlePokemon *dst)
     memset(&dst->volatiles, 0, sizeof(struct Volatiles));
 }
 
-bool8 ExecuteTableBasedItemEffect(struct Pokemon *mon, enum Item item, enum PartyMon partyIndex, enum MoveSlot moveIndex)
+bool8 ExecuteTableBasedItemEffect(struct Pokemon *mon, enum Item item, enum PartySlot partyIndex, enum MoveSlot moveIndex)
 {
     return PokemonUseItemEffects(mon, item, partyIndex, moveIndex, FALSE);
 }
@@ -3464,7 +3465,7 @@ const u32 sExpCandyExperienceTable[] = {
 };
 
 // Returns TRUE if the item has no effect on the Pokémon, FALSE otherwise
-bool8 PokemonUseItemEffects(struct Pokemon *mon, enum Item item, enum PartyMon partyIndex, enum MoveSlot moveIndex, bool8 usedByAI)
+bool8 PokemonUseItemEffects(struct Pokemon *mon, enum Item item, enum PartySlot partyIndex, enum MoveSlot moveIndex, bool8 usedByAI)
 {
     u32 dataUnsigned;
     s32 dataSigned, evCap;
@@ -3534,7 +3535,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, enum Item item, enum PartyMon p
                 {
                     dataUnsigned = gExperienceTables[gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)].growthRate][GetMonData(mon, MON_DATA_LEVEL) + 1];
                 }
-                                else if (param == LEVEL_CAP)
+                else if (param == LEVEL_CAP)
                 {
                     u32 levelUpThreshold = GetCurrentLevelCap();
                     u32 blockLevelUp = FALSE;
@@ -3543,6 +3544,12 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, enum Item item, enum PartyMon p
 
                     for (u32 evo = 0; evolutions[evo].method != EVOLUTIONS_END; evo++)
                     {
+                        if (evolutions == NULL)
+                            break;
+
+                        if (!IsLevelUpEvoMethod(evolutions[evo].method))
+                            continue;
+
                         u32 evoLevelUp = evolutions[evo].param;
 
                         if (evoLevelUp <= monLevel && evoLevelUp != 0)
@@ -3552,12 +3559,9 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, enum Item item, enum PartyMon p
                             break;
                         }
 
-                        // Prevents looping if no evo method was found
-                        if (SanitizeSpeciesId(evolutions[evo].targetSpecies) == SPECIES_NONE)
-                            break;
-
                         if (evoLevelUp < levelUpThreshold && monLevel < levelUpThreshold)
                             levelUpThreshold = evoLevelUp;
+
                     }
 
                     if (!blockLevelUp)
@@ -3976,7 +3980,7 @@ bool8 HealStatusConditions(struct Pokemon *mon, u32 healMask, enum BattlerId bat
             {
                 struct Pokemon *party = GetBattlerParty(battler);
 
-                for (enum PartyMon i = PARTY_MON_0; i < PARTY_MON_NONE; i++)
+                for (enum PartySlot i = PARTY_SLOT_0; i < PARTY_SLOT_NONE; i++)
                 {
                     if (&party[i] == mon)
                     {
@@ -4130,7 +4134,7 @@ enum Species GetGMaxTargetSpecies(enum Species species)
     return species;
 }
 
-bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct EvolutionParam *params, struct Pokemon *tradePartner, enum PartyMon partyId, bool32 *canStopEvo, enum EvoState evoState)
+bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct EvolutionParam *params, struct Pokemon *tradePartner, enum PartySlot partyId, bool32 *canStopEvo, enum EvoState evoState)
 {
     u32 i, j;
     enum Item heldItem = GetMonData(mon, MON_DATA_HELD_ITEM);
@@ -4380,7 +4384,7 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
             break;
         }
         case IF_CRITICAL_HITS_GE:
-            if (partyId < PARTY_MON_NONE && gPartyCriticalHits[partyId] >= params[i].arg1)
+            if (partyId < PARTY_SLOT_NONE && gPartyCriticalHits[partyId] >= params[i].arg1)
                 currentCondition = TRUE;
             break;
         case IF_USED_MOVE_X_TIMES:
@@ -4506,7 +4510,7 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
                 break;
             }
 
-            if (conditionsMet && DoesMonMeetAdditionalConditions(mon, evolutions[i].params, NULL, PARTY_MON_NONE, canStopEvo, evoState))
+            if (conditionsMet && DoesMonMeetAdditionalConditions(mon, evolutions[i].params, NULL, PARTY_SLOT_NONE, canStopEvo, evoState))
             {
                 // All checks passed, so stop checking the rest of the evolutions.
                 // This is different from vanilla where the loop continues.
@@ -4530,7 +4534,7 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
                 break;
             }
 
-            if (conditionsMet && DoesMonMeetAdditionalConditions(mon, evolutions[i].params, tradePartner, PARTY_MON_NONE, canStopEvo, evoState))
+            if (conditionsMet && DoesMonMeetAdditionalConditions(mon, evolutions[i].params, tradePartner, PARTY_SLOT_NONE, canStopEvo, evoState))
             {
                 // All checks passed, so stop checking the rest of the evolutions.
                 // This is different from vanilla where the loop continues.
@@ -4556,7 +4560,7 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
                 break;
             }
 
-            if (conditionsMet && DoesMonMeetAdditionalConditions(mon, evolutions[i].params, NULL, PARTY_MON_NONE, canStopEvo, evoState))
+            if (conditionsMet && DoesMonMeetAdditionalConditions(mon, evolutions[i].params, NULL, PARTY_SLOT_NONE, canStopEvo, evoState))
             {
                 // All checks passed, so stop checking the rest of the evolutions.
                 // This is different from vanilla where the loop continues.
@@ -4570,10 +4574,10 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
         break;
     // Battle evolution without leveling; party slot is being passed into the evolutionItem arg.
     case EVO_MODE_BATTLE_SPECIAL:
-        if ((u32)evolutionItem >= PARTY_MON_NONE)
+        if ((u32)evolutionItem >= PARTY_SLOT_NONE)
             break;
 
-        enum PartyMon partyId = (enum PartyMon)evolutionItem;
+        enum PartySlot partyId = (enum PartySlot)evolutionItem;
         for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
         {
             bool32 conditionsMet = FALSE;
@@ -4613,7 +4617,7 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
                 break;
             }
 
-            if (conditionsMet && DoesMonMeetAdditionalConditions(mon, evolutions[i].params, NULL, PARTY_MON_NONE, canStopEvo, evoState))
+            if (conditionsMet && DoesMonMeetAdditionalConditions(mon, evolutions[i].params, NULL, PARTY_SLOT_NONE, canStopEvo, evoState))
             {
                 // All checks passed, so stop checking the rest of the evolutions.
                 // This is different from vanilla where the loop continues.
@@ -4632,7 +4636,7 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
                 continue;
             if (evolutions[i].param != evolutionItem)
                 continue;
-            if (DoesMonMeetAdditionalConditions(mon, evolutions[i].params, NULL, PARTY_MON_NONE, canStopEvo, evoState))
+            if (DoesMonMeetAdditionalConditions(mon, evolutions[i].params, NULL, PARTY_SLOT_NONE, canStopEvo, evoState))
             {
                 // All checks passed, so stop checking the rest of the evolutions.
                 // This is different from vanilla where the loop continues.
@@ -5138,13 +5142,14 @@ bool32 IsSpeciesInHoennDex(enum Species species)
         return TRUE;
 }
 
-static u16 gRandomWildMusic[8] = // Add more
+static u16 gRandomWildMusic[9] = // Add more
 {
     MUS_RB_BATTLE1,
     MUS_GS_BATTLE1,
     MUS_GS_BATTLE7,
     MUS_VS_WILD,
     MUS_RG_VS_WILD,
+    MUS_VS_POKEMON_SINNOH,
     MUS_VS_POKEMON_JOHTO,
     MUS_VS_POKEMON_KANTO,
     MUS_VS_POKEMON_UNOVA,
@@ -5209,7 +5214,7 @@ u16 GetBattleBGM(void)
         case SPECIES_PECHARUNT:
             return MUS_RG_VS_MEWTWO;
         default:
-            return gRandomWildMusic[Random() % 8];
+            return gRandomWildMusic[Random() % 9];
         }
     }
     else if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
@@ -5241,13 +5246,14 @@ u16 GetBattleBGM(void)
         {
         case TRAINER_CLASS_AQUA_LEADER:
         case TRAINER_CLASS_MAGMA_LEADER:
-        switch (TRAINER_BATTLE_PARAM.opponentA)
-        {
-            case TRAINER_MAXIE_MOSSDEEP:
-                return MUS_VS_UNOVA_ELITE_FOUR;
-            default:
-                return MUS_VS_AQUA_MAGMA_LEADER;
-        }
+            switch (TRAINER_BATTLE_PARAM.opponentA)
+            {
+                case TRAINER_ARCHIE_MOSSDEEP:
+                case TRAINER_MAXIE_MOSSDEEP:
+                    return MUS_VS_UNOVA_ELITE_FOUR;
+                default:
+                    return MUS_VS_AQUA_MAGMA_LEADER;
+            }
         case TRAINER_CLASS_ROCKET:
             return MUS_HG_VS_ROCKET;
         case TRAINER_CLASS_TEAM_AQUA:
@@ -5321,6 +5327,16 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_CHAMPION:
             //return MUS_VS_CHAMPION;
             return MUS_VS_SINNOH_BRAIN;
+        case TRAINER_CLASS_WINSTRATE:
+            switch (trainerId)
+            {
+                case TRAINER_VITO:
+                case TRAINER_VITO_ROUTE111:
+                    break;
+                default:
+                    return MUS_RG_VS_GYM_LEADER;
+            }
+            [[fallthrough]];
         case TRAINER_CLASS_RIVAL:
             if (VarGet(VAR_MUSIC_MODE) == MUSIC_MODE_DEFAULT)
                 switchVal = GetCurrentBadgeCount() + 1;
@@ -5329,7 +5345,13 @@ u16 GetBattleBGM(void)
             switch (switchVal)
             {
             case MUSIC_MODE_SPLIT_1:
-                return MUS_RB_BATTLE4;
+                switch (TRAINER_BATTLE_PARAM.opponentA)
+                {
+                case TRAINER_WALLY_MAUVILLE:
+                    return MUS_GS_VS_SINNOH_FRONTIER_BRAIN;
+                default:
+                    return MUS_GS_VS_FRONTIER_BRAIN;
+                }
             case MUSIC_MODE_SPLIT_2:
                 return MUS_GS_BATTLE2;
             case MUSIC_MODE_SPLIT_3:
@@ -5373,16 +5395,7 @@ u16 GetBattleBGM(void)
                     return MUS_VS_SINNOH_BRAIN;
             }
             return MUS_VS_FRONTIER_BRAIN;
-        case TRAINER_CLASS_WINSTRATE:
-            switch (trainerId)
-            {
-                case TRAINER_VITO:
-                case TRAINER_VITO_ROUTE111:
-                    return MUS_RG_VS_CHAMPION;
-                default:
-                    return MUS_RG_VS_GYM_LEADER;
-            }
-        case TRAINER_CLASS_SUSPICIOUS_GRUNTS:
+        case TRAINER_CLASS_SUSPICIOUS_GRUNT_AQUA_M...TRAINER_CLASS_SUSPICIOUS_GRUNTS_MAGMA:
             switch (trainerId)
             {
                 case TRAINER_ROCKETS_ROUTE109_2:
@@ -6190,7 +6203,7 @@ enum Species GetFormChangeTargetSpecies_Internal(struct FormChangeContext ctx)
 
     for (i = 0; formChanges[i].method != FORM_CHANGE_TERMINATOR; i++)
     {
-        if (!(ctx.method == formChanges[i].method && ctx.currentSpecies != formChanges[i].targetSpecies))
+        if (!(ctx.method == formChanges[i].method /*&& ctx.currentSpecies != formChanges[i].targetSpecies*/))
             continue;
 
         switch (ctx.method)
@@ -6405,6 +6418,9 @@ enum Species GetFormChangeTargetSpecies_Internal(struct FormChangeContext ctx)
         case FORM_CHANGE_TERMINATOR:
             break;
         }
+
+        if (targetSpecies != ctx.currentSpecies)
+            break;
     }
 
     return targetSpecies;
@@ -6494,7 +6510,7 @@ void TrySpecialOverworldEvo(void)
 {
     bool32 canStopEvo = FALSE;
 
-    for (enum PartyMon i = PARTY_MON_0; i < PARTY_MON_NONE; i++)
+    for (enum PartySlot i = PARTY_SLOT_0; i < PARTY_SLOT_NONE; i++)
     {
         enum Species targetSpecies = GetEvolutionTargetSpecies(&gParties[B_TRAINER_PLAYER][i], EVO_MODE_OVERWORLD_SPECIAL, 0, NULL, &canStopEvo, CHECK_EVO);
 
@@ -7294,4 +7310,15 @@ void CreateMonFromTemplate(struct Pokemon *mon, const struct PokemonTemplate *mo
 
     CalculateMonStats(mon);
     TryFormChange(mon, FORM_CHANGE_ITEM_HOLD, B_TRAINER_PLAYER);
+}
+
+static bool32 IsLevelUpEvoMethod(enum EvolutionMethods method)
+{
+    switch (method)
+    {
+    case EVO_LEVEL:
+        return TRUE;
+    default:
+        return FALSE;
+    }
 }
