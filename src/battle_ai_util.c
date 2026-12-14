@@ -7678,4 +7678,24 @@ void RevertFormAfterDamageCalc(enum BattlerId battler, enum Gimmick gimmick)
     state->changedSpecies = SPECIES_NONE;
 }
 
+bool32 AI_WouldBeFaster(enum BattlerId battlerAi, enum BattlerId battlerDef, enum Move aiMove, enum Move defMove, enum ConsiderPriority considerPriority, s8 stageChange, struct AiLogicData *aiData)
+{
+    struct BattlePokemon *aiMon = &gBattleMons[battlerAi];
+    s8 storedStage = aiMon->statStages[STAT_SPEED];
+    s8 newStage = storedStage + stageChange;
+
+    if (newStage > MAX_STAT_STAGE)
+        newStage = MAX_STAT_STAGE;
+    if (newStage < MIN_STAT_STAGE)
+        newStage = MIN_STAT_STAGE;
+
+    aiMon->statStages[STAT_SPEED] = newStage;
+    aiData->speedStats[battlerAi] = GetBattlerTotalSpeedStat(battlerAi, aiData->abilities[battlerAi], aiData->holdEffects[battlerAi]);
+    bool32 result = (AI_WhoStrikesFirst(battlerAi, battlerDef, aiMove, defMove, considerPriority) == AI_IS_FASTER);
+    aiMon->statStages[STAT_SPEED] = storedStage;
+    aiData->speedStats[battlerAi] = GetBattlerTotalSpeedStat(battlerAi, aiData->abilities[battlerAi], aiData->holdEffects[battlerAi]);
+
+    return result;
+}
+
 #endif

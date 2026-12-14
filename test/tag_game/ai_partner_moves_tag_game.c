@@ -888,3 +888,20 @@ AI_TWO_VS_ONE_BATTLE_TEST("TAG TEST: 2VS1: AI: PARTNER: SCORING: AI partner will
     }
 }
 
+AI_MULTI_BATTLE_TEST("TAG TEST: MULTI: PARTNER: SCORING: AI partner will use a priority contact move to save them from being KO'd")
+{
+    GIVEN {
+        BATTLER_AI_FLAGS(opponentLeft, AI_FLAG_TAG_TRAINER);
+        BATTLER_AI_FLAGS(playerRight, AI_FLAG_PARTNER_TRAINER);
+        BATTLER_AI_FLAGS(opponentRight, AI_FLAG_TAG_TRAINER);
+        PLAYER(SPECIES_OMASTAR) { Ability(ABILITY_WEAK_ARMOR); Speed(6); Moves(MOVE_MUDDY_WATER); HP(10); Defense(999); SpAttack(999); }
+        PARTNER(SPECIES_RATICATE) { Speed(5); Moves(MOVE_BODY_SLAM, MOVE_QUICK_ATTACK); Attack(1); }
+        OPPONENT_A(SPECIES_AGGRON) { Speed(8); Moves(MOVE_MAGICAL_LEAF); HP(10); Defense(999); SpAttack(999); SpDefense(1); }
+        OPPONENT_B(SPECIES_AGGRON) { Speed(7); Moves(MOVE_MAGICAL_LEAF); HP(10); Defense(999); SpAttack(999); SpDefense(1); }
+    } WHEN {
+        TURN {
+            EXPECT_MOVE(playerRight, MOVE_QUICK_ATTACK, target: playerLeft);
+            SCORE_EQ_VAL(playerRight, MOVE_QUICK_ATTACK, AI_SCORE_DEFAULT + GOOD_EFFECT + LAST_CHANCE + 3, target: playerLeft);
+        }
+    }
+}

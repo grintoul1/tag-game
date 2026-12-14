@@ -7016,7 +7016,7 @@ static s32 AI_PartnerTrainer(enum BattlerId battlerAtk, enum BattlerId battlerDe
     u32 i;
     u32 weather = AI_GetWeather();
     enum Ability abilityAtk = aiData->abilities[battlerAtk];
-    //enum HoldEffect holdEffect = aiData->holdEffects[battlerAtk];
+    enum HoldEffect holdEffect = aiData->holdEffects[battlerAtk];
     bool32 isBattle1v1 = IsBattle1v1();
     bool32 hasTwoOpponents = HasTwoOpponents(battlerAtk);
     s32 maxScore = 0;
@@ -7061,8 +7061,12 @@ static s32 AI_PartnerTrainer(enum BattlerId battlerAtk, enum BattlerId battlerDe
     enum Ability abilityDef = aiData->abilities[battlerDef];
     enum Move *targetMove = GetMovesArray(battlerDef);
     enum BattlerId battlerDefPartner = GetPartnerBattler(battlerDef);
+    enum BattlerId battlerOpposite = GetOppositeBattler(battlerAtk);
+    enum BattlerId battlerOppositePartner = GetPartnerBattler(battlerOpposite);
     //enum Move *targetPartnerMove = GetMovesArray(battlerDefPartner);
     enum Ability abilityDefPartner = aiData->abilities[battlerDefPartner];
+    //enum Ability abilityOpposite = aiData->abilities[battlerOpposite];
+    //enum Ability abilityOppositePartner = aiData->abilities[battlerOppositePartner];
 
     SetTypeBeforeUsingMove(move, battlerAtk, aiData->abilities[battlerAtk], aiData->holdEffects[battlerAtk]);
     enum Type moveType = GetBattleMoveType(move);
@@ -9277,6 +9281,64 @@ static s32 AI_PartnerTrainer(enum BattlerId battlerAtk, enum BattlerId battlerDe
                         isMoveAffectedByPartnerAbility = FALSE;
                     }
                     break;
+                case ABILITY_WEAK_ARMOR:
+                {
+                    if (wouldPartnerFaint)
+                    {
+                        ADJUST_AND_RETURN_SCORE(NO_DAMAGE_OR_FAILS);
+                    }
+                    if (AI_MoveMakesContact(battlerAtk, battlerDef, abilityAtk, holdEffect, move))
+                    {
+                        bool32 partnerSlowerThanOpp = AI_IsSlower(battlerDef, battlerOpposite, aiData->partnerMove, MOVE_TACKLE, CONSIDER_PRIORITY);
+                        bool32 partnerSlowerThanOppPartner = AI_IsSlower(battlerDef, battlerOppositePartner, aiData->partnerMove, MOVE_TACKLE, CONSIDER_PRIORITY);
+
+                        if (!(partnerSlowerThanOpp || partnerSlowerThanOppPartner))
+                            break;
+
+                        bool32 atkFasterThanPartner = AI_IsFaster(battlerAtk, battlerDef, move, aiData->partnerMove, CONSIDER_PRIORITY);
+
+                        if (!atkFasterThanPartner)
+                            break;
+
+                        bool32 partnerWouldFasterOpp = AI_WouldBeFaster(battlerDef, battlerOpposite, aiData->partnerMove, MOVE_TACKLE, CONSIDER_PRIORITY, 2, aiData);
+                        bool32 partnerWouldFasterOppPartner = AI_WouldBeFaster(battlerDef, battlerOppositePartner, aiData->partnerMove, MOVE_TACKLE, CONSIDER_PRIORITY, 2, aiData);
+
+                        if (!(partnerWouldFasterOpp || partnerWouldFasterOppPartner))
+                            break;
+
+                        u32 incentive = 0;
+                        bool32 savesFromOpp = FALSE;
+                        bool32 savesFromOppPartner = FALSE;
+
+                        if (partnerSlowerThanOpp && partnerWouldFasterOpp && CanTargetFaintAi(battlerOpposite, battlerDef))
+                        {
+                            incentive++;
+                            if (CanTargetFaintAi(battlerDef, battlerOpposite) || CanTargetFaintAi(battlerAtk, battlerOpposite))
+                                savesFromOpp = TRUE;
+                        }
+                        if (partnerSlowerThanOppPartner && partnerWouldFasterOppPartner && CanTargetFaintAi(battlerOppositePartner, battlerDef))
+                        {
+                            incentive++;
+                            if (CanTargetFaintAi(battlerDef, battlerOppositePartner) || CanTargetFaintAi(battlerAtk, battlerOppositePartner))
+                                savesFromOppPartner = TRUE;
+                        }
+
+                        if (!(savesFromOpp || savesFromOppPartner))
+                            break;
+
+                        switch (incentive)
+                        {
+                        case 2:
+                            ADJUST_SCORE(3);
+                        [[fallthrough]];
+                        case 1:
+                            ADJUST_SCORE(10); // Offset flat -10
+                            ADJUST_AND_RETURN_SCORE(GOOD_EFFECT + LAST_CHANCE);
+                        default:
+                            break;
+                        }
+                    }
+                }
                 }
             } // ability checks
 

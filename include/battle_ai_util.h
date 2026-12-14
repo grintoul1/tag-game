@@ -383,6 +383,7 @@ s32 GetParalyzeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
 s32 GetSleepScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move);
 s32 GetConfusionScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move);
 s32 GetFrostbiteScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move);
+bool32 AI_WouldBeFaster(enum BattlerId battlerAi, enum BattlerId battlerDef, enum Move aiMove, enum Move defMove, enum ConsiderPriority considerPriority, s8 stageChange, struct AiLogicData *aiData);
 
 
 #endif //GUARD_BATTLE_AI_UTIL_H
