@@ -70,21 +70,22 @@ bool32 CanTerastallize(enum BattlerId battler)
 {
     if (gBattleTypeFlags & BATTLE_TYPE_RAYQUAZA)
         return FALSE;
+    if (!TESTING && !B_TERASTAL)
+        return FALSE;
 
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
 
     if (gBattleMons[battler].volatiles.transformed && GetBaseSpecies(gBattleMons[battler].species) == SPECIES_TERAPAGOS)
         return FALSE;
 
-    // Prevents Zigzagoon from terastalizing in vanilla.
-    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE && !IsOnPlayerSide(battler))
+    if (!HasAnyBattleFlags(BATTLE_TYPE_TRAINER) && !IsOnPlayerSide(battler))
         return FALSE;
 
     if (TESTING || !IsOnPlayerSide(battler))
     {
         // Skip all other checks in this block, go to HasTrainerUsedGimmick
     }
-    else if (!CheckBagHasItem(ITEM_TERA_ORB, 1))
+    else if (!HasPlayerUnlockedGimmick(GIMMICK_TERA))
     {
         return FALSE;
     }

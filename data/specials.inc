@@ -63,7 +63,7 @@ gSpecials::
 	def_special LoadPlayerParty
 	def_special SaveEliteFourPool
 	def_special LoadEliteFourPool
-	def_special ChooseHalfPartyForBattle, waitstate=1
+	def_special ChoosePartyForBattle, waitstate=1
 	def_special ChooseHalfPartyForEliteFour, waitstate=1
 	def_special ChooseHalfPartyForPlayerHideout, waitstate=1
 	def_special ChooseHalfPartyForPartnerHideout, waitstate=1
@@ -101,7 +101,6 @@ gSpecials::
 	def_special DoTVShow
 	def_special DoPokeNews
 	def_special GetRandomActiveShowIdx
-	def_special GetSelectedTVShow
 	def_special InterviewBefore
 	def_special InterviewAfter
 	def_special IsLeadMonNicknamedOrNotEnglish
@@ -591,6 +590,7 @@ gSpecials::
 	def_special CanTeachMoveBoxMon
 	def_special ObjectEventInteractionGetApricornTreeData
 	def_special ObjectEventInteractionPickApricornTree
+	def_special StartMining
 	def_special GetFrlgPokedexCount
 	def_special HasAllMons
 	def_special GetProfOaksRatingMessage

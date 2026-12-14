@@ -295,10 +295,6 @@
 	.2byte \frames
 	.endm
 
-	.macro setchargingturn
-	.byte B_SCR_OP_SETCHARGINGTURN
-	.endm
-
 	.macro waitstate
 	.byte B_SCR_OP_WAITSTATE
 	.endm
@@ -671,8 +667,9 @@
 	.byte \battler
 	.endm
 
-	.macro setmist
+	.macro setmist failInstr:req
 	.byte B_SCR_OP_SETMIST
+	.4byte \failInstr
 	.endm
 
 	.macro setfocusenergy battler:req
@@ -922,12 +919,18 @@
 	.4byte \restoreBattlerInstr
 	.endm
 
-	.macro itemincreasestat
+	.macro itemincreasestat failInstr:req
 	callnative BS_ItemIncreaseStat
+	.4byte \failInstr
 	.endm
 
-	.macro itemrestorepp
+	.macro itemrestorepp failInstr:req
 	callnative BS_ItemRestorePP
+	.4byte \failInstr
+	.endm
+
+	.macro cancelitemusage
+	callnative BS_CancelItemUsage
 	.endm
 
 	.macro tryrevertweatherform
@@ -1257,8 +1260,8 @@
 	callnative BS_CancelMultiTurnMoves
 	.endm
 
-	.macro getmovetarget
-	callnative BS_GetMoveTarget
+	.macro isrunningimpossible
+	callnative BS_IsRunningImpossible
 	.endm
 
 	@ Will jump to script pointer if the specified battler has or has not fainted.

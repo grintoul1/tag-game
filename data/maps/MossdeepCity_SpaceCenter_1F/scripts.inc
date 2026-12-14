@@ -352,7 +352,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_Grunt1Grunt2::
 MossdeepCity_SpaceCenter_1F_EventScript_Grunt1Grunt2BrockScriptJoin::
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	waitstate
 	delay 16
 	addobject VAR_0x8008
@@ -493,7 +493,7 @@ MossdeepCity_SpaceCenter_1F_Text_EmmieStayThere:
 MossdeepCity_SpaceCenter_1F_EventScript_AquaGrunt1Grunt2BrockScriptJoin::
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	waitstate
 	delay 16
 	addobject VAR_0x8008
@@ -620,7 +620,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_MistyEmmieHelpErika::
 	closemessage
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	waitstate
 	applymovement OBJ_EVENT_ID_PLAYER, MossdeepCity_SpaceCenter_1F_Movement_ApproachGrunt3Grunt4Stage1
 	applymovement LOCALID_SPACE_CENTER_1F_MISTY, MossdeepCity_SpaceCenter_1F_Movement_ApproachGrunt3Grunt4Stage1
@@ -752,7 +752,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_MistyContinue3::
 	closemessage
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	waitstate
 	applymovement OBJ_EVENT_ID_PLAYER, MossdeepCity_SpaceCenter_1F_Movement_ApproachGrunt3Grunt4Stage3Player
 	applymovement LOCALID_SPACE_CENTER_1F_MISTY, MossdeepCity_SpaceCenter_1F_Movement_ApproachGrunt3Grunt4Stage1
@@ -941,7 +941,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_Grunt5Grunt6Trigger::
 	msgbox MossdeepCity_SpaceCenter_1F_Text_SurgeHelpMe, MSGBOX_AUTOCLOSE
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	waitstate
 	goto MossdeepCity_SpaceCenter_1F_EventScript_SurgeContinue4
 MossdeepCity_SpaceCenter_1F_EventScript_SurgeNotYouAgainTrigger::
@@ -976,7 +976,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_Surge::
 	msgbox MossdeepCity_SpaceCenter_1F_Text_SurgeHelpMe, MSGBOX_AUTOCLOSE
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	waitstate
 	goto MossdeepCity_SpaceCenter_1F_EventScript_SurgeContinue
 MossdeepCity_SpaceCenter_1F_EventScript_SurgeNotYouAgain::

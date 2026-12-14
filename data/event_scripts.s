@@ -1946,8 +1946,8 @@ Common_Text_EmmiePeopleInRed:
 
 Common_EventScript_EmmieSeeMeteorFalls::
 	checkplayergender
-	call_if_eq VAR_RESULT, MALE, Common_EventScript_EmmieSeeMeteorFallsMale
-	call_if_eq VAR_RESULT, FEMALE, Common_EventScript_EmmieSeeMeteorFallsFemale
+	call_if_eq VAR_RESULT, TRAINER_GENDER_MALE, Common_EventScript_EmmieSeeMeteorFallsMale
+	call_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, Common_EventScript_EmmieSeeMeteorFallsFemale
 	return
 
 Common_EventScript_EmmieSeeMeteorFallsMale::
@@ -2659,7 +2659,7 @@ Common_EventScript_EmmieBattle2::
 Common_EventScript_EmmieBattle2ChoosePartyForMultiBattle::
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	waitstate
 	goto_if_ne VAR_RESULT, 0, Common_EventScript_EmmieBattle2DoMultiBattle
 	special LoadPlayerParty
@@ -2702,8 +2702,8 @@ Common_EventScript_EmmieBattleVictory2::
 Common_EventScript_EmmieBattle3::
 	checkplayergender
 	playbgm MUS_ENCOUNTER_CHAMPION, TRUE
-	call_if_eq VAR_RESULT, MALE, Common_EventScript_EmmieBattle3ReadyMale
-	call_if_eq VAR_RESULT, FEMALE, Common_Text_EmmieBattle3ReadyFemale
+	call_if_eq VAR_RESULT, TRAINER_GENDER_MALE, Common_EventScript_EmmieBattle3ReadyMale
+	call_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, Common_Text_EmmieBattle3ReadyFemale
 	changefollowerbattler PARTNER_NONE
 	setvar VAR_0x8004, SPECIAL_BATTLE_EMMIE
 	setvar VAR_0x8005, TRAINER_EMMIE_3

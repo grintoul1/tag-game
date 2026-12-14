@@ -64,8 +64,8 @@ Route114_EventScript_WallyRivalBattle::
 	applymovement LOCALID_ROUTE114_RIVAL, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	checkplayergender
-	call_if_eq VAR_RESULT, MALE, Route114_EventScript_ShowMayMessage
-	call_if_eq VAR_RESULT, FEMALE, Route114_EventScript_ShowBrendanMessage
+	call_if_eq VAR_RESULT, TRAINER_GENDER_MALE, Route114_EventScript_ShowMayMessage
+	call_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, Route114_EventScript_ShowBrendanMessage
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_FaceRight
 	waitmovement 0
@@ -86,8 +86,8 @@ Route114_EventScript_WallyRivalBattle::
 	applymovement LOCALID_ROUTE114_RIVAL, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	checkplayergender
-	call_if_eq VAR_RESULT, MALE, Route114_EventScript_MayWallyJoinMe
-	call_if_eq VAR_RESULT, FEMALE, Route114_EventScript_BrendanWallyJoinMe
+	call_if_eq VAR_RESULT, TRAINER_GENDER_MALE, Route114_EventScript_MayWallyJoinMe
+	call_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, Route114_EventScript_BrendanWallyJoinMe
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_FaceRight
 	applymovement LOCALID_ROUTE114_WALLY, Common_Movement_WalkInPlaceFasterLeft
@@ -98,8 +98,8 @@ Route114_EventScript_WallyRivalBattle::
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_FaceRight
 	waitmovement 0
 	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, Route114_EventScript_MayWallySetupBattle
-	goto_if_eq VAR_RESULT, FEMALE, Route114_EventScript_BrendanWallySetupBattle
+	goto_if_eq VAR_RESULT, TRAINER_GENDER_MALE, Route114_EventScript_MayWallySetupBattle
+	goto_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, Route114_EventScript_BrendanWallySetupBattle
 	releaseall
 	end
 
@@ -176,16 +176,16 @@ Route114_EventScript_RivalWallyVictory::
 	applymovement LOCALID_ROUTE114_RIVAL, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	checkplayergender
-	call_if_eq VAR_RESULT, MALE, Route114_EventScript_MayPostBattle
-	call_if_eq VAR_RESULT, FEMALE, Route114_EventScript_BrendanPostBattle
+	call_if_eq VAR_RESULT, TRAINER_GENDER_MALE, Route114_EventScript_MayPostBattle
+	call_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, Route114_EventScript_BrendanPostBattle
 	applymovement OBJ_EVENT_ID_PLAYER, Route114_Movement_PlayerWatchRivalApproachWally
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Route114_Movement_PlayerWatchRivalApproachWally
 	applymovement LOCALID_ROUTE114_WALLY, Route114_Movement_WallyWatchRivalApproachWally
 	applymovement LOCALID_ROUTE114_RIVAL, Route114_Movement_RivalApproachWally
 	waitmovement 0
 	checkplayergender
-	call_if_eq VAR_RESULT, MALE, Route114_EventScript_MayWallyWithMe
-	call_if_eq VAR_RESULT, FEMALE, Route114_EventScript_BrendanWallyWithMe
+	call_if_eq VAR_RESULT, TRAINER_GENDER_MALE, Route114_EventScript_MayWallyWithMe
+	call_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, Route114_EventScript_BrendanWallyWithMe
 	applymovement LOCALID_ROUTE114_WALLY, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	msgbox Route114_Text_WallyPostBattle, MSGBOX_AUTOCLOSE

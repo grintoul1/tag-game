@@ -140,7 +140,7 @@ MtPyre_Summit_EventScript_ArchieFight::
 MtPyre_Summit_EventScript_ArchieFightBattle::
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	waitstate
 	goto_if_ne VAR_RESULT, 0, MtPyre_Summit_EventScript_ArchieFightDoMultiBattle
 	special LoadPlayerParty
@@ -343,7 +343,7 @@ MtPyre_Summit_EventScript_MaxieFight::
 MtPyre_Summit_EventScript_MaxieFightBattle::
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	waitstate
 	goto_if_ne VAR_RESULT, 0, MtPyre_Summit_EventScript_MaxieFightDoMultiBattle
 	special LoadPlayerParty

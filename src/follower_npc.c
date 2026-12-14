@@ -1215,7 +1215,7 @@ static void GetFirstThreeMonsForEmmieBattle(void)
     }
 }
 
-static void ChooseFirstThreeEligibleMons(void)
+static void ChooseFirstEligibleMons(void)
 {
     u32 i;
     u32 count = 0;
@@ -1232,7 +1232,7 @@ static void ChooseFirstThreeEligibleMons(void)
             count++;
         }
 
-        if (count == 3)
+        if (count == MULTI_PARTY_SIZE)
             break;
     }
 }
@@ -1732,19 +1732,19 @@ void PrepareForFollowerNPCBattle(void)
 {
     if (gBattleTypeFlags & BATTLE_TYPE_RAYQUAZA) return;
     // Load the partner party if the NPC follower should participate.
-    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER && FollowerNPCIsBattlePartner())
+    if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER) && FollowerNPCIsBattlePartner())
     {
         DebugPrintf("%s, %d", __func__, __LINE__);
         gPartnerTrainerId = TRAINER_PARTNER(GetFollowerNPCData(FNPC_DATA_BATTLE_PARTNER));
         FillPartnerParty(gPartnerTrainerId);
-        if (!AreMultiPartiesFullTeams())
+        if (AreMultiPartiesHalfTeams())
         {
             SavePlayerParty();
             DebugPrintf("%s, %d gPartnerTrainerId %d TRAINER_PARTNER(PARTNER_EMMIE) %d", __func__, __LINE__, gPartnerTrainerId, TRAINER_PARTNER(PARTNER_EMMIE));
             if (gPartnerTrainerId == TRAINER_PARTNER(PARTNER_EMMIE))
                 GetFirstThreeMonsForEmmieBattle();
             else
-                ChooseFirstThreeEligibleMons();
+                ChooseFirstEligibleMons();
 
             ReducePlayerPartyToSelectedMons();
             VarSet(VAR_0x8004, FRONTIER_UTIL_FUNC_SET_DATA);
@@ -1756,7 +1756,7 @@ void PrepareForFollowerNPCBattle(void)
 
 void RestorePartyAfterFollowerNPCBattle(void)
 {
-    if (!AreMultiPartiesFullTeams())
+    if (!IsPlayerMultiPartyFullTeam())
     {
         VarSet(VAR_0x8004, FRONTIER_UTIL_FUNC_SAVE_PARTY);
         CallFrontierUtilFunc();

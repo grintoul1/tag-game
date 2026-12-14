@@ -503,33 +503,19 @@ BattleScript_FlingConsumeBerry::
 	setbyte sBERRY_OVERRIDE, 1 @ override the requirements for eating berries
 	consumeberry BS_TARGET, FALSE
 	setbyte sBERRY_OVERRIDE, 0
-BattleScript_FlingEnd:
-	removeitem BS_ATTACKER @ fallback if a beryy could not be consumed
-	trysymbiosis BS_ATTACKER
 	return
 
 BattleScript_FlingFailConsumeItem::
 	removeitem BS_ATTACKER
 	goto BattleScript_ButItFailed
 
-BattleScript_TargetAvoidsAttackConsumeFlingItem::
-	call BattleScript_BattlerAvoidedAttack
-	removeitem BS_ATTACKER
-	return
-
-BattleScript_TargetProtectedConsumeFlingItem::
-	call BattleScript_TargetProtected
-	removeitem BS_ATTACKER
-	return
-
 BattleScript_FlingBlockedByShieldDust::
 	printstring STRINGID_ITEMWASUSEDUP
 	waitmessage B_WAIT_TIME_LONG
-	removeitem BS_ATTACKER
 	return
 
 BattleScript_RemoveItem::
-	removeitem BS_ATTACKER
+	removeitem BS_SCRIPTING
 	return
 
 BattleScript_PoltergeistMessage::
@@ -616,7 +602,7 @@ BattleScript_MoveEffectSkillSwapAfterAbilityPopUp::
 	waitmessage B_WAIT_TIME_LONG
 .if B_SKILL_SWAP >= GEN_4
 	switchinabilities BS_ATTACKER
-	switchinabilities BS_EFFECT_BATTLER
+	switchinabilities BS_TARGET
 .endif
 	return
 
@@ -1113,13 +1099,6 @@ BattleScript_PowerHerbActivation::
 BattleScript_TwoTurnMoveCharging::
 	waitmessage B_WAIT_TIME_LONG
 	twoturnmoveschargestringandanimation
-	return
-
-BattleScript_TwoTurnMovesSecondTurnRet:
-	setbyte sB_ANIM_TURN, 1
-	setbyte sB_ANIM_TARGETS_HIT, 0
-	clearvolatile BS_ATTACKER, VOLATILE_MULTIPLETURNS
-	clearsemiinvulnerablebit @ only for moves with EFFECT_SEMI_INVULNERABLE/EFFECT_SKY_DROP
 	return
 
 BattleScript_SkyDropTargetTooHeavy::
@@ -1667,7 +1646,7 @@ BattleScript_LocalBattleLostPrintTrainersWinText::
 	trainerslidein BS_OPPONENT1
 	waitstate
 	printstring STRINGID_TRAINER1WINTEXT
-	jumpifbattletype BATTLE_TYPE_TOWER_LINK_MULTI, BattleScript_LocalBattleLostDoTrainer2WinText
+	jumpifnotbattletype BATTLE_TYPE_TOWER_LINK_MULTI, BattleScript_LocalBattleLostEnd_
 	jumpifnotbattletype BATTLE_TYPE_TWO_OPPONENTS, BattleScript_LocalBattleLostEnd_
 BattleScript_LocalBattleLostDoTrainer2WinText::
 	trainerslideout BS_OPPONENT1
@@ -2103,22 +2082,17 @@ BattleScript_BideNoEnergyToAttack::
 
 BattleScript_RoarSuccessSwitch::
 	call BattleScript_RoarSuccessRet
-	getswitchedmondata BS_TARGET
-	switchindataupdate BS_TARGET
+	getswitchedmondata BS_EFFECT_BATTLER
+	switchindataupdate BS_EFFECT_BATTLER
 	trytoclearprimalweather
 	flushtextbox
-	switchinanim BS_TARGET, FALSE, FALSE
+	savetarget @ for some reason switchinanim changes target value
+	switchinanim BS_EFFECT_BATTLER, FALSE, FALSE
 	waitstate
 	printstring STRINGID_PKMNWASDRAGGEDOUT
-	switchineffects BS_TARGET
+	switchineffects BS_EFFECT_BATTLER
 	switchinevents
-	jumpifbyte CMP_EQUAL, sSWITCH_CASE, B_SWITCH_RED_CARD, BattleScript_RoarSuccessSwitch_Ret
-	setbyte sSWITCH_CASE, B_SWITCH_NORMAL
-	return
-BattleScript_RoarSuccessSwitch_Ret:
-	swapattackerwithtarget  @ continuation of RedCardActivates
 	restoretarget
-	restoreattacker
 	setbyte sSWITCH_CASE, B_SWITCH_NORMAL
 	return
 
@@ -2134,10 +2108,10 @@ BattleScript_RoarSuccessRet:
 	attackanimation
 	waitanimation
 BattleScript_RoarSuccessRet_Ret:
-	returntoball BS_TARGET, FALSE
+	returntoball BS_EFFECT_BATTLER, FALSE
 	waitstate
-	tryendinversionpolicy BS_TARGET
-	switchoutabilities BS_TARGET
+	tryendinversionpolicy BS_EFFECT_BATTLER
+	switchoutabilities BS_EFFECT_BATTLER
 	return
 
 BattleScript_MistProtected::
@@ -4072,7 +4046,6 @@ BattleScript_MentalHerbCureRetTaunt:
 	jumpifbyte CMP_BITMASK, cMULTISTRING_CHOOSER, B_MSG_MENTALHERBCURE_TAUNT, BattleScript_MentalHerbCuresTaunt
 BattleScript_MentalHerbCureRetFinish:
 	updatestatusicon BS_SCRIPTING
-	removeitem BS_SCRIPTING
 	return
 
 BattleScript_MentalHerbCuresInfatuation:
@@ -4102,15 +4075,6 @@ BattleScript_MentalHerbCuresTaunt:
 	goto BattleScript_MentalHerbCureRetFinish
 
 BattleScript_WhiteHerbRet::
-	call BattleScript_ItemPopUpScriptingNoFlush
-	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT
-	printstring STRINGID_PKMNSITEMRESTOREDSTATUS
-	waitmessage B_WAIT_TIME_LONG
-	destroyitempopup
-	removeitem BS_SCRIPTING
-	return
-
-BattleScript_WhiteHerbFling::
 	call BattleScript_ItemPopUpScriptingNoFlush
 	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT
 	printstring STRINGID_PKMNSITEMRESTOREDSTATUS
@@ -4635,8 +4599,6 @@ BattleScript_RedCardActivationNoSwitch::
 	waitmessage B_WAIT_TIME_LONG
 	destroyitempopup
 	removeitem BS_SCRIPTING
-	restoretarget
-	restoreattacker
 	return
 
 BattleScript_RedCardActivates::
@@ -4644,14 +4606,13 @@ BattleScript_RedCardActivates::
 	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT
 	printstring STRINGID_REDCARDACTIVATE
 	waitmessage B_WAIT_TIME_LONG
-	swapattackerwithtarget
 	jumpifvolatile BS_EFFECT_BATTLER, VOLATILE_ROOT, BattleScript_RedCardIngrain
 	jumpifability BS_EFFECT_BATTLER, ABILITY_SUCTION_CUPS, BattleScript_RedCardSuctionCups
 	jumpiftargetdynamaxed BattleScript_RedCardDynamaxed
 	removeitem BS_SCRIPTING
 	setbyte sSWITCH_CASE, B_SWITCH_RED_CARD
 	forcerandomswitch BattleScript_RedCardEnd
-	@ changes the current battle script. the rest happens in BattleScript_RoarSuccessSwitch_Ret, if switch is successful
+	@ changes the current battle script. the rest happens in BattleScript_RoarSuccessSwitch, if switch is successful
 BattleScript_RedCardIngrain:
 	printstring STRINGID_PKMNANCHOREDITSELF
 BattleScript_RedCardIngrainContinue:
@@ -4667,8 +4628,6 @@ BattleScript_RedCardDynamaxed:
 	goto BattleScript_RedCardIngrainContinue
 
 BattleScript_RedCardEnd:
-	restoretarget
-	restoreattacker
 	return
 
 BattleScript_EjectItemActivates::
@@ -4874,6 +4833,16 @@ BattleScript_PokemonCantUseTheMove::
 	goto BattleScript_MoveEnd
 
 
+BattleScript_BattlerAvoidedAttack_ItemPopup::
+	call BattleScript_ItemPopUpScriptingNoFlush
+	pause B_WAIT_TIME_SHORT
+	printstring STRINGID_BATTLERAVOIDEDATTACK
+	waitmessage B_WAIT_TIME_LONG
+	destroyitempopup
+	return
+
+BattleScript_BattlerAvoidedAttack_AbilityPopUp::
+	call BattleScript_AbilityPopUp
 BattleScript_BattlerAvoidedAttack::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_BATTLERAVOIDEDATTACK

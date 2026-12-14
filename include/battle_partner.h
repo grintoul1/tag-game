@@ -8,6 +8,8 @@ extern const struct Trainer gBattlePartners[DIFFICULTY_COUNT][PARTNER_COUNT];
 extern u16 gSpecialVar_0x800B;
 
 void FillPartnerParty(u16 trainerId);
+enum TrainerClassID GetPartnerClass(u16 trainerId);
+void GetInGamePartnerName(u8 *dst, u16 trainerId);
 
 static inline bool32 IsStoryMulti(void)
 {

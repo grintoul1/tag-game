@@ -671,8 +671,8 @@ Route110_EventScript_RivalScene::
 	delay 30
 	call Route110_EventScript_RivalApproachPlayer1
 	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, Route110_EventScript_MayBattle
-	goto_if_eq VAR_RESULT, FEMALE, Route110_EventScript_BrendanBattle
+	goto_if_eq VAR_RESULT, TRAINER_GENDER_MALE, Route110_EventScript_MayBattle
+	goto_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, Route110_EventScript_BrendanBattle
 	releaseall
 	end
 
