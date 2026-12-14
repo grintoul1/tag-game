@@ -79,6 +79,8 @@ static bool32 IsCriticalHit(struct DamageContext *ctx);
 static bool32 IsAbilityOnFieldWithArr(enum Ability ability, enum Ability abilities[], enum BattlerId *battler);
 static bool32 BattlerHasAbilityForWeather(enum BattlerId battler, enum Ability ability, u32 weather);
 static enum OverworldWeather GetOverworldWeatherFromBattleWeather(enum BattleWeather weather);
+static bool32 IsSpeciesDeoxys(enum Species species);
+static enum Species GetDeoxysFormChangeTargetSpecies(s32 percent, enum Species species);
 
 ARM_FUNC NOINLINE static uq4_12_t PercentToUQ4_12(u32 percent);
 ARM_FUNC NOINLINE static uq4_12_t PercentToUQ4_12_Floored(u32 percent);
@@ -3545,7 +3547,18 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             gBattleScripting.battler = battler;
             // To prevent the new form's ability from pop up
             gBattleScripting.abilityPopupOverwrite = ability;
-            BattleScriptCall(BattleScript_BattlerFormChange);
+            switch (gBattleMons[battler].species)
+            {
+            case SPECIES_DEOXYS_NORMAL:
+            case SPECIES_DEOXYS_ATTACK:
+            case SPECIES_DEOXYS_DEFENSE:
+            case SPECIES_DEOXYS_SPEED:
+                BattleScriptCall(BattleScript_BattlerFormChangeNoPopup);
+                break;
+            default:
+                BattleScriptCall(BattleScript_BattlerFormChange); // Generic animation
+                break;
+            }
             effect++;
         }
         break;
@@ -8892,6 +8905,9 @@ enum Species GetBattleFormChangeTargetSpecies(enum BattlerId battler, enum FormC
     if (formChanges == NULL)
         return species;
 
+    if (method == FORM_CHANGE_BATTLE_HP_PERCENT_TURN_END && IsSpeciesDeoxys(species))
+        return GetDeoxysFormChangeTargetSpecies(GetHealthPercentage(battler), species);
+
     struct FormChangeContext ctx =
     {
         .method = method,
@@ -11760,4 +11776,37 @@ static enum OverworldWeather GetOverworldWeatherFromBattleWeather(enum BattleWea
     default:
         return WEATHER_RAIN;
     }
+}
+
+static bool32 IsSpeciesDeoxys(enum Species species)
+{
+    switch (species)
+    {
+    case SPECIES_DEOXYS_NORMAL:
+    case SPECIES_DEOXYS_ATTACK:
+    case SPECIES_DEOXYS_DEFENSE:
+    case SPECIES_DEOXYS_SPEED:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+static enum Species GetDeoxysFormChangeTargetSpecies(s32 percent, enum Species species)
+{
+    assertf(percent <= 100 && percent >= 0, "Invalid HP percent %d", percent)
+    {
+        return species;
+    }
+
+    if (percent > 75)
+        return SPECIES_DEOXYS_DEFENSE;
+    else if (percent <= 25)
+        return SPECIES_DEOXYS_SPEED;
+    else if (percent <= 50)
+        return SPECIES_DEOXYS_ATTACK;
+    else if (percent <= 75)
+        return SPECIES_DEOXYS_NORMAL;
+    else
+        return species;
 }
