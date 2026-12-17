@@ -977,6 +977,36 @@ Battle Type: Singles
 AI: Tag Trainer
 Multi Party: Half
 
+Voltorb-Hisui @ Eviolite
+Ability: Static
+Level: 31
+Timid Nature
+- Volt Switch
+
+Raichu-Alola @ Focus Sash
+Ability: Surge Surfer
+Level: 30
+Timid Nature
+- Volt Switch
+
+Rotom @ Wide Lens
+Ability: Levitate
+Level: 31
+Timid Nature
+- Hex
+- Thunder Wave
+- Will-O-Wisp
+- Toxic
+
+Iron Thorns @ Salac Berry
+Ability: Quark Drive
+Level: 29
+Modest Nature
+- Thunder Fang
+- Ice Fang
+- Rock Tomb
+- Electric Terrain
+
 Manectric @ Manectite
 Ability: Static
 Level: 29
@@ -994,39 +1024,6 @@ Jolly Nature
 - Spark
 - Electric Terrain
 - Encore
-
-Voltorb-Hisui @ Eviolite
-Ability: Static
-Level: 31
-Timid Nature
-- Volt Switch
-
-Rotom @ Wide Lens
-Ability: Levitate
-Level: 31
-Timid Nature
-- Hex
-- Thunder Wave
-- Will-O-Wisp
-- Toxic
-
-Raichu-Alola @ Focus Sash
-Ability: Surge Surfer
-Level: 30
-Timid Nature
-- Fake Out
-- Volt Switch
-- Grass Knot
-- Psybeam
-
-Iron Thorns @ Salac Berry
-Ability: Quark Drive
-Level: 29
-Modest Nature
-- Thunder Fang
-- Ice Fang
-- Rock Tomb
-- Electric Terrain
 
 === TRAINER_TRAVIS ===
 Name: Travis
@@ -11817,10 +11814,139 @@ Timid Nature
 - Hyper Voice  
 - Dark Pulse  
 
+=== TRAINER_BRUNO_2V2A ===
+Name: Bruno /* 2*/
+Class: Elite Four
+Pic: Elite Four Bruno Frlg
+Gender: Male
+Music: Elite Four
+Battle Type: Singles
+AI: Tag Trainer
+Multi Party: Half
+Mugshot: Black
+
+Ninetales @ Shuca Berry  
+Ability: Drought  
+Level: 99  
+Timid Nature  
+- Solar Beam  
+- Heat Wave  
+- Zen Headbutt  
+- Weather Ball  
+
+Hydreigon @ White Herb  
+Ability: Levitate  
+Level: 99  
+Timid Nature  
+- Draco Meteor  
+- Aura Sphere  
+- Dark Pulse  
+- Tailwind  
+
+Gouging Fire @ Dragon Gem  
+Ability: Protosynthesis  
+Hasty Nature  
+- Stone Edge  
+- Temper Flare  
+- Dragon Tail  
+- Burning Bulwark  
+
+Obstagoon @ Flame Orb  
+Ability: Guts  
+Level: 99  
+Jolly Nature  
+- Cross Chop  
+- Facade  
+- Sucker Punch  
+- Obstruct  
+
+Wo-Chien @ Focus Sash  
+Ability: Tablets of Ruin  
+Impish Nature  
+- Solar Blade  
+- Foul Play  
+- Knock Off  
+- Protect  
+
+Houndoom @ Houndoominite  
+Ability: Solar Power  
+Timid Nature  
+- Solar Beam  
+- Heat Wave  
+- Hyper Voice  
+- Dark Pulse  
+
 === TRAINER_PHOEBE ===
 Name: Phoebe /* 1*/
 Class: Elite Four
 Pic: Elite Four Phoebe
+Gender: Female
+Music: Elite Four
+Battle Type: Singles
+AI: Tag Trainer
+Multi Party: Half
+Mugshot: DarkPurple
+
+Sableye @ Sablenite  
+Ability: Magic Bounce  
+Sassy Nature  
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe  
+- Poltergeist  
+- Foul Play  
+- Ally Switch  
+- Trick Room  
+
+Conkeldurr @ Focus Sash  
+Ability: Iron Fist  
+Brave Nature  
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe  
+- Hammer Arm  
+- Ice Punch  
+- Poison Jab  
+- Reversal  
+
+Grimmsnarl @ Weakness Policy  
+Ability: Prankster  
+Level: 99  
+Brave Nature  
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe  
+- Spirit Break  
+- Hammer Arm  
+- Enlightening  
+- Trick  
+
+Zoroark-Hisui @ Iron Ball  
+Ability: Illusion  
+Level: 99  
+Quiet Nature  
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe  
+- Hyper Voice  
+- Sludge Bomb  
+- Shadow Ball  
+- Grass Knot  
+
+Necrozma-Dawn-Wings @ Room Service  
+Ability: Prism Armor  
+Quiet Nature  
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe  
+- Focus Blast  
+- Moongeist Beam  
+- Psychic  
+- Trick Room  
+
+Brute Bonnet @ Booster Energy  
+Ability: Protosynthesis  
+Brave Nature  
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe  
+- Seed Bomb  
+- Lash Out  
+- Stomping Tantrum  
+- Rage Powder  
+
+=== TRAINER_AGATHA_2V2A ===
+Name: Agatha /* 2V2A*/
+Class: Elite Four
+Pic: Elite Four Agatha Frlg
 Gender: Female
 Music: Elite Four
 Battle Type: Singles
@@ -11944,6 +12070,66 @@ Timid Nature
 - Earth Power  
 - Toxic  
 
+=== TRAINER_LORELEI_2V2A ===
+Name: Lorelei /* 2V2A*/
+Class: Elite Four
+Pic: Elite Four Lorelei Frlg
+Gender: Female
+Music: Elite Four
+Battle Type: Singles
+AI: Tag Trainer
+Multi Party: Half
+Mugshot: White
+
+Crobat @ Focus Sash  
+Ability: Inner Focus  
+Timid Nature  
+- Hurricane  
+- Sludge Bomb  
+- Toxic  
+- Tailwind  
+
+Mamoswine @ Chople Berry  
+Ability: Thick Fat  
+Jolly Nature  
+- Earthquake  
+- Icicle Crash 
+- Superpower  
+- Ice Shard  
+
+Arctozolt @ Electric Gem  
+Ability: Static  
+Level: 99  
+Hasty Nature  
+- Bolt Beak  
+- Icicle Crash  
+- Freeze-Dry  
+- Low Kick  
+
+Glalie @ Glalitite  
+Ability: Refrigerate  
+Naive Nature  
+- Hyper Voice  
+- Freeze-Dry  
+- Facade  
+- Protect  
+
+Suicune @ Ice Gem  
+Ability: Inner Focus  
+Timid Nature  
+- Frosty Gale  
+- Scald  
+- Snarl  
+- Tailwind  
+
+Kyurem-White @ Power Herb  
+Ability: Turboblaze  
+Timid Nature  
+- Ice Burn  
+- Fusion Flare  
+- Earth Power  
+- Toxic  
+
 === TRAINER_DRAKE ===
 Name: Drake /* 1*/
 Class: Elite Four
@@ -11963,14 +12149,6 @@ Timid Nature
 - Aura Sphere  
 - Protect  
 
-Sneasler @ Normal Gem  
-Ability: Unburden  
-Jolly Nature  
-- Gunk Shot  
-- Close Combat  
-- Knock Off  
-- Fake Out  
-
 Latias @ Latiasite  
 Ability: Levitate  
 Timid Nature  
@@ -11979,14 +12157,6 @@ Timid Nature
 - Mystical Fire  
 - Calm Mind  
 
-Noivern @ Yache Berry  
-Ability: Aerilate  
-Naive Nature  
-- Dragon Rush  
-- Hyper Voice  
-- Flamethrower  
-- Facade  
-
 Blacephalon @ Focus Sash  
 Ability: Beast Boost  
 Timid Nature  
@@ -11994,6 +12164,33 @@ Timid Nature
 - Heat Wave  
 - Dark Pulse  
 - Will-O-Wisp  
+
+=== TRAINER_LANCE_2V2A ===
+Name: Lance /* 2V2A*/
+Class: Elite Four
+Pic: Elite Four Lance Frlg
+Gender: Male
+Music: Elite Four
+Battle Type: Singles
+AI: Tag Trainer
+Multi Party: Half
+Mugshot: Drake
+
+Sneasler @ Normal Gem  
+Ability: Unburden  
+Jolly Nature  
+- Gunk Shot  
+- Close Combat  
+- Knock Off  
+- Fake Out  
+
+Noivern @ Yache Berry  
+Ability: Aerilate  
+Naive Nature  
+- Dragon Rush  
+- Hyper Voice  
+- Flamethrower  
+- Facade  
 
 Zekrom @ Shuca Berry  
 Ability: Teravolt  
