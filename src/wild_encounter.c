@@ -562,6 +562,9 @@ bool32 ShouldSanitizeEncounterAbility(enum Species species)
     case SPECIES_WIGGLYTUFF:
     case SPECIES_GOLDEEN:
     case SPECIES_SEAKING:
+    case SPECIES_TAUROS_PALDEA_AQUA:
+    case SPECIES_TAUROS_PALDEA_BLAZE:
+    case SPECIES_TAUROS_PALDEA_COMBAT:
         return TRUE;
     default:
         return FALSE;
