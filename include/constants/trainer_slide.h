@@ -34,6 +34,8 @@ enum TrainerSlideType
     TRAINER_SLIDE_OPPONENT_Z_MOVE, // an opposing Pokemon is going to use a Z-Move
     TRAINER_SLIDE_OPPONENT_DYNAMAX, // an opposing Pokemon is going to Dynamax
     TRAINER_SLIDE_OPPONENT_TERA, // an opposing Pokemon is going to Terastallize
+
+    TRAINER_SLIDE_PARTNER_IMMUNITY_SWITCH,
     TRAINER_SLIDE_COUNT,
 };
 

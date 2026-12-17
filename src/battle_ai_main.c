@@ -7537,6 +7537,7 @@ static s32 AI_PartnerTrainer(enum BattlerId battlerAtk, enum BattlerId battlerDe
         switch (moveEffect)
         {
             case EFFECT_HIT: 
+            case EFFECT_TERRAIN_BOOST: 
                 // only applies to Vital Throw
                 if (GetBattleMovePriority(battlerAtk, aiData->abilities[battlerAtk], move) < 0 
                 && ((AI_IsFaster(battlerAtk, battlerDef, move, predictedMoveSpeedCheck, DONT_CONSIDER_PRIORITY) && CanTargetFaintAi(battlerDef, battlerAtk))

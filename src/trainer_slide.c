@@ -507,6 +507,7 @@ enum TrainerSlideTargets ShouldDoTrainerSlide(enum BattlerId battler, enum Train
         case TRAINER_SLIDE_OPPONENT_Z_MOVE:
         case TRAINER_SLIDE_OPPONENT_DYNAMAX:
         case TRAINER_SLIDE_OPPONENT_TERA:
+        case TRAINER_SLIDE_PARTNER_IMMUNITY_SWITCH:
             shouldRun = TRUE;
             break;
         default:
@@ -695,3 +696,20 @@ void MarkTrainerSlideAsPlayed(enum BattlerId battler, enum TrainerSlideType slid
 
     gBattleStruct->slideMessageStatus.messagePlayed[battler][arrayIndex] |= (1 << bitPosition);
 }
+
+void TryInitializeTrainerSlidePartnerImmunitySwitch(enum BattlerId battler)
+{
+    if (!IsMultiBattle()) return;
+
+    enum TrainerSlideType slideId = TRAINER_SLIDE_PARTNER_IMMUNITY_SWITCH;
+    enum BattlerId slideBattler = battler;
+    bool32 skip = FALSE;
+
+    if (IsSlideInitalizedOrPlayed(slideBattler, slideId))
+        skip = TRUE;
+
+    if (!skip)
+        InitalizeTrainerSlide(slideBattler, slideId);
+}
+
+
