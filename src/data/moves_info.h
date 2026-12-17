@@ -20013,7 +20013,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .dampBanned = TRUE,
         .argument.terrainBoost = {
             .terrain = B_TERRAIN_MISTY,
-            .percent = 50,
+            .percent = 25,
             .groundCheck = GROUND_CHECK_USER,
         },
         .contestEffect = CONTEST_EFFECT_GREAT_APPEAL_BUT_NO_MORE_MOVES,
