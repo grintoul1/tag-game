@@ -17,6 +17,7 @@ void TryInitializeTrainerSlidePlayerLandsFirstCriticalHit(enum BattlerId target)
 void TryInitializeTrainerSlideEnemyLandsFirstCriticalHit(enum BattlerId target);
 void TryInitializeTrainerSlideLandsFirstSuperEffectiveHit(enum BattlerId battlerDef, enum BattlerId battlerAtk);
 void TryInitializeTrainerSlideFirstIneffectiveMove(enum BattlerId battlerDef, enum BattlerId battlerAtk);
+void TryInitializeTrainerSlidePartnerImmunitySwitch(enum BattlerId battler);
 bool32 IsTrainerSlideInitialized(enum BattlerId battler, enum TrainerSlideType slideId);
 bool32 IsTrainerSlidePlayed(enum BattlerId battler, enum TrainerSlideType slideId);
 void InitalizeTrainerSlide(enum BattlerId battler, enum TrainerSlideType slideId);

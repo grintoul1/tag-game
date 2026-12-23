@@ -36,13 +36,13 @@ AquaHideout_1F_EventScript_FirstEntrance::
 	playse SE_PIN
 	applymovement OBJ_EVENT_ID_PLAYER, AquaHideout_1F_Movement_PlayerEnterHideout
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, AquaHideout_1F_Movement_EmmieEnterHideout
-	applymovement LOCALID_TABITHA, Common_Movement_ExclamationMark
+	applymovement LOCALID_AQUA_HIDEOUT_TABITHA, Common_Movement_ExclamationMark
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	msgbox AquaHideout_1F_Text_EmmieYouAgain, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_TABITHA, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_AQUA_HIDEOUT_TABITHA, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
 	msgbox AquaHideout_1F_Text_TabithaKnewYouWouldCome, MSGBOX_DEFAULT
 	closemessage
@@ -50,11 +50,11 @@ AquaHideout_1F_EventScript_FirstEntrance::
 	waitmovement 0
 	msgbox AquaHideout_1F_Text_EmmieYoureOneToTalk, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_TABITHA, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_AQUA_HIDEOUT_TABITHA, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
 	msgbox AquaHideout_1F_Text_TabithaNotHereForALecture, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_TABITHA, Common_Movement_FaceUp
+	applymovement LOCALID_AQUA_HIDEOUT_TABITHA, Common_Movement_FaceUp
 	waitmovement 0
 	msgbox AquaHideout_1F_Text_TabithaIveWatchedYou, MSGBOX_DEFAULT
 	closemessage
@@ -62,11 +62,11 @@ AquaHideout_1F_EventScript_FirstEntrance::
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_QuestionMark
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_WalkInPlaceFasterUp
-	applymovement LOCALID_TABITHA, Common_Movement_FaceLeft
+	applymovement LOCALID_AQUA_HIDEOUT_TABITHA, Common_Movement_FaceLeft
 	waitmovement 0
 	msgbox AquaHideout_1F_Text_EmmieHeDidWhat, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_TABITHA, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_AQUA_HIDEOUT_TABITHA, Common_Movement_WalkInPlaceFasterLeft
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_FaceRight
 	waitmovement 0
 	msgbox AquaHideout_1F_Text_TabithaTemporaryTruce, MSGBOX_DEFAULT
@@ -75,7 +75,7 @@ AquaHideout_1F_EventScript_FirstEntrance::
 	waitmovement 0
 	msgbox AquaHideout_1F_Text_EmmieDontLikeThis, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_TABITHA, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_AQUA_HIDEOUT_TABITHA, Common_Movement_WalkInPlaceFasterLeft
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_FaceRight
 	waitmovement 0
 	msgbox AquaHideout_1F_Text_TabithaThatSettlesIt, MSGBOX_DEFAULT
@@ -85,7 +85,7 @@ AquaHideout_1F_EventScript_FirstEntrance::
 	msgbox AquaHideout_1F_Text_EmmieBeRightHere, MSGBOX_DEFAULT
 	closemessage
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_FaceRight
-	applymovement LOCALID_TABITHA, AquaHideout_1F_Movement_TabithaJoin
+	applymovement LOCALID_AQUA_HIDEOUT_TABITHA, AquaHideout_1F_Movement_TabithaJoin
 	waitmovement 0
 	addobject LOCALID_EMMIE
 	clearflag FLAG_HIDE_AQUA_HIDEOUT_EMMIE
@@ -112,7 +112,7 @@ AquaHideout_1F_EventScript_LeavingHideout::
 	closemessage 
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, AquaHideout_1F_Movement_TabithaWaiting
 	waitmovement 0
-	addobject LOCALID_TABITHA
+	addobject LOCALID_AQUA_HIDEOUT_TABITHA
 	destroyfollowernpc
 	special ClearHideoutPool
 	applymovement OBJ_EVENT_ID_PLAYER, AquaHideout_1F_Movement_PlayerLeaving
@@ -129,9 +129,9 @@ AquaHideout_1F_EventScript_EnteringHideout::
 	setrespawn HEAL_LOCATION_LILYCOVE_CITY
 	applymovement OBJ_EVENT_ID_PLAYER, AquaHideout_1F_Movement_PlayerEnterHideout
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, AquaHideout_1F_Movement_EmmieEnterHideout
-	applymovement LOCALID_TABITHA, AquaHideout_1F_Movement_TabithaRejoin
+	applymovement LOCALID_AQUA_HIDEOUT_TABITHA, AquaHideout_1F_Movement_TabithaRejoin
 	waitmovement 0
-	applymovement LOCALID_TABITHA, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_AQUA_HIDEOUT_TABITHA, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
 	msgbox AquaHideout_1F_Text_TabithaThanksForComingBack, MSGBOX_DEFAULT
 	closemessage

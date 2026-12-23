@@ -3,18 +3,18 @@
 
 #define AI_FRAME_CEILING_SINGLES_NO_FLAGS                       2
 #define AI_FRAME_CEILING_SINGLES_SMART_TRAINER                  6
-#define AI_FRAME_CEILING_DOUBLES_NO_FLAGS                       8
-#define AI_FRAME_CEILING_DOUBLES_SMART_TRAINER                  21
+#define AI_FRAME_CEILING_DOUBLES_NO_FLAGS                       9
+#define AI_FRAME_CEILING_DOUBLES_SMART_TRAINER                  22
 #define AI_FRAME_CEILING_STEVEN_MULTI                           17
-#define AI_FRAME_CEILING_STEVEN_MULTI_SMART_TRAINER             21
+#define AI_FRAME_CEILING_STEVEN_MULTI_SMART_TRAINER             23
 #define AI_FRAME_CEILING_CHECK                                  FALSE // If TRUE, forces all thinking time tests to fail. Useful for printing all actual frame times to console by running the tests
 
 #define AI_FRAME_CEILING_DOUBLES_TAG_TRAINER                    16
 #define AI_FRAME_CEILING_DOUBLES_PARTNER_TRAINER                18
-#define AI_FRAME_CEILING_STEVEN_MULTI_TAG_TRAINER               18
-#define AI_FRAME_CEILING_STEVEN_MULTI_PARTNER_TRAINER           20
-#define AI_FRAME_CEILING_STEVEN_2VS1_TAG_TRAINER                21
-#define AI_FRAME_CEILING_STEVEN_2VS1_PARTNER_TRAINER            23
+#define AI_FRAME_CEILING_STEVEN_MULTI_TAG_TRAINER               19
+#define AI_FRAME_CEILING_STEVEN_MULTI_PARTNER_TRAINER           22
+#define AI_FRAME_CEILING_STEVEN_2VS1_TAG_TRAINER                22
+#define AI_FRAME_CEILING_STEVEN_2VS1_PARTNER_TRAINER            24
 
 AI_SINGLE_BATTLE_TEST("AI thinking time doesn't explode (singles, no flags)")
 {

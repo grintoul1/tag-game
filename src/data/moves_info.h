@@ -20002,7 +20002,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Hit everything and faint.\n"
             "Powers up on Misty Terrain."),
         .effect = EFFECT_TERRAIN_BOOST,
-        .power = 100,
+        .power = 200,
         .type = TYPE_FAIRY,
         .accuracy = 100,
         .pp = 5,
@@ -20013,7 +20013,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .dampBanned = TRUE,
         .argument.terrainBoost = {
             .terrain = B_TERRAIN_MISTY,
-            .percent = 50,
+            .percent = 25,
             .groundCheck = GROUND_CHECK_USER,
         },
         .contestEffect = CONTEST_EFFECT_GREAT_APPEAL_BUT_NO_MORE_MOVES,

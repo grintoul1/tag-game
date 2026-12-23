@@ -420,6 +420,20 @@ static bool32 SecondEventBlockEvents(struct BattleCalcValues *calcValues)
             effect = TRUE;
         gBattleStruct->eventState.battlerSwitchIn++;
         break;
+    case SECOND_EVENT_PARTNER_IMMUNITY_SLIDE:
+        switch (battler)
+        {
+        case B_BATTLER_2:
+            if (ShouldDoTrainerSlide(B_BATTLER_2, TRAINER_SLIDE_PARTNER_IMMUNITY_SWITCH))
+            {
+                BattleScriptCall(BattleScript_TrainerBSlideMsgRet);
+            }
+            break;
+        default:
+            break;
+        }
+        gBattleStruct->eventState.battlerSwitchIn++;
+        break;
     case SECOND_EVENT_BLOCK_COUNT:
         gBattleStruct->eventState.battlerSwitchIn++;
         break;

@@ -5,6 +5,7 @@
 #include "battle_controllers.h"
 #include "battle_gfx_sfx_util.h"
 #include "battle_interface.h"
+#include "battle_partner.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "battle_pyramid_bag.h"
@@ -1167,7 +1168,7 @@ static void DisplayPartyPokemonDataForChooseNumber(u8 slot)
     mon = &party[slot];
 
     // Hideout player exchange
-    if (VarGet(VAR_TEMP_3) == 2)
+    if (VarGet(VAR_TEMP_3) == 2 && !IsStoryMulti())
     {
         switch (slot)
         {
@@ -1189,7 +1190,7 @@ static void DisplayPartyPokemonDataForChooseNumber(u8 slot)
                 break;
         }
     }
-    else if (VarGet(VAR_TEMP_3) == 3)
+    else if (VarGet(VAR_TEMP_3) == 3 && !IsStoryMulti())
     {
         switch (slot)
         {
@@ -4510,7 +4511,7 @@ static void CursorCb_Enter(u8 taskId)
         maxBattlers = ((gSpecialVar_0x8000 > gEliteFourPoolCount) && (gEliteFourPoolCount > 0)) ? gEliteFourPoolCount : gSpecialVar_0x8000;
     else
         maxBattlers = GetMaxBattleEntries();
-    if ((VarGet(VAR_TEMP_3) == 3
+    if (((VarGet(VAR_TEMP_3) == 3
     && (gPartyMenu.slotId == 0
     || gPartyMenu.slotId == 1
     || gPartyMenu.slotId == 2))
@@ -4518,6 +4519,7 @@ static void CursorCb_Enter(u8 taskId)
     && (gPartyMenu.slotId == 3
     || gPartyMenu.slotId == 4
     || gPartyMenu.slotId == 5)))
+    && !IsStoryMulti())
     {
         StringExpandPlaceholders(gStringVar4, gText_CannotSelectPkmn);
         PlaySE(SE_FAILURE);

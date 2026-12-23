@@ -1629,7 +1629,10 @@ bool32 ShouldSwitch(enum BattlerId battler)
     // FindMon functions can prompt a switch to specific party members that override GetMostSuitableMonToSwitchInto
     // The rest can prompt a switch to party member returned by GetMostSuitableMonToSwitchInto
     if (PartnerFindMonThatAbsorbsOpponentsMove(switchContext.battler))
+    {
+        TryInitializeTrainerSlidePartnerImmunitySwitch(switchContext.battler);
         return TRUE;
+    }
     if ((gBattleMons[switchContext.battler].hp * 2) <= gBattleMons[switchContext.battler].maxHP)
         return FALSE;
     if (ShouldSwitchIfWonderGuard(&switchContext))
