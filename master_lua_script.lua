@@ -1,11 +1,10 @@
 -- you do not need this lua script, though it will allow you to with mgba 0.10 to export your pokemon to the calc
--- to use download this file on mgba select tools->scripting then file->open and open this file
+-- to use, download this file on mgba select tools->scripting then file->open and open this file
 
 -- The below configs should be set to false if you want lua_update_script.py to not parse them to the
 -- public_lua_script.lua
 
 local configOverlayPokemon = true
-local configCompanion = false
 local configPokemonEditing = true
 local configPreDamage = true
 local configPreStatus = true
@@ -19,135 +18,123 @@ overlayConfig.frameCounter = 0
 overlayConfig.checkInterval = 300
 overlayConfig.debug = true
 
-local companionConfig = {}
-companionConfig.enabled = false
-companionConfig.processParty = true
-companionConfig.processBoxes = true
-companionConfig.frameCounter = 0
-companionConfig.checkInterval = 300
-companionConfig.debug = true
-
 --Start configOverlayPokemon
 
 -- GF HEADER
-local gfHeaderAdr = 0x08000100 -- 0x104 src/rom_header_gf.o
+local gfHeaderAdr = 0x08000100              -- 0x104 src/rom_header_gf.o
 
 local GFRomHeader = {
-    version                = 0x00, -- u32 version
-    language               = 0x04, -- u32 language
-    gameName               = 0x08, -- 32 bytes -- u8 gameName[32]
-    monFrontPics           = 0x28, -- const struct CompressedSpriteSheet *monFrontPics
-    monBackPics            = 0x2C, -- const struct CompressedSpriteSheet *monBackPics
-    monNormalPalettes      = 0x30, -- const struct SpritePalette *monNormalPalettes
-    monShinyPalettes       = 0x34, -- const struct SpritePalette *monShinyPalettes
-    monIcons               = 0x38, -- const u8 *const *monIcons
-    monIconPaletteIds      = 0x3C, -- const u8 *monIconPaletteIds
-    monIconPalettes        = 0x40, -- const struct SpritePalette *monIconPalettes
-    monSpeciesNames        = 0x44, -- const u8 (*monSpeciesNames)[]
-    moveNames              = 0x48, -- const u8 (*moveNames)[]
-    decorations            = 0x4C, -- const struct Decoration *decorations
-    flagsOffset            = 0x50, -- u32 flagsOffset
-    varsOffset             = 0x54, -- u32 varsOffset
-    pokedexOffset          = 0x58, -- u32 pokedexOffset
-    seen1Offset            = 0x5C, -- u32 seen1Offset
-    seen2Offset            = 0x60, -- u32 seen2Offset
-    pokedexVar             = 0x64, -- u32 pokedexVar
-    pokedexFlag            = 0x68, -- u32 pokedexFlag
-    mysteryEventFlag       = 0x6C, -- u32 mysteryEventFlag
-    pokedexCount           = 0x70, -- u32 pokedexCount
-    playerNameLength       = 0x74, -- u8 playerNameLength
-    trainerNameLength      = 0x75, -- u8 trainerNameLength
-    pokemonNameLength1     = 0x76, -- u8 pokemonNameLength1
-    pokemonNameLength2     = 0x77, -- u8 pokemonNameLength2
-    unk5                   = 0x78, -- u8 unk5
-    unk6                   = 0x79, -- u8 unk6
-    unk7                   = 0x7A, -- u8 unk7
-    unk8                   = 0x7B, -- u8 unk8
-    unk9                   = 0x7C, -- u8 unk9
-    unk10                  = 0x7D, -- u8 unk10
-    unk11                  = 0x7E, -- u8 unk11
-    unk12                  = 0x7F, -- u8 unk12
-    unk13                  = 0x80, -- u8 unk13
-    unk14                  = 0x81, -- u8 unk14
-    unk15                  = 0x82, -- u8 unk15
-    unk16                  = 0x83, -- u8 unk16
-    unk17                  = 0x84, -- u8 unk17
-    gfPadding              = 0x85, -- (padding: 3 bytes for alignment)
-    saveBlock2Size         = 0x88, -- u32 saveBlock2Size
-    saveBlock1Size         = 0x8C, -- u32 saveBlock1Size
-    partyCountOffset       = 0x90, -- u32 partyCountOffset
-    partyOffset            = 0x94, -- u32 partyOffset
-    warpFlagsOffset        = 0x98, -- u32 warpFlagsOffset
-    trainerIdOffset        = 0x9C, -- u32 trainerIdOffset
-    playerNameOffset       = 0xA0, -- u32 playerNameOffset
-    playerGenderOffset     = 0xA4, -- u32 playerGenderOffset
-    frontierStatusOffset   = 0xA8,
-    frontierStatusOffset2  = 0xAC,
-    externalEventFlagsOffset = 0xB0,
-    externalEventDataOffset  = 0xB4,
-    unk18                  = 0xB8,
-    speciesInfo            = 0xBC,
-    abilityNames           = 0xC0,
-    abilityDescriptions    = 0xC4,
-    items                  = 0xC8,
-    moves                  = 0xCC,
-    ballGfx                = 0xD0,
-    ballPalettes           = 0xD4,
-    gcnLinkFlagsOffset     = 0xD8,
-    gameClearFlag          = 0xDC,
-    ribbonFlag             = 0xE0,
-    bagCountItems          = 0xE4, -- u8 bagCountItems
-    bagCountKeyItems       = 0xE5, -- u8 bagCountKeyItems
-    bagCountPokeballs      = 0xE6, -- u8 bagCountPokeballs
-    bagCountTMHMs          = 0xE7, -- u8 bagCountTMHMs
-    bagCountBerries        = 0xE8, -- u8 bagCountBerries
-    pcItemsCount           = 0xE9,
-    pcItemsOffset          = 0xEC,
-    giftRibbonsOffset      = 0xF0,
-    enigmaBerryOffset      = 0xF4,  -- only if FREE_ENIGMA_BERRY == FALSE
-    enigmaBerrySize        = 0xF8,  -- same condition
-    moveDescriptions       = 0xFC,
-    unk20                  = 0x100,
+    version                     = 0x00,     -- u32 version
+    language                    = 0x04,     -- u32 language
+    gameName                    = 0x08,     -- u8 gameName[32]
+    monFrontPics                = 0x28,     -- const struct CompressedSpriteSheet *monFrontPics
+    monBackPics                 = 0x2C,     -- const struct CompressedSpriteSheet *monBackPics
+    monNormalPalettes           = 0x30,     -- const struct SpritePalette *monNormalPalettes
+    monShinyPalettes            = 0x34,     -- const struct SpritePalette *monShinyPalettes
+    monIcons                    = 0x38,     -- const u8 *const *monIcons
+    monIconPaletteIds           = 0x3C,     -- const u8 *monIconPaletteIds
+    monIconPalettes             = 0x40,     -- const struct SpritePalette *monIconPalettes
+    monSpeciesNames             = 0x44,     -- const u8 (*monSpeciesNames)[]
+    moveNames                   = 0x48,     -- const u8 (*moveNames)[]
+    decorations                 = 0x4C,     -- const struct Decoration *decorations
+    flagsOffset                 = 0x50,     -- u32 flagsOffset
+    varsOffset                  = 0x54,     -- u32 varsOffset
+    pokedexOffset               = 0x58,     -- u32 pokedexOffset
+    seen1Offset                 = 0x5C,     -- u32 seen1Offset
+    seen2Offset                 = 0x60,     -- u32 seen2Offset
+    pokedexVar                  = 0x64,     -- u32 pokedexVar
+    pokedexFlag                 = 0x68,     -- u32 pokedexFlag
+    mysteryEventFlag            = 0x6C,     -- u32 mysteryEventFlag
+    pokedexCount                = 0x70,     -- u32 pokedexCount
+    playerNameLength            = 0x74,     -- u8 playerNameLength
+    trainerNameLength           = 0x75,     -- u8 trainerNameLength
+    pokemonNameLength1          = 0x76,     -- u8 pokemonNameLength1
+    pokemonNameLength2          = 0x77,     -- u8 pokemonNameLength2
+    unk5                        = 0x78,     -- u8 unk5
+    unk6                        = 0x79,     -- u8 unk6
+    unk7                        = 0x7A,     -- u8 unk7
+    unk8                        = 0x7B,     -- u8 unk8
+    unk9                        = 0x7C,     -- u8 unk9
+    unk10                       = 0x7D,     -- u8 unk10
+    unk11                       = 0x7E,     -- u8 unk11
+    unk12                       = 0x7F,     -- u8 unk12
+    unk13                       = 0x80,     -- u8 unk13
+    unk14                       = 0x81,     -- u8 unk14
+    unk15                       = 0x82,     -- u8 unk15
+    unk16                       = 0x83,     -- u8 unk16
+    unk17                       = 0x84,     -- u8 unk17
+    padding                     = 0x85,     -- (padding)
+    saveBlock2Size              = 0x88,     -- u32 saveBlock2Size
+    saveBlock1Size              = 0x8C,     -- u32 saveBlock1Size
+    partyCountOffset            = 0x90,     -- u32 partyCountOffset
+    partyOffset                 = 0x94,     -- u32 partyOffset
+    warpFlagsOffset             = 0x98,     -- u32 warpFlagsOffset
+    trainerIdOffset             = 0x9C,     -- u32 trainerIdOffset
+    playerNameOffset            = 0xA0,     -- u32 playerNameOffset
+    playerGenderOffset          = 0xA4,     -- u32 playerGenderOffset
+    frontierStatusOffset        = 0xA8,     -- u32 frontierStatusOffset
+    frontierStatusOffset2       = 0xAC,     -- u32 frontierStatusOffset2
+    externalEventFlagsOffset    = 0xB0,     -- u32 externalEventFlagsOffset
+    externalEventDataOffset     = 0xB4,     -- u32 externalEventDataOffset
+    unk18                       = 0xB8,     -- u32 unk18
+    speciesInfo                 = 0xBC,     -- const struct SpeciesInfo *speciesInfo
+    abilityNames                = 0xC0,     -- const u8 (*abilityNames)[]
+    abilityDescriptions         = 0xC4,     -- const u8 *const *abilityDescriptions
+    items                       = 0xC8,     -- const struct ItemInfo *items
+    moves                       = 0xCC,     -- const struct MoveInfo *moves
+    ballGfx                     = 0xD0,     -- const struct CompressedSpriteSheet *ballGfx
+    ballPalettes                = 0xD4,     -- const struct SpritePalette *ballPalettes
+    gcnLinkFlagsOffset          = 0xD8,     -- u32 gcnLinkFlagsOffset
+    gameClearFlag               = 0xDC,     -- u32 gameClearFlag
+    ribbonFlag                  = 0xE0,     -- u32 ribbonFlag
+    bagCountItems               = 0xE4,     -- u8 bagCountItems
+    bagCountKeyItems            = 0xE5,     -- u8 bagCountKeyItems
+    bagCountPokeballs           = 0xE6,     -- u8 bagCountPokeballs
+    bagCountTMHMs               = 0xE7,     -- u8 bagCountTMHMs
+    bagCountBerries             = 0xE8,     -- u8 bagCountBerries
+    pcItemsCount                = 0xE9,     -- u32 pcItemsCount
+    pcItemsOffset               = 0xEC,     -- u32 pcItemsOffset
+    giftRibbonsOffset           = 0xF0,     -- u32 giftRibbonsOffset
+    enigmaBerryOffset           = 0xF4,     -- u32 enigmaBerryOffset
+    enigmaBerrySize             = 0xF8,     -- u32 enigmaBerrySize
+    moveDescriptions            = 0xFC,     -- const u8 *moveDescriptions
+    unk20                       = 0x100,    -- u32 unk20
 }
 
 -- RHH HEADER
-local rhhHeaderAdr = 0x08000204 -- 0x18 src/rom_header_rhh.o
+local rhhHeaderAdr = 0x08000204             -- 0x18 src/rom_header_rhh.o
 
 local RHHRomHeader = {
-    rhhMagic                = 0x00,
-    expansionVersionMajor   = 0x06,
-    expansionVersionMinor   = 0x07,
-    expansionVersionPatch   = 0x08,
-    expansionVersionFlags   = 0x09,
-    movesCount              = 0x0A, -- u16
-    numSpecies              = 0x0C, -- u16
-    abilitiesCount          = 0x0E, -- u16
-    abilitiesPtr            = 0x10,
-    itemsCount              = 0x14,
-    itemNameLength          = 0x16,
-    moveNameLength          = 0x17,
-    pokemonStorage          = 0x18,
-    regionMapEntries        = 0x1C,
-    playerParty             = 0x20,
-    playerPartyCount        = 0x24, -- u8
-    boxPokemonSize          = 0x28, -- u32
-    partyPokemonSize        = 0x2C, -- u32
-    speciesSize             = 0x30, -- u32
-    movesSize               = 0x34, -- u32
-    abilitySize             = 0x38, -- u32
-    regionMapEntrySize      = 0x3C, -- u32
-    itemSize                = 0x40, -- u32
-    speciesNameOffset       = 0x44, -- u32
-    mapNameOffset           = 0x48, -- u32
-    itemNameOffset          = 0x4C, -- u32
-    metLocationCount        = 0x50, -- u16
-    abilityNameLength       = 0x52, -- u8
+    rhhMagic                    = 0x00,     -- char rhh_magic[6]
+    expansionVersionMajor       = 0x06,     -- u8 expansionVersionMajor
+    expansionVersionMinor       = 0x07,     -- u8 expansionVersionMinor
+    expansionVersionPatch       = 0x08,     -- u8 expansionVersionPatch
+    expansionVersionFlags       = 0x09,     -- u8 expansionVersionFlags
+    movesCount                  = 0x0A,     -- u16 movesCount
+    numSpecies                  = 0x0C,     -- u16 numSpecies
+    abilitiesCount              = 0x0E,     -- u16 abilitiesCount
+    abilities                   = 0x10,     -- const struct AbilityInfo *abilities
+    itemsCount                  = 0x14,     -- u16 itemsCount
+    itemNameLength              = 0x16,     -- u8 itemNameLength
+    moveNameLength              = 0x17,     -- u8 moveNameLength
+    pokemonStorage              = 0x18,     -- struct PokemonStorage *pokemonStorage
+    regionMapEntries            = 0x1C,     -- const struct RegionMapLocation *regionMapEntries
+    playerParty                 = 0x20,     -- struct Pokemon *playerParty
+    playerPartyCount            = 0x24,     -- u8 playerPartyCount
+    boxPokemonSize              = 0x28,     -- u32 boxPokemonSize
+    partyPokemonSize            = 0x2C,     -- u32 partyPokemonSize
+    speciesSize                 = 0x30,     -- u32 speciesSize
+    movesSize                   = 0x34,     -- u32 movesSize
+    abilitySize                 = 0x38,     -- u32 abilitySize
+    regionMapEntrySize          = 0x3C,     -- u32 regionMapEntrySize
+    itemSize                    = 0x40,     -- u32 itemSize
+    speciesNameOffset           = 0x44,     -- u32 speciesNameOffset
+    mapNameOffset               = 0x48,     -- u32 mapNameOffset
+    itemNameOffset              = 0x4C,     -- u32 itemNameOffset
+    metLocationCount            = 0x50,     -- u16 metLocationCount
+    abilityNameLength           = 0x52,     -- u8 abilityNameLength
 }
 
--- From header
--- local saveBlock1Adr = emu:read32(rhhHeaderAdr + RHHRomHeader.saveBlock1)
--- local saveBlock2Adr = emu:read32(rhhHeaderAdr + RHHRomHeader.saveBlock2)
--- local saveBlock3Adr = emu:read32(rhhHeaderAdr + RHHRomHeader.saveBlock3)
 
 local terminator=0xFF
 local monNameLength = emu:read8(gfHeaderAdr + GFRomHeader.pokemonNameLength1) -- POKEMON_NAME_LENGTH
@@ -170,7 +157,7 @@ local movesCount = emu:read16(rhhHeaderAdr + RHHRomHeader.movesCount) -- MOVES_C
 local moveNameLength = emu:read8(rhhHeaderAdr + RHHRomHeader.moveNameLength) -- MOVE_NAME_LENGTH
 
 -- Abilities
-local abilityInfo = emu:read32(rhhHeaderAdr + RHHRomHeader.abilitiesPtr) -- gAbilitiesInfo
+local abilityInfo = emu:read32(rhhHeaderAdr + RHHRomHeader.abilities) -- gAbilitiesInfo
 local abilitySize = emu:read32(rhhHeaderAdr + RHHRomHeader.abilitySize) -- sizeof(struct AbilityInfo)
 local abilitiesCount = emu:read16(rhhHeaderAdr + RHHRomHeader.abilitiesCount) -- ABILITIES_COUNT
 local abilityNameLength = emu:read8(rhhHeaderAdr + RHHRomHeader.abilityNameLength) -- ABILITY_NAME_LENGTH
@@ -219,15 +206,6 @@ function getMoveName(n)
     return name
 end
 
---function getMonsName(n)
---    local speciesAdr = speciesInfo + (speciesStructSize * n) + speciesNameOffset
---
---    local nameBytes = emu:readRange(speciesAdr, monNameLength)
---    local name = toString(nameBytes)
---    console:log(string.format("Species name: %s", name))
---    return name
---end
-
 function getAbilityName(n)
     local abilityInfoAddr = abilityInfo + (abilitySize * n)
 
@@ -272,20 +250,6 @@ function getMoveTable()
         i = i + 1
     end
 end
-
---mons2 = {}
---
----- sort of works but doesn't do forms
---function getMonsTable()
---    mons2[0] = ""
---    monsTableBuffer:print(mons2[0])
---    i = 1
---    while i < numSpecies do
---        mons2[i] = string.format("%s",getMonsName(i))
---        monsTableBuffer:print(mons2[i])
---        i = i + 1
---    end
---end
 
 abilities = {}
 
@@ -3910,7 +3874,7 @@ function update()
         -- Increment the frame counter for party/box checks
         overlayConfig.frameCounter = (overlayConfig.frameCounter + 1)
 
-        -- Only check every X frames to avoid performance issues
+        -- Only check every X frames to reduce performance issues
         if overlayConfig.frameCounter >= overlayConfig.checkInterval then
             overlayConfig.frameCounter = 0
             overlay()
@@ -3918,26 +3882,6 @@ function update()
     end
 
 --End configOverlayPokemon
-
---Start configCompanion
-
-    if companionConfig.enabled then
-        if not companionConfig.processParty and not companionConfig.processBoxes then
-            console:log("ERROR: companionConfig.processParty and companionConfig.processBoxes are both currently false.")
-            return
-        end
-
-        -- Increment the frame counter for party/box checks
-        companionConfig.frameCounter = (companionConfig.frameCounter + 1)
-
-        -- Only check every X frames to avoid performance issues
-        if companionConfig.frameCounter >= companionConfig.checkInterval then
-            companionConfig.frameCounter = 0
-            companion()
-        end
-    end
-
---End configCompanion
 
 end
 
@@ -4082,249 +4026,7 @@ end
 
 --End configOverlayPokemon
 
-function companionEnable()
-    if not companionBufferWindow then
-        companionBufferWindow = console:createBuffer("Companion Export")
-        companionBufferWindow:setSize(200,1000)
-    end
-    if not companionConfig.processParty and not companionConfig.processBoxes then
-        console:log("ERROR: companionConfig.processParty and companionConfig.processBoxes are both currently false.")
-        return
-    end
-    if companionConfig.enabled == false then
-        companionConfig.enabled = true
-        console:log("companion.json writing enabled.")
-    else
-        console:log("ERROR: companion.json already enabled.")
-    end
-end
-
-function companionDisable()
-    if companionConfig.enabled == true then
-        companionConfig.enabled = false
-        console:log("companion.json writing disabled.")
-    else
-        console:log("ERROR: companion.json writing not currently enabled.")
-    end
-end
-
-function companion()
-    if companionConfig.enabled == false then
-		console:log("ERROR: please run companionEnable() first.")
-		return
-    end
-
-    str = "{\n"
-    if companionConfig.processParty then
-        str = getPartyCompanion()
-    end
-    if companionConfig.processBoxes then
-        str = getBoxCompanion()
-    end
-    str = str .. "}"
-    local file = io.open("companion.json", "w"):close()
-    file = io.open("companion.json", "w")
-    io.output(file)
-    companionBufferWindow:clear()
-    companionBufferWindow:print(str)
-    io.write(str)
-    io.close(file)
-end
-
-function getPartyCompanion()
-	local party = {}
-	local monStart = partyloc
-    mon = ""
-    variant = ""
-    str = str .. "  \"party\": [\n"
-	for i = 1, emu:read8(partyCount) do
-		party[i] = readBoxMon(monStart)
-        str = str .. "      {\n"
-        str = str .. "          \"dexnumber\": " 
-
-        -- EE defines different forms as different species which don't always match the dex number. 
-        -- This if block cleanses forms back to dex number and adds the form on a separate line.
-        if string.find(mons[party[i].species],"Nidoran") then
-            -- Dex number
-	        str = str .. string.format("%d,\n", dexNumber[party[i].species])
-            -- Species name
-	        str = str .. string.format("          \"species\": \"%s\",\n", mons[dexNumber[party[i].species]])
-            -- Form
-            str = str .. "          \"form\": \"standard\",\n"
-        elseif string.find(mons[party[i].species],"-") then
-            sep = string.find(mons[party[i].species],"-")
-            -- Dex number
-            str = str .. string.format("%d,\n", dexNumber[party[i].species])
-            -- Species name
-            str = str .. string.format("          \"species\": \"%s\",\n", mons[dexNumber[party[i].species]])
-            -- Form
-            str = str .. "          \"form\": \""
-            mon = mons[party[i].species]
-            variant = string.sub(mon, sep + 1, 100)
-            variant = string.gsub(variant, "%-", "")
-            str = str .. string.lower(variant)
-            str = str .. "\",\n"
-        -- Enamorus is the last mon before a big block of different forms
-        elseif party[i].species > 905 then
-            -- Dex number
-	        str = str .. string.format("%d,\n", dexNumber[party[i].species])
-            -- Species
-	        str = str .. string.format("          \"species\": \"%s\",\n", mons[party[i].species])
-            -- Form, for format consistency
-            str = str .. "          \"form\": \"standard\",\n"
-        else
-            -- Dex number
-	        str = str .. string.format("%d,\n", party[i].species)
-            -- Species
-	        str = str .. string.format("          \"species\": \"%s\",\n", mons[dexNumber[party[i].species]])
-            -- Form, for format consistency
-            str = str .. "          \"form\": \"standard\",\n"
-        end
-
-	    str = str .. string.format("          \"nickname\": \"%s\",\n", party[i].nickname)
-	    str = str .. string.format("          \"level\": %d,\n", calcLevel(party[i].experience, party[i].species))
-	    str = str .. string.format("          \"ivs\": [%d, %d, %d, %d, %d, %d],\n", party[i].hpIV, party[i].attackIV, party[i].defenseIV, party[i].spAttackIV, party[i].spDefenseIV, party[i].speedIV)
-	    str = str .. string.format("          \"nature\": \"%s\",\n", getNature(party[i]))
-	    str = str .. string.format("          \"ability\": \"%s\",\n", getAbility(party[i]))
-	    str = str .. string.format("          \"held_item\": \"%s\",\n", item[party[i].heldItem])
-	    str = str .. string.format("          \"met_location\": \"%s\",\n", metLocation[party[i].metLocation])
-	    str = str .. string.format("          \"met_level\": \"%d\",\n", party[i].metLevel)
-	    str = str .. string.format("          \"pokeball\": \"%s\",\n", tostring(pokeballType[party[i].pokeball]))
-	    str = str .. string.format("          \"shiny\": \"%d\",\n", party[i].shinyModifier)
-	    str = str .. "          \"gender\": \""
-
-        local genderRatio = emu:read8(speciesInfo + (speciesStructSize * party[i].species) + 0x12)
-        if (genderRatio == 0xFF) then
-            str = str .. "None\",\n"
-        elseif (genderRatio > (party[i].personality & 0xFF)) then
-            str = str .. "Female\",\n"
-        else
-            str = str .. "Male\",\n"
-        end
-
-	    str = str .. string.format("          \"moves\": \"[%s, %s, %s, %s]\",\n", move[party[i].moves[1] + 1], move[party[i].moves[2] + 1], move[party[i].moves[3] + 1], move[party[i].moves[4] + 1])
-        
-        if (readPartyMon(monStart + partyMonSize).species ~= 0) or companionConfig.processBoxes then
-            str = str .. "      },\n"
-        else
-            str = str .. "      }\n"
-        end
-
-		monStart = monStart + partyMonSize
-	end
-    if companionConfig.processBoxes then
-        str = str .. "  ],\n"
-    else
-        str = str .. "  ]\n"
-    end
-	return str
-end
-
-function getBoxCompanion()
-    address = storageLoc + 4
-    local pokemon = readBoxMon(address)
-    mon = ""
-    variant = ""
-    str = str .. "  \"boxes\": {\n"
-    i = 1
-    j = 1
-    k = 1
-    while j < 15 do
-        str = str .. "      \"" .. string.format("%d",j) .. "\": [\n"
-        while i < 30 do
-            if (emu:read32(address) ~=0) then
-                pokemon = readBoxMon(address)
-
-                str = str .. "          {\n"
-                str = str .. "            \"dexnumber\": " 
-
-                -- EE defines different forms as different species which don't always match the dex number. 
-                -- This if block cleanses forms back to dex number and adds the form on a separate line.
-                if string.find(mons[pokemon.species],"Nidoran") then
-                    -- Dex number
-                    str = str .. string.format("%d,\n", dexNumber[pokemon.species])
-                    -- Species name
-                    str = str .. string.format("            \"species\": \"%s\",\n", mons[dexNumber[pokemon.species]])
-                    -- Form
-                    str = str .. "            \"form\": \"standard\",\n"
-                elseif string.find(mons[pokemon.species],"-") then
-                    sep = string.find(mons[pokemon.species],"-")
-                    -- Dex number
-                    str = str .. string.format("%d,\n", dexNumber[pokemon.species])
-                    -- Species name
-                    str = str .. string.format("            \"species\": \"%s\",\n", mons[dexNumber[pokemon.species]])
-                    -- Form
-                    str = str .. "            \"form\": \""
-                    mon = mons[pokemon.species]
-                    variant = string.sub(mon, sep + 1, 100)
-                    variant = string.gsub(variant, "%-", "")
-                    str = str .. string.lower(variant)
-                    str = str .. "\",\n"
-                -- Enamorus is the last mon before a big block of different forms
-                elseif pokemon.species > 905 then
-                    -- Dex number
-                    str = str .. string.format("%d,\n", dexNumber[pokemon.species])
-                    -- Species
-                    str = str .. string.format("            \"species\": \"%s\",\n", mons[pokemon.species])
-                    -- Form, for format consistency
-                    str = str .. "            \"form\": \"standard\",\n"
-                else
-                    -- Dex number
-                    str = str .. string.format("%d,\n", pokemon.species)
-                    -- Species
-                    str = str .. string.format("            \"species\": \"%s\",\n", mons[dexNumber[pokemon.species]])
-                    -- Form, for format consistency
-                    str = str .. "            \"form\": \"standard\",\n"
-                end
-
-                str = str .. string.format("            \"nickname\": \"%s\",\n", pokemon.nickname)
-                str = str .. string.format("            \"level\": %d,\n", calcLevel(pokemon.experience, pokemon.species))
-                str = str .. string.format("            \"ivs\": [%d, %d, %d, %d, %d, %d],\n", pokemon.hpIV, pokemon.attackIV, pokemon.defenseIV, pokemon.spAttackIV, pokemon.spDefenseIV, pokemon.speedIV)
-                str = str .. string.format("            \"nature\": \"%s\",\n", getNature(pokemon))
-                str = str .. string.format("            \"ability\": \"%s\",\n", getAbility(pokemon))
-                str = str .. string.format("            \"held_item\": \"%s\",\n", item[pokemon.heldItem])
-                str = str .. string.format("            \"met_location\": \"%s\",\n", metLocation[pokemon.metLocation])
-                str = str .. string.format("            \"met_level\": \"%d\",\n", pokemon.metLevel)
-                str = str .. string.format("            \"pokeball\": \"%s\",\n", tostring(pokeballType[pokemon.pokeball]))
-                str = str .. string.format("            \"shiny\": \"%d\",\n", pokemon.shinyModifier)
-                str = str .. "              \"gender\": \""
-
-                local genderRatio = emu:read8(speciesInfo + (speciesStructSize * pokemon.species) + 0x12)
-                if (genderRatio == 0xFF) then
-                    str = str .. "None\",\n"
-                elseif (genderRatio > (pokemon.personality & 0xFF)) then
-                    str = str .. "Female\",\n"
-                else
-                    str = str .. "Male\",\n"
-                end
-
-                str = str .. string.format("            \"moves\": \"[%s, %s, %s, %s]\",\n", move[pokemon.moves[1]], move[pokemon.moves[2]], move[pokemon.moves[3]], move[pokemon.moves[4]])
-                
-                if i < 29 then
-                    str = str .. "          },\n"
-                else
-                    str = str .. "          }\n"
-                end
-            end
-
-            address = address + boxMonSize
-            i = i + 1
-        end
-        if j < 14 then
-            str = str .. "      ],\n"
-        else
-            str = str .. "      ]\n"
-        end
-    j = j + 1
-    end
-    str = str .. "  }\n"
-
-	return str
-end
-
---End configCompanion
-
-function export() -- P_LUA_SCRIPT_EXPORT
+function export()
 	if not partyBuffer then
 		console:log("error")
 		return
@@ -4343,49 +4045,49 @@ end
 
 --Start configPokemonEditing
 
-function setIVs(slot, IVs) -- P_LUA_SCRIPT_STATS
+function setIVs(slot, IVs)
     local address = getSlotAddress(slot)
     setBoxMon(address, nil, IVs, nil, nil, nil, nil, nil, nil)
 end
 
-function perfect(slot, newNature) -- P_LUA_SCRIPT_STATS
+function perfect(slot, newNature)
     local address = getSlotAddress(slot)
     setBoxMon(address, newNature, {31, 31, 31, 31, 31, 31}, nil, nil, nil, nil,
               nil, nil)
 end
 
-function setMove(slot, moveSlot, moveName) -- P_LUA_SCRIPT_MOVES
+function setMove(slot, moveSlot, moveName)
     local address = getSlotAddress(slot)
     setBoxMon(address, nil, nil, moveSlot, moveName, nil, nil, nil, nil)
 
 end
 
-function setNature(slot, newNature) -- P_LUA_SCRIPT_STATS
+function setNature(slot, newNature)
     local address = getSlotAddress(slot)
     setBoxMon(address, newNature, nil, nil, nil, nil, nil, nil, nil)
 end
 
-function setNatureAndIVs(slot, newNature, IVs) -- P_LUA_SCRIPT_STATS
+function setNatureAndIVs(slot, newNature, IVs)
     local address = getSlotAddress(slot)
     setBoxMon(address, newNature, IVs, nil, nil, nil, nil, nil, nil)
 end
 
-function setLevel(slot, newLevel) -- P_LUA_SCRIPT_POKEMON
+function setLevel(slot, newLevel)
     local address = getSlotAddress(slot)
     setBoxMon(address, nil, nil, nil, nil, newLevel, nil, nil, nil)
 end
 
-function setSpecies(slot, newSpecies) -- P_LUA_SCRIPT_POKEMON
+function setSpecies(slot, newSpecies)
     local address = getSlotAddress(slot)
     setBoxMon(address, nil, nil, nil, nil, nil, newSpecies, nil, nil)
 end
 
-function setAbility(slot, newAbilityNum) -- P_LUA_SCRIPT_POKEMON
+function setAbility(slot, newAbilityNum)
     local address = getSlotAddress(slot)
     setBoxMon(address, nil, nil, nil, nil, nil, nil, newAbilityNum, nil)
 end
 
-function setItem(slot, newHeldItem) -- P_LUA_SCRIPT_ITEMS
+function setItem(slot, newHeldItem)
     local address = getSlotAddress(slot)
     setBoxMon(address, nil, nil, nil, nil, nil, nil, nil, newHeldItem)
 end
