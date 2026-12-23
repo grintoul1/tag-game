@@ -66,6 +66,19 @@ SINGLE_BATTLE_TEST("Rest fails if the user is protected by Shields Down")
     }
 }
 
+SINGLE_BATTLE_TEST("Rest fails if the user is protected by Shields Up")
+{
+    GIVEN {
+        PLAYER(SPECIES_MINIOR_METEOR) { Ability(ABILITY_SHIELDS_UP); HP(1); MaxHP(300); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_REST); }
+    } SCENE {
+        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_REST, player);
+    } THEN {
+        EXPECT(!(player->status1 & STATUS1_SLEEP));
+    }
+}
 SINGLE_BATTLE_TEST("Rest fails if the user is protected by Electric/Misty Terrain")
 {
     enum Move move;

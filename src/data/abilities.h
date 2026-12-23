@@ -2520,6 +2520,19 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 4,
     },
 
+    [ABILITY_SHIELDS_UP] =
+    {
+        .name = _("Shields Up"),
+        .description = COMPOUND_STRING("Shell covers at half HP."),
+        .aiRating = 6,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+        .failsOnImposter = TRUE,
+    },
+
     [ABILITY_PIERCING_DRILL] =
     {
         .name = _("Piercing Drill"),

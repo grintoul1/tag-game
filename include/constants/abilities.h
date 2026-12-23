@@ -347,6 +347,7 @@ enum __attribute__((packed)) Ability
     ABILITY_HAIL_WARNING = ABILITIES_COUNT_GEN9,
     ABILITY_SNOW_FORCE = 322, // used
     ABILITY_FROST_BODY = 323, // used
+    ABILITY_SHIELDS_UP = 324, // NOT USED
     ABILITIES_COUNT,
 };
 

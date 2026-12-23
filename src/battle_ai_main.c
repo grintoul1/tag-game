@@ -1655,6 +1655,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 RETURN_SCORE_MINUS(10);
             break;
         case ABILITY_SHIELDS_DOWN:
+        case ABILITY_SHIELDS_UP:
             if (IsShieldsDownProtected(battlerAtk, aiData->abilities[battlerAtk]) && IsNonVolatileStatusMove(move))
                 RETURN_SCORE_MINUS(10);
             break;
@@ -7408,6 +7409,7 @@ static s32 AI_PartnerTrainer(enum BattlerId battlerAtk, enum BattlerId battlerDe
                     ADJUST_AND_RETURN_SCORE(NO_DAMAGE_OR_FAILS);
                 break;
             case ABILITY_SHIELDS_DOWN:
+            case ABILITY_SHIELDS_UP:
                 if (IsShieldsDownProtected(battlerDef, aiData->abilities[battlerDef]) && IsNonVolatileStatusMove(move))
                     ADJUST_AND_RETURN_SCORE(NO_DAMAGE_OR_FAILS);
                 break;
@@ -12429,6 +12431,7 @@ static s32 AI_TagOpponent(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
                     ADJUST_AND_RETURN_SCORE(NO_DAMAGE_OR_FAILS);
                 break;
             case ABILITY_SHIELDS_DOWN:
+            case ABILITY_SHIELDS_UP:
                 if (IsShieldsDownProtected(battlerDef, aiData->abilities[battlerDef]) && IsNonVolatileStatusMove(move))
                     ADJUST_AND_RETURN_SCORE(NO_DAMAGE_OR_FAILS);
                 break;
