@@ -5415,7 +5415,7 @@ u16 GetBattleBGM(void)
                     return MUS_VS_SINNOH_BRAIN;
             }
             return MUS_VS_FRONTIER_BRAIN;
-        case TRAINER_CLASS_SUSPICIOUS_GRUNT_AQUA_M...TRAINER_CLASS_SUSPICIOUS_GRUNTS_MAGMA:
+        case TRAINER_CLASS_ROCKET_M...TRAINER_CLASS_SUSPICIOUS_GRUNTS_MAGMA:
             switch (trainerId)
             {
                 case TRAINER_ROCKETS_ROUTE109_2:

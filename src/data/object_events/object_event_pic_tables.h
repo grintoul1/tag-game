@@ -1658,6 +1658,14 @@ static const struct SpriteFrameImage sPicTable_SuspiciousMagmaF[] = {
     overworld_ascending_frames(gObjectEventPic_SuspiciousMagmaF, 4, 2),
 };
 
+static const struct SpriteFrameImage sPicTable_RocketJames[] = {
+    overworld_ascending_frames(gObjectEventPic_RocketJames, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_RocketJessie[] = {
+    overworld_ascending_frames(gObjectEventPic_RocketJessie, 4, 2),
+};
+
 #if IS_FRLG
 
 static const struct SpriteFrameImage sPicTable_RedNormal[] = {

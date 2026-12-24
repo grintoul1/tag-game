@@ -406,6 +406,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SuspiciousA
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SuspiciousAquaF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SuspiciousMagmaM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SuspiciousMagmaF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketJames;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketJessie;
 // Begin Pokémon event objects
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokeBall;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Follower;
@@ -696,6 +698,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SUSPICIOUS_AQUA_MEMBER_F] = &gObjectEventGraphicsInfo_SuspiciousAquaF,
     [OBJ_EVENT_GFX_SUSPICIOUS_MAGMA_MEMBER_M] = &gObjectEventGraphicsInfo_SuspiciousMagmaM,
     [OBJ_EVENT_GFX_SUSPICIOUS_MAGMA_MEMBER_F] = &gObjectEventGraphicsInfo_SuspiciousMagmaF,
+    [OBJ_EVENT_GFX_ROCKET_JAMES]             = &gObjectEventGraphicsInfo_RocketJames,
+    [OBJ_EVENT_GFX_ROCKET_JESSIE]            = &gObjectEventGraphicsInfo_RocketJessie,
 #if IS_FRLG
     [OBJ_EVENT_GFX_RED_NORMAL] =               &gObjectEventGraphicsInfo_RedNormal,
     [OBJ_EVENT_GFX_RED_BIKE] =                 &gObjectEventGraphicsInfo_RedBike,

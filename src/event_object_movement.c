@@ -559,6 +559,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_SuspiciousAquaF,       OBJ_EVENT_PAL_TAG_SUSPICIOUS_AQUA_F},
     {gObjectEventPal_SuspiciousMagmaM,      OBJ_EVENT_PAL_TAG_SUSPICIOUS_MAGMA_M},
     {gObjectEventPal_SuspiciousMagmaF,      OBJ_EVENT_PAL_TAG_SUSPICIOUS_MAGMA_F},
+    {gObjectEventPal_RocketJames,           OBJ_EVENT_PAL_TAG_ROCKET_JAMES},
+    {gObjectEventPal_RocketJessie,          OBJ_EVENT_PAL_TAG_ROCKET_JESSIE},
 #if IS_FRLG
     {gObjectEventPal_PlayerFrlg,            OBJ_EVENT_PAL_TAG_PLAYER_RED},
     {gObjectEventPal_PlayerReflectionFrlg,  OBJ_EVENT_PAL_TAG_PLAYER_RED_REFLECTION},

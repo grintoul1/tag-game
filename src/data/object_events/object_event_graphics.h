@@ -503,6 +503,8 @@ const u16 gObjectEventPic_SuspiciousAquaM[] = INCGFX_U16("graphics/object_events
 const u16 gObjectEventPic_SuspiciousAquaF[] = INCGFX_U16("graphics/object_events/pics/people/suspicious_grunt_aqua_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_SuspiciousMagmaM[] = INCGFX_U16("graphics/object_events/pics/people/suspicious_grunt_magma_m.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_SuspiciousMagmaF[] = INCGFX_U16("graphics/object_events/pics/people/suspicious_grunt_magma_f.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_RocketJames[] = INCGFX_U16("graphics/object_events/pics/people/rocket_james.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_RocketJessie[] = INCGFX_U16("graphics/object_events/pics/people/rocket_jessie.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_PlayerFrlg[] = INCGFX_U16("graphics/object_events/palettes/player_frlg.pal", ".gbapal");
 const u16 gObjectEventPal_PlayerReflectionFrlg[] = INCGFX_U16("graphics/object_events/palettes/player_reflection_frlg.pal", ".gbapal");
 const u16 gObjectEventPal_NpcBlue[] = INCGFX_U16("graphics/object_events/palettes/npc_blue.pal", ".gbapal");
@@ -529,6 +531,8 @@ const u16 gObjectEventPal_SuspiciousAquaM[] = INCGFX_U16("graphics/object_events
 const u16 gObjectEventPal_SuspiciousAquaF[] = INCGFX_U16("graphics/object_events/palettes/suspicious_grunt_aqua_f.pal", ".gbapal");
 const u16 gObjectEventPal_SuspiciousMagmaM[] = INCGFX_U16("graphics/object_events/palettes/suspicious_grunt_magma_m.pal", ".gbapal");
 const u16 gObjectEventPal_SuspiciousMagmaF[] = INCGFX_U16("graphics/object_events/palettes/suspicious_grunt_magma_f.pal", ".gbapal");
+const u16 gObjectEventPal_RocketJames[] = INCGFX_U16("graphics/object_events/palettes/rocket_james.pal", ".gbapal");
+const u16 gObjectEventPal_RocketJessie[] = INCGFX_U16("graphics/object_events/palettes/rocket_jessie.pal", ".gbapal");
 
 #if IS_FRLG
 
