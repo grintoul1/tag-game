@@ -24,7 +24,6 @@
 #include "constants/battle_frontier.h"
 #include "constants/battle_special.h"
 
-static void HandleSpecialTrainerBattleEnd(void);
 static void Task_StartBattleAfterTransition(u8 taskId);
 static void UNUSED FillEReaderTrainerWithPlayerData(void);
 static void CopyEReaderTrainerFarewellMessage(void);
@@ -36,7 +35,7 @@ extern void FillTrainerParty(u16 trainerId, enum BattleTrainer trainer, u8 monCo
 static void SetEReaderTrainerChecksum(struct BattleTowerEReaderTrainer *ereaderTrainer);
 #endif //FREE_BATTLE_TOWER_E_READER
 
-static void HandleSpecialTrainerBattleEnd(void)
+void CB2_EndSpecialTrainerBattle(void)
 {
     s32 i;
 
@@ -54,14 +53,15 @@ static void HandleSpecialTrainerBattleEnd(void)
         CopyEReaderTrainerFarewellMessage();
         break;
     case SPECIAL_BATTLE_MULTI:
-        if (!AreMultiPartiesFullTeams())
+        if (AreMultiPartiesHalfTeams())
         {
-            for (i = 0; i < 3; i++)
+            for (i = 0; i < MULTI_PARTY_SIZE; i++)
             {
                 if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES))
                     gSaveBlock1Ptr->playerParty[i] = gParties[B_TRAINER_PLAYER][i];
             }
         }
+        gSpecialVar_Result = gBattleOutcome;
         break;
     }
 
@@ -72,7 +72,7 @@ static void Task_StartBattleAfterTransition(u8 taskId)
 {
     if (IsBattleTransitionDone() == TRUE)
     {
-        gMain.savedCallback = HandleSpecialTrainerBattleEnd;
+        gMain.savedCallback = CB2_EndSpecialTrainerBattle;
         SetMainCallback2(CB2_InitBattle);
         DestroyTask(taskId);
     }
@@ -151,6 +151,7 @@ void DoSpecialTrainerBattle(void)
                 gBattleTypeFlags = (BATTLE_TYPE_TRAINER | BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_DOUBLE);
                 (TRAINER_BATTLE_PARAM.opponentA = TRAINER_EMMIE_2);
                 gPartnerTrainerId = TRAINER_PARTNER(PARTNER_SHELLY_JAGGED_PASS);
+        DebugPrintf("Check4");
                 FillPartnerParty(gPartnerTrainerId);
             }
         }
@@ -437,7 +438,7 @@ static void UNUSED FillEReaderTrainerWithPlayerData(void)
     struct BattleTowerEReaderTrainer *ereaderTrainer = &gSaveBlock2Ptr->frontier.ereaderTrainer;
     s32 i, j;
 
-    if (gSaveBlock2Ptr->playerGender != MALE)
+    if (gSaveBlock2Ptr->playerGender != TRAINER_GENDER_MALE)
     {
         ereaderTrainer->facilityClass = gTowerFemaleFacilityClasses[(gSaveBlock2Ptr->playerTrainerId[0] + gSaveBlock2Ptr->playerTrainerId[1]
                                                         + gSaveBlock2Ptr->playerTrainerId[2] + gSaveBlock2Ptr->playerTrainerId[3]) % ARRAY_COUNT(gTowerFemaleFacilityClasses)].class;

@@ -1,11 +1,10 @@
 -- you do not need this lua script, though it will allow you to with mgba 0.10 to export your pokemon to the calc
--- to use download this file on mgba select tools->scripting then file->open and open this file
+-- to use, download this file on mgba select tools->scripting then file->open and open this file
 
 -- The below configs should be set to false if you want lua_update_script.py to not parse them to the
 -- public_lua_script.lua
 
 local configOverlayPokemon = true
-local configCompanion = false
 local configPokemonEditing = true
 local configPreDamage = true
 local configPreStatus = true
@@ -19,165 +18,170 @@ overlayConfig.frameCounter = 0
 overlayConfig.checkInterval = 300
 overlayConfig.debug = true
 
-local companionConfig = {}
-companionConfig.enabled = false
-companionConfig.processParty = true
-companionConfig.processBoxes = true
-companionConfig.frameCounter = 0
-companionConfig.checkInterval = 300
-companionConfig.debug = true
+--Start configOverlayPokemon
 
 -- GF HEADER
-local gfHeaderAdr = 0x08000100 -- 0x104 src/rom_header_gf.o
+local gfHeaderAdr = 0x08000100              -- 0x104 src/rom_header_gf.o
 
 local GFRomHeader = {
-    version                = 0x00, -- u32 version
-    language               = 0x04, -- u32 language
-    gameName               = 0x08, -- 32 bytes -- u8 gameName[32]
-    monFrontPics           = 0x28, -- const struct CompressedSpriteSheet *monFrontPics
-    monBackPics            = 0x2C, -- const struct CompressedSpriteSheet *monBackPics
-    monNormalPalettes      = 0x30, -- const struct SpritePalette *monNormalPalettes
-    monShinyPalettes       = 0x34, -- const struct SpritePalette *monShinyPalettes
-    monIcons               = 0x38, -- const u8 *const *monIcons
-    monIconPaletteIds      = 0x3C, -- const u8 *monIconPaletteIds
-    monIconPalettes        = 0x40, -- const struct SpritePalette *monIconPalettes
-    monSpeciesNames        = 0x44, -- const u8 (*monSpeciesNames)[]
-    moveNames              = 0x48, -- const u8 (*moveNames)[]
-    decorations            = 0x4C, -- const struct Decoration *decorations
-    flagsOffset            = 0x50, -- u32 flagsOffset
-    varsOffset             = 0x54, -- u32 varsOffset
-    pokedexOffset          = 0x58, -- u32 pokedexOffset
-    seen1Offset            = 0x5C, -- u32 seen1Offset
-    seen2Offset            = 0x60, -- u32 seen2Offset
-    pokedexVar             = 0x64, -- u32 pokedexVar
-    pokedexFlag            = 0x68, -- u32 pokedexFlag
-    mysteryEventFlag       = 0x6C, -- u32 mysteryEventFlag
-    pokedexCount           = 0x70, -- u32 pokedexCount
-    playerNameLength       = 0x74, -- u8 playerNameLength
-    trainerNameLength      = 0x75, -- u8 trainerNameLength
-    pokemonNameLength1     = 0x76, -- u8 pokemonNameLength1
-    pokemonNameLength2     = 0x77, -- u8 pokemonNameLength2
-    unk5                   = 0x78, -- u8 unk5
-    unk6                   = 0x79, -- u8 unk6
-    unk7                   = 0x7A, -- u8 unk7
-    unk8                   = 0x7B, -- u8 unk8
-    unk9                   = 0x7C, -- u8 unk9
-    unk10                  = 0x7D, -- u8 unk10
-    unk11                  = 0x7E, -- u8 unk11
-    unk12                  = 0x7F, -- u8 unk12
-    unk13                  = 0x80, -- u8 unk13
-    unk14                  = 0x81, -- u8 unk14
-    unk15                  = 0x82, -- u8 unk15
-    unk16                  = 0x83, -- u8 unk16
-    unk17                  = 0x84, -- u8 unk17
-    gfPadding              = 0x85, -- (padding: 3 bytes for alignment)
-    saveBlock2Size         = 0x88, -- u32 saveBlock2Size
-    saveBlock1Size         = 0x8C, -- u32 saveBlock1Size
-    partyCountOffset       = 0x90, -- u32 partyCountOffset
-    partyOffset            = 0x94, -- u32 partyOffset
-    warpFlagsOffset        = 0x98, -- u32 warpFlagsOffset
-    trainerIdOffset        = 0x9C, -- u32 trainerIdOffset
-    playerNameOffset       = 0xA0, -- u32 playerNameOffset
-    playerGenderOffset     = 0xA4, -- u32 playerGenderOffset
-    frontierStatusOffset   = 0xA8,
-    frontierStatusOffset2  = 0xAC,
-    externalEventFlagsOffset = 0xB0,
-    externalEventDataOffset  = 0xB4,
-    unk18                  = 0xB8,
-    speciesInfo            = 0xBC,
-    abilityNames           = 0xC0,
-    abilityDescriptions    = 0xC4,
-    items                  = 0xC8,
-    moves                  = 0xCC,
-    ballGfx                = 0xD0,
-    ballPalettes           = 0xD4,
-    gcnLinkFlagsOffset     = 0xD8,
-    gameClearFlag          = 0xDC,
-    ribbonFlag             = 0xE0,
-    bagCountItems          = 0xE4, -- u8 bagCountItems
-    bagCountKeyItems       = 0xE5, -- u8 bagCountKeyItems
-    bagCountPokeballs      = 0xE6, -- u8 bagCountPokeballs
-    bagCountTMHMs          = 0xE7, -- u8 bagCountTMHMs
-    bagCountBerries        = 0xE8, -- u8 bagCountBerries
-    pcItemsCount           = 0xE9,
-    pcItemsOffset          = 0xEC,
-    giftRibbonsOffset      = 0xF0,
-    enigmaBerryOffset      = 0xF4,  -- only if FREE_ENIGMA_BERRY == FALSE
-    enigmaBerrySize        = 0xF8,  -- same condition
-    moveDescriptions       = 0xFC,
-    unk20                  = 0x100,
+    version                     = 0x00,     -- u32 version
+    language                    = 0x04,     -- u32 language
+    gameName                    = 0x08,     -- u8 gameName[32]
+    monFrontPics                = 0x28,     -- const struct CompressedSpriteSheet *monFrontPics
+    monBackPics                 = 0x2C,     -- const struct CompressedSpriteSheet *monBackPics
+    monNormalPalettes           = 0x30,     -- const struct SpritePalette *monNormalPalettes
+    monShinyPalettes            = 0x34,     -- const struct SpritePalette *monShinyPalettes
+    monIcons                    = 0x38,     -- const u8 *const *monIcons
+    monIconPaletteIds           = 0x3C,     -- const u8 *monIconPaletteIds
+    monIconPalettes             = 0x40,     -- const struct SpritePalette *monIconPalettes
+    monSpeciesNames             = 0x44,     -- const u8 (*monSpeciesNames)[]
+    moveNames                   = 0x48,     -- const u8 (*moveNames)[]
+    decorations                 = 0x4C,     -- const struct Decoration *decorations
+    flagsOffset                 = 0x50,     -- u32 flagsOffset
+    varsOffset                  = 0x54,     -- u32 varsOffset
+    pokedexOffset               = 0x58,     -- u32 pokedexOffset
+    seen1Offset                 = 0x5C,     -- u32 seen1Offset
+    seen2Offset                 = 0x60,     -- u32 seen2Offset
+    pokedexVar                  = 0x64,     -- u32 pokedexVar
+    pokedexFlag                 = 0x68,     -- u32 pokedexFlag
+    mysteryEventFlag            = 0x6C,     -- u32 mysteryEventFlag
+    pokedexCount                = 0x70,     -- u32 pokedexCount
+    playerNameLength            = 0x74,     -- u8 playerNameLength
+    trainerNameLength           = 0x75,     -- u8 trainerNameLength
+    pokemonNameLength1          = 0x76,     -- u8 pokemonNameLength1
+    pokemonNameLength2          = 0x77,     -- u8 pokemonNameLength2
+    unk5                        = 0x78,     -- u8 unk5
+    unk6                        = 0x79,     -- u8 unk6
+    unk7                        = 0x7A,     -- u8 unk7
+    unk8                        = 0x7B,     -- u8 unk8
+    unk9                        = 0x7C,     -- u8 unk9
+    unk10                       = 0x7D,     -- u8 unk10
+    unk11                       = 0x7E,     -- u8 unk11
+    unk12                       = 0x7F,     -- u8 unk12
+    unk13                       = 0x80,     -- u8 unk13
+    unk14                       = 0x81,     -- u8 unk14
+    unk15                       = 0x82,     -- u8 unk15
+    unk16                       = 0x83,     -- u8 unk16
+    unk17                       = 0x84,     -- u8 unk17
+    padding                     = 0x85,     -- (padding)
+    saveBlock2Size              = 0x88,     -- u32 saveBlock2Size
+    saveBlock1Size              = 0x8C,     -- u32 saveBlock1Size
+    partyCountOffset            = 0x90,     -- u32 partyCountOffset
+    partyOffset                 = 0x94,     -- u32 partyOffset
+    warpFlagsOffset             = 0x98,     -- u32 warpFlagsOffset
+    trainerIdOffset             = 0x9C,     -- u32 trainerIdOffset
+    playerNameOffset            = 0xA0,     -- u32 playerNameOffset
+    playerGenderOffset          = 0xA4,     -- u32 playerGenderOffset
+    frontierStatusOffset        = 0xA8,     -- u32 frontierStatusOffset
+    frontierStatusOffset2       = 0xAC,     -- u32 frontierStatusOffset2
+    externalEventFlagsOffset    = 0xB0,     -- u32 externalEventFlagsOffset
+    externalEventDataOffset     = 0xB4,     -- u32 externalEventDataOffset
+    unk18                       = 0xB8,     -- u32 unk18
+    speciesInfo                 = 0xBC,     -- const struct SpeciesInfo *speciesInfo
+    abilityNames                = 0xC0,     -- const u8 (*abilityNames)[]
+    abilityDescriptions         = 0xC4,     -- const u8 *const *abilityDescriptions
+    items                       = 0xC8,     -- const struct ItemInfo *items
+    moves                       = 0xCC,     -- const struct MoveInfo *moves
+    ballGfx                     = 0xD0,     -- const struct CompressedSpriteSheet *ballGfx
+    ballPalettes                = 0xD4,     -- const struct SpritePalette *ballPalettes
+    gcnLinkFlagsOffset          = 0xD8,     -- u32 gcnLinkFlagsOffset
+    gameClearFlag               = 0xDC,     -- u32 gameClearFlag
+    ribbonFlag                  = 0xE0,     -- u32 ribbonFlag
+    bagCountItems               = 0xE4,     -- u8 bagCountItems
+    bagCountKeyItems            = 0xE5,     -- u8 bagCountKeyItems
+    bagCountPokeballs           = 0xE6,     -- u8 bagCountPokeballs
+    bagCountTMHMs               = 0xE7,     -- u8 bagCountTMHMs
+    bagCountBerries             = 0xE8,     -- u8 bagCountBerries
+    pcItemsCount                = 0xE9,     -- u32 pcItemsCount
+    pcItemsOffset               = 0xEC,     -- u32 pcItemsOffset
+    giftRibbonsOffset           = 0xF0,     -- u32 giftRibbonsOffset
+    enigmaBerryOffset           = 0xF4,     -- u32 enigmaBerryOffset
+    enigmaBerrySize             = 0xF8,     -- u32 enigmaBerrySize
+    moveDescriptions            = 0xFC,     -- const u8 *moveDescriptions
+    unk20                       = 0x100,    -- u32 unk20
 }
 
 -- RHH HEADER
-local rhhHeaderAdr = 0x08000204 -- 0x18 src/rom_header_rhh.o
+local rhhHeaderAdr = 0x08000204             -- 0x18 src/rom_header_rhh.o
 
 local RHHRomHeader = {
-    rhhMagic                = 0x00,
-    expansionVersionMajor   = 0x06,
-    expansionVersionMinor   = 0x07,
-    expansionVersionPatch   = 0x08,
-    expansionVersionFlags   = 0x09,
-    movesCount              = 0x0A, -- u16
-    numSpecies              = 0x0C, -- u16
-    abilitiesCount          = 0x0E, -- u16
-    abilitiesPtr            = 0x10,
-    itemsCount              = 0x14,
-    itemNameLength          = 0x16,
-    metLocationCount        = 0x17,
-    pokemonStorage          = 0x18,
-    playerParty             = 0x1C,
-    playerPartyCount        = 0x20, -- u8
-    boxPokemonSize          = 0x24, -- u32
-    partyPokemonSize        = 0x28, -- u32
-    speciesSize             = 0x2C, -- u32
-    movesSize               = 0x30, -- u32
-    speciesNameOffset       = 0x34, -- u32
-    moveNameLength          = 0x38, -- u8
+    rhhMagic                    = 0x00,     -- char rhh_magic[6]
+    expansionVersionMajor       = 0x06,     -- u8 expansionVersionMajor
+    expansionVersionMinor       = 0x07,     -- u8 expansionVersionMinor
+    expansionVersionPatch       = 0x08,     -- u8 expansionVersionPatch
+    expansionVersionFlags       = 0x09,     -- u8 expansionVersionFlags
+    movesCount                  = 0x0A,     -- u16 movesCount
+    numSpecies                  = 0x0C,     -- u16 numSpecies
+    abilitiesCount              = 0x0E,     -- u16 abilitiesCount
+    abilities                   = 0x10,     -- const struct AbilityInfo *abilities
+    itemsCount                  = 0x14,     -- u16 itemsCount
+    itemNameLength              = 0x16,     -- u8 itemNameLength
+    moveNameLength              = 0x17,     -- u8 moveNameLength
+    pokemonStorage              = 0x18,     -- struct PokemonStorage *pokemonStorage
+    regionMapEntries            = 0x1C,     -- const struct RegionMapLocation *regionMapEntries
+    playerParty                 = 0x20,     -- struct Pokemon *playerParty
+    playerPartyCount            = 0x24,     -- u8 playerPartyCount
+    boxPokemonSize              = 0x28,     -- u32 boxPokemonSize
+    partyPokemonSize            = 0x2C,     -- u32 partyPokemonSize
+    speciesSize                 = 0x30,     -- u32 speciesSize
+    movesSize                   = 0x34,     -- u32 movesSize
+    abilitySize                 = 0x38,     -- u32 abilitySize
+    regionMapEntrySize          = 0x3C,     -- u32 regionMapEntrySize
+    itemSize                    = 0x40,     -- u32 itemSize
+    speciesNameOffset           = 0x44,     -- u32 speciesNameOffset
+    mapNameOffset               = 0x48,     -- u32 mapNameOffset
+    itemNameOffset              = 0x4C,     -- u32 itemNameOffset
+    metLocationCount            = 0x50,     -- u16 metLocationCount
+    abilityNameLength           = 0x52,     -- u8 abilityNameLength
 }
 
--- From header
--- local saveBlock1Adr = emu:read32(rhhHeaderAdr + RHHRomHeader.saveBlock1)
--- local saveBlock2Adr = emu:read32(rhhHeaderAdr + RHHRomHeader.saveBlock2)
--- local saveBlock3Adr = emu:read32(rhhHeaderAdr + RHHRomHeader.saveBlock3)
-local pokemonNameLength = emu:read8(gfHeaderAdr + GFRomHeader.pokemonNameLength1) -- POKEMON_NAME_LENGTH
-local playerNameLength2 = emu:read8(gfHeaderAdr + GFRomHeader.playerNameLength) -- PLAYER_NAME_LENGTH
-local boxPokemonSize = emu:read32(rhhHeaderAdr + RHHRomHeader.boxPokemonSize) -- sizeof(struct BoxPokemon)
-local partyPokemonSize = emu:read32(rhhHeaderAdr + RHHRomHeader.partyPokemonSize) -- sizeof(struct Pokemon)
-local speciesSize = emu:read32(rhhHeaderAdr + RHHRomHeader.speciesSize) -- sizeof(struct SpeciesInfo)
-local movesSize = emu:read32(rhhHeaderAdr + RHHRomHeader.movesSize) -- sizeof(struct MoveInfo)
-local moveNameLength = emu:read8(rhhHeaderAdr + RHHRomHeader.moveNameLength) -- MOVE_NAME_LENGTH
 
-local playerPartyCountAdr = emu:read32(rhhHeaderAdr + RHHRomHeader.playerPartyCount) -- PlayerPartyCount
-local partyLocationAdr = emu:read32(rhhHeaderAdr + RHHRomHeader.playerParty) -- PlayerParty
-local pokemonStorageAdr = emu:read32(rhhHeaderAdr + RHHRomHeader.pokemonStorage) -- SpeciesInfo
-local speciesInfoAdr = emu:read32(gfHeaderAdr + GFRomHeader.speciesInfo) -- PokemonStorage
-
--- START ORIGINAL LUA NAMING 
 local terminator=0xFF
-local monNameLength=10
-local playerNameLength=10
-local boxMonSize=80
-local partyMonSize=100
-local speciesStructSize=260
-levelCap = 0 -- Sets the level for all mons based on first party slot
+local monNameLength = emu:read8(gfHeaderAdr + GFRomHeader.pokemonNameLength1) -- POKEMON_NAME_LENGTH
+local playerNameLength = emu:read8(gfHeaderAdr + GFRomHeader.playerNameLength) -- PLAYER_NAME_LENGTH
+local boxMonSize = emu:read32(rhhHeaderAdr + RHHRomHeader.boxPokemonSize) -- sizeof(struct BoxPokemon)
+local partyMonSize = emu:read32(rhhHeaderAdr + RHHRomHeader.partyPokemonSize) -- sizeof(struct Pokemon)
+local speciesStructSize = emu:read32(rhhHeaderAdr + RHHRomHeader.speciesSize) -- sizeof(struct SpeciesInfo)
 
 -- Used for mon exporting
-local partyCount=0x02033611 -- gPartiesCount[B_TRAINER_PLAYER]
-local partyloc=0x02033ac8 -- gParties[B_TRAINER_PLAYER]
-local storageLoc=0x02009580 -- gPokemonStorage
-local speciesInfo=0x08682eec -- gSpeciesInfo
-
--- END ORIGINAL LUA NAMING
+local partyCount = emu:read32(rhhHeaderAdr + RHHRomHeader.playerPartyCount) -- gPartiesCount[B_TRAINER_PLAYER]
+local partyloc = emu:read32(rhhHeaderAdr + RHHRomHeader.playerParty) -- gParties[B_TRAINER_PLAYER]
+local storageLoc = emu:read32(rhhHeaderAdr + RHHRomHeader.pokemonStorage) -- gPokemonStorage
+local speciesInfo = emu:read32(gfHeaderAdr + GFRomHeader.speciesInfo) -- gSpeciesInfo
 
 -- Used for table generation
-local movesCount = emu:read16(rhhHeaderAdr + RHHRomHeader.movesCount)
+-- Moves
+local movesInfo = emu:read32(gfHeaderAdr + GFRomHeader.moves) -- gMovesInfo
+local movesSize = emu:read32(rhhHeaderAdr + RHHRomHeader.movesSize) -- sizeof(struct MoveInfo)
+local movesCount = emu:read16(rhhHeaderAdr + RHHRomHeader.movesCount) -- MOVES_COUNT
+local moveNameLength = emu:read8(rhhHeaderAdr + RHHRomHeader.moveNameLength) -- MOVE_NAME_LENGTH
+
+-- Abilities
+local abilityInfo = emu:read32(rhhHeaderAdr + RHHRomHeader.abilities) -- gAbilitiesInfo
+local abilitySize = emu:read32(rhhHeaderAdr + RHHRomHeader.abilitySize) -- sizeof(struct AbilityInfo)
+local abilitiesCount = emu:read16(rhhHeaderAdr + RHHRomHeader.abilitiesCount) -- ABILITIES_COUNT
+local abilityNameLength = emu:read8(rhhHeaderAdr + RHHRomHeader.abilityNameLength) -- ABILITY_NAME_LENGTH
+
+-- Met Locations
+local regionMapEntries = emu:read32(rhhHeaderAdr + RHHRomHeader.regionMapEntries) -- gRegionMapEntries
+local regionMapEntrySize = emu:read32(rhhHeaderAdr + RHHRomHeader.regionMapEntrySize) -- sizeof(struct RegionMapLocation)
+local mapNameOffset = emu:read32(rhhHeaderAdr + RHHRomHeader.mapNameOffset) -- offsetof(struct RegionMapLocation, name)
+local metLocationCount = emu:read8(rhhHeaderAdr + RHHRomHeader.metLocationCount) -- MET_LOCATION_COUNT
+
+-- Items
+local itemsInfo = emu:read32(gfHeaderAdr + GFRomHeader.items) -- gItemsInfo
+local itemSize = emu:read32(rhhHeaderAdr + RHHRomHeader.itemSize) -- sizeof(struct Item)
+local itemNameOffset = emu:read32(rhhHeaderAdr + RHHRomHeader.itemNameOffset) -- offsetof(struct Item, name)
+local itemsCount = emu:read16(rhhHeaderAdr + RHHRomHeader.itemsCount) -- ITEMS_COUNT
+local itemNameLength = emu:read8(rhhHeaderAdr + RHHRomHeader.itemNameLength) -- ITEM_NAME_LENGTH
+
+-- Species
 local numSpecies = emu:read16(rhhHeaderAdr + RHHRomHeader.numSpecies)
-local abilitiesCount = emu:read16(rhhHeaderAdr + RHHRomHeader.abilitiesCount)
-local metLocationCount = emu:read8(rhhHeaderAdr + RHHRomHeader.metLocationCount)
-local movesInfoAdr = emu:read32(gfHeaderAdr + GFRomHeader.moves)
+local speciesNameOffset = emu:read32(rhhHeaderAdr + RHHRomHeader.speciesNameOffset)
 
 function readPointer(addr)
     local ptr = emu:read32(addr)
+
     if ptr >= 0x08000000 and ptr <= 0x09FFFFFF then 
         return ptr 
     end
@@ -190,7 +194,7 @@ function readPointer(addr)
 end
 
 function getMoveName(n)
-    local moveStructAddr = movesInfoAdr + (movesSize * n)
+    local moveStructAddr = movesInfo + (movesSize * n)
     local namePtr = readPointer(moveStructAddr)
     if not namePtr then
         console:log(string.format("Invalid name pointer for move %d", n))
@@ -199,21 +203,40 @@ function getMoveName(n)
 
     local nameBytes = emu:readRange(namePtr, moveNameLength)
     local name = toString(nameBytes)
-    console:log(string.format("Move name: %s", name))
     return name
 end
 
-function getMonsName(n)
-    local speciesStructAddr = speciesInfoAdr + (speciesSize * n)
-    local namePtr = readPointer(speciesStructAddr + RHHRomHeader.speciesNameOffset)
+function getAbilityName(n)
+    local abilityInfoAddr = abilityInfo + (abilitySize * n)
+
+    local nameBytes = emu:readRange(abilityInfoAddr, abilityNameLength)
+    local name = toString(nameBytes)
+    return name
+end
+
+function getMetLocationName(n)
+    local mapStructAddr = regionMapEntries + (regionMapEntrySize * n) + mapNameOffset
+    local namePtr = readPointer(mapStructAddr)
     if not namePtr then
-        console:log(string.format("Invalid name pointer for species %d", n))
+        console:log(string.format("Invalid name pointer for map %d", n))
         return nil
     end
 
-    local nameBytes = emu:readRange(namePtr, pokemonNameLength)
+    local nameBytes = emu:readRange(namePtr, abilityNameLength)
     local name = toString(nameBytes)
-    console:log(string.format("Species name: %s", name))
+    return name
+end
+
+function getItemName(n)
+    local itemStructAddr = itemsInfo + (itemSize * n)
+    local namePtr = readPointer(itemStructAddr + itemNameOffset)
+    if not namePtr then
+        console:log(string.format("Invalid name pointer for item %d", n))
+        return nil
+    end
+
+    local nameBytes = emu:readRange(namePtr, itemNameLength)
+    local name = toString(nameBytes)
     return name
 end
 
@@ -223,239 +246,1481 @@ function getMoveTable()
     move[0] = ""
     i = 1
     while i < movesCount do
-        move[i+1] = string.format("%s",getMoveName(i))
+        move[i] = string.format("%s",getMoveName(i))
         i = i + 1
     end
 end
 
-mons = {}
+abilities = {}
 
-function getMonsTable()
+function getAbilityTable()
+    abilities[0] = ""
+    i = 1
+    while i < abilitiesCount do
+        abilities[i] = string.format("%s",getAbilityName(i))
+        i = i + 1
+    end
+end
+
+metLocation = {}
+
+function getMetLocationsTable()
     i = 0
-    while i < numSpecies do
-        mons[i] = string.format("%s",getMonsName(i))
+    while i < (metLocationCount - 1) do -- Removes MAPSEC_NONE
+        metLocation[i] = string.format("%s",getMetLocationName(i))
+        i = i + 1
+    end
+    metLocation[0xFD] = "Special Egg"
+    metLocation[0xFE] = "Trade"
+    metLocation[0xFF] = "Fateful Encounter"
+end
+
+item = {}
+
+function getItemTable()
+    item[0] = ""
+    i = 1
+    while i < itemsCount do
+        item[i] = string.format("%s",getItemName(i))
         i = i + 1
     end
 end
 
---Start configOverlayPokemon
-
--- Companion: remove Route 100
-metLocation = {
-    "Littleroot Town",
-    "Oldale Town",
-    "Dewford Town",
-    "Lavaridge Town",
-    "Fallarbor Town",
-    "Verdanturf Town",
-    "Pacifidlog Town",
-    "Petalburg City",
-    "Slateport City",
-    "Mauville City",
-    "Rustboro City",
-    "Fortree City",
-    "Lilycove City",
-    "Mossdeep City",
-    "Sootopolis City",
-    "Ever Grande City",
-    "Route 100",
-    "Route 101",
-    "Route 102",
-    "Route 103",
-    "Route 104",
-    "Route 105",
-    "Route 106",
-    "Route 107",
-    "Route 108",
-    "Route 109",
-    "Route 110",
-    "Route 111",
-    "Route 112",
-    "Route 113",
-    "Route 114",
-    "Route 115",
-    "Route 116",
-    "Route 117",
-    "Route 118",
-    "Route 119",
-    "Route 120",
-    "Route 121",
-    "Route 122",
-    "Route 123",
-    "Route 124",
-    "Route 125",
-    "Route 126",
-    "Route 127",
-    "Route 128",
-    "Route 129",
-    "Route 130",
-    "Route 131",
-    "Route 132",
-    "Route 133",
-    "Route 134",
-    "Underwater 124",
-    "Underwater 126",
-    "Underwater 127",
-    "Underwater 128",
-    "Underwater Sootopolis",
-    "Granite Cave",
-    "Mt Chimney",
-    "Safari Zone",
-    "Battle Frontier",
-    "Petalburg Woods",
-    "Rusturf Tunnel",
-    "Abandoned Ship",
-    "New Mauville",
-    "Meteor Falls",
-    "Meteor Falls2",
-    "Mt Pyre",
-    "Aqua Hideout Old",
-    "Shoal Cave",
-    "Seafloor Cavern",
-    "Underwater Seafloor Cavern",
-    "Victory Road",
-    "Mirage Island",
-    "Cave Of Origin",
-    "Southern Island",
-    "Fiery Path",
-    "Fiery Path2",
-    "Jagged Pass",
-    "Jagged Pass2",
-    "Sealed Chamber",
-    "Underwater Sealed Chamber",
-    "Scorched Slab",
-    "Island Cave",
-    "Desert Ruins",
-    "Ancient Tomb",
-    "Inside Of Truck",
-    "Sky Pillar",
-    "Secret Base",
-    "Dynamic",
-    "Pallet Town",
-    "Viridian City",
-    "Pewter City",
-    "Cerulean City",
-    "Lavender Town",
-    "Vermilion City",
-    "Celadon City",
-    "Fuchsia City",
-    "Cinnabar Island",
-    "Indigo Plateau",
-    "Saffron City",
-    "Route 4 Pokecenter",
-    "Route 10 Pokecenter",
-    "Route 1",
-    "Route 2",
-    "Route 3",
-    "Route 4",
-    "Route 5",
-    "Route 6",
-    "Route 7",
-    "Route 8",
-    "Route 9",
-    "Route 10",
-    "Route 11",
-    "Route 12",
-    "Route 13",
-    "Route 14",
-    "Route 15",
-    "Route 16",
-    "Route 17",
-    "Route 18",
-    "Route 19",
-    "Route 20",
-    "Route 21",
-    "Route 22",
-    "Route 23",
-    "Route 24",
-    "Route 25",
-    "Viridian Forest",
-    "Mt Moon",
-    "S S Anne",
-    "Underground Path",
-    "Underground Path 2",
-    "Digletts Cave",
-    "Kanto Victory Road",
-    "Rocket Hideout",
-    "Silph Co",
-    "Pokemon Mansion",
-    "Kanto Safari Zone",
-    "Pokemon League",
-    "Rock Tunnel",
-    "Seafoam Islands",
-    "Pokemon Tower",
-    "Cerulean Cave",
-    "Power Plant",
-    "One Island",
-    "Two Island",
-    "Three Island",
-    "Four Island",
-    "Five Island",
-    "Seven Island",
-    "Six Island",
-    "Kindle Road",
-    "Treasure Beach",
-    "Cape Brink",
-    "Bond Bridge",
-    "Three Isle Port",
-    "Sevii Isle 6",
-    "Sevii Isle 7",
-    "Sevii Isle 8",
-    "Sevii Isle 9",
-    "Resort Gorgeous",
-    "Water Labyrinth",
-    "Five Isle Meadow",
-    "Memorial Pillar",
-    "Outcast Island",
-    "Green Path",
-    "Water Path",
-    "Ruin Valley",
-    "Trainer Tower",
-    "Canyon Entrance",
-    "Sevault Canyon",
-    "Tanoby Ruins",
-    "Sevii Isle 22",
-    "Sevii Isle 23",
-    "Sevii Isle 24",
-    "Navel Rock Frlg",
-    "Mt Ember",
-    "Berry Forest",
-    "Icefall Cave",
-    "Rocket Warehouse",
-    "Trainer Tower 2",
-    "Dotted Hole",
-    "Lost Cave",
-    "Pattern Bush",
-    "Altering Cave Frlg",
-    "Tanoby Chambers",
-    "Three Isle Path",
-    "Tanoby Key",
-    "Birth Island Frlg",
-    "Monean Chamber",
-    "Liptoo Chamber",
-    "Weepth Chamber",
-    "Dilford Chamber",
-    "Scufib Chamber",
-    "Rixy Chamber",
-    "Viapois Chamber",
-    "Ember Spa",
-    "Special Area",
-    "Aqua Hideout",
-    "Magma Hideout",
-    "Mirage Tower",
-    "Birth Island",
-    "Faraway Island",
-    "Artisan Cave",
-    "Marine Cave",
-    "Underwater Marine Cave",
-    "Terra Cave",
-    "Underwater 105",
-    "Underwater 125",
-    "Underwater 129",
-    "Desert Underpass",
-    "Altering Cave",
-    "Navel Rock",
-    "Trainer Hill"
+mons = {
+    "Bulbasaur",
+    "Ivysaur",
+    "Venusaur",
+    "Charmander",
+    "Charmeleon",
+    "Charizard",
+    "Squirtle",
+    "Wartortle",
+    "Blastoise",
+    "Caterpie",
+    "Metapod",
+    "Butterfree",
+    "Weedle",
+    "Kakuna",
+    "Beedrill",
+    "Pidgey",
+    "Pidgeotto",
+    "Pidgeot",
+    "Rattata",
+    "Raticate",
+    "Spearow",
+    "Fearow",
+    "Ekans",
+    "Arbok",
+    "Pikachu",
+    "Raichu",
+    "Sandshrew",
+    "Sandslash",
+    "Nidoran-F",
+    "Nidorina",
+    "Nidoqueen",
+    "Nidoran-M",
+    "Nidorino",
+    "Nidoking",
+    "Clefairy",
+    "Clefable",
+    "Vulpix",
+    "Ninetales",
+    "Jigglypuff",
+    "Wigglytuff",
+    "Zubat",
+    "Golbat",
+    "Oddish",
+    "Gloom",
+    "Vileplume",
+    "Paras",
+    "Parasect",
+    "Venonat",
+    "Venomoth",
+    "Diglett",
+    "Dugtrio",
+    "Meowth",
+    "Persian",
+    "Psyduck",
+    "Golduck",
+    "Mankey",
+    "Primeape",
+    "Growlithe",
+    "Arcanine",
+    "Poliwag",
+    "Poliwhirl",
+    "Poliwrath",
+    "Abra",
+    "Kadabra",
+    "Alakazam",
+    "Machop",
+    "Machoke",
+    "Machamp",
+    "Bellsprout",
+    "Weepinbell",
+    "Victreebel",
+    "Tentacool",
+    "Tentacruel",
+    "Geodude",
+    "Graveler",
+    "Golem",
+    "Ponyta",
+    "Rapidash",
+    "Slowpoke",
+    "Slowbro",
+    "Magnemite",
+    "Magneton",
+    "Farfetchd",
+    "Doduo",
+    "Dodrio",
+    "Seel",
+    "Dewgong",
+    "Grimer",
+    "Muk",
+    "Shellder",
+    "Cloyster",
+    "Gastly",
+    "Haunter",
+    "Gengar",
+    "Onix",
+    "Drowzee",
+    "Hypno",
+    "Krabby",
+    "Kingler",
+    "Voltorb",
+    "Electrode",
+    "Exeggcute",
+    "Exeggutor",
+    "Cubone",
+    "Marowak",
+    "Hitmonlee",
+    "Hitmonchan",
+    "Lickitung",
+    "Koffing",
+    "Weezing",
+    "Rhyhorn",
+    "Rhydon",
+    "Chansey",
+    "Tangela",
+    "Kangaskhan",
+    "Horsea",
+    "Seadra",
+    "Goldeen",
+    "Seaking",
+    "Staryu",
+    "Starmie",
+    "Mr. Mime",
+    "Scyther",
+    "Jynx",
+    "Electabuzz",
+    "Magmar",
+    "Pinsir",
+    "Tauros",
+    "Magikarp",
+    "Gyarados",
+    "Lapras",
+    "Ditto",
+    "Eevee",
+    "Vaporeon",
+    "Jolteon",
+    "Flareon",
+    "Porygon",
+    "Omanyte",
+    "Omastar",
+    "Kabuto",
+    "Kabutops",
+    "Aerodactyl",
+    "Snorlax",
+    "Articuno",
+    "Zapdos",
+    "Moltres",
+    "Dratini",
+    "Dragonair",
+    "Dragonite",
+    "Mewtwo",
+    "Mew",
+    "Chikorita",
+    "Bayleef",
+    "Meganium",
+    "Cyndaquil",
+    "Quilava",
+    "Typhlosion",
+    "Totodile",
+    "Croconaw",
+    "Feraligatr",
+    "Sentret",
+    "Furret",
+    "Hoothoot",
+    "Noctowl",
+    "Ledyba",
+    "Ledian",
+    "Spinarak",
+    "Ariados",
+    "Crobat",
+    "Chinchou",
+    "Lanturn",
+    "Pichu",
+    "Cleffa",
+    "Igglybuff",
+    "Togepi",
+    "Togetic",
+    "Natu",
+    "Xatu",
+    "Mareep",
+    "Flaaffy",
+    "Ampharos",
+    "Bellossom",
+    "Marill",
+    "Azumarill",
+    "Sudowoodo",
+    "Politoed",
+    "Hoppip",
+    "Skiploom",
+    "Jumpluff",
+    "Aipom",
+    "Sunkern",
+    "Sunflora",
+    "Yanma",
+    "Wooper",
+    "Quagsire",
+    "Espeon",
+    "Umbreon",
+    "Murkrow",
+    "Slowking",
+    "Misdreavus",
+    "Unown",
+    "Wobbuffet",
+    "Girafarig",
+    "Pineco",
+    "Forretress",
+    "Dunsparce",
+    "Gligar",
+    "Steelix",
+    "Snubbull",
+    "Granbull",
+    "Qwilfish",
+    "Scizor",
+    "Shuckle",
+    "Heracross",
+    "Sneasel",
+    "Teddiursa",
+    "Ursaring",
+    "Slugma",
+    "Magcargo",
+    "Swinub",
+    "Piloswine",
+    "Corsola",
+    "Remoraid",
+    "Octillery",
+    "Delibird",
+    "Mantine",
+    "Skarmory",
+    "Houndour",
+    "Houndoom",
+    "Kingdra",
+    "Phanpy",
+    "Donphan",
+    "Porygon2",
+    "Stantler",
+    "Smeargle",
+    "Tyrogue",
+    "Hitmontop",
+    "Smoochum",
+    "Elekid",
+    "Magby",
+    "Miltank",
+    "Blissey",
+    "Raikou",
+    "Entei",
+    "Suicune",
+    "Larvitar",
+    "Pupitar",
+    "Tyranitar",
+    "Lugia",
+    "Ho-Oh",
+    "Celebi",
+    "Treecko",
+    "Grovyle",
+    "Sceptile",
+    "Torchic",
+    "Combusken",
+    "Blaziken",
+    "Mudkip",
+    "Marshtomp",
+    "Swampert",
+    "Poochyena",
+    "Mightyena",
+    "Zigzagoon",
+    "Linoone",
+    "Wurmple",
+    "Silcoon",
+    "Beautifly",
+    "Cascoon",
+    "Dustox",
+    "Lotad",
+    "Lombre",
+    "Ludicolo",
+    "Seedot",
+    "Nuzleaf",
+    "Shiftry",
+    "Taillow",
+    "Swellow",
+    "Wingull",
+    "Pelipper",
+    "Ralts",
+    "Kirlia",
+    "Gardevoir",
+    "Surskit",
+    "Masquerain",
+    "Shroomish",
+    "Breloom",
+    "Slakoth",
+    "Vigoroth",
+    "Slaking",
+    "Nincada",
+    "Ninjask",
+    "Shedinja",
+    "Whismur",
+    "Loudred",
+    "Exploud",
+    "Makuhita",
+    "Hariyama",
+    "Azurill",
+    "Nosepass",
+    "Skitty",
+    "Delcatty",
+    "Sableye",
+    "Mawile",
+    "Aron",
+    "Lairon",
+    "Aggron",
+    "Meditite",
+    "Medicham",
+    "Electrike",
+    "Manectric",
+    "Plusle",
+    "Minun",
+    "Volbeat",
+    "Illumise",
+    "Roselia",
+    "Gulpin",
+    "Swalot",
+    "Carvanha",
+    "Sharpedo",
+    "Wailmer",
+    "Wailord",
+    "Numel",
+    "Camerupt",
+    "Torkoal",
+    "Spoink",
+    "Grumpig",
+    "Spinda",
+    "Trapinch",
+    "Vibrava",
+    "Flygon",
+    "Cacnea",
+    "Cacturne",
+    "Swablu",
+    "Altaria",
+    "Zangoose",
+    "Seviper",
+    "Lunatone",
+    "Solrock",
+    "Barboach",
+    "Whiscash",
+    "Corphish",
+    "Crawdaunt",
+    "Baltoy",
+    "Claydol",
+    "Lileep",
+    "Cradily",
+    "Anorith",
+    "Armaldo",
+    "Feebas",
+    "Milotic",
+    "Castform-Normal",
+    "Kecleon",
+    "Shuppet",
+    "Banette",
+    "Duskull",
+    "Dusclops",
+    "Tropius",
+    "Chimecho",
+    "Absol",
+    "Wynaut",
+    "Snorunt",
+    "Glalie",
+    "Spheal",
+    "Sealeo",
+    "Walrein",
+    "Clamperl",
+    "Huntail",
+    "Gorebyss",
+    "Relicanth",
+    "Luvdisc",
+    "Bagon",
+    "Shelgon",
+    "Salamence",
+    "Beldum",
+    "Metang",
+    "Metagross",
+    "Regirock",
+    "Regice",
+    "Registeel",
+    "Latias",
+    "Latios",
+    "Kyogre",
+    "Groudon",
+    "Rayquaza",
+    "Jirachi",
+    "Deoxys-Normal",
+    "Turtwig",
+    "Grotle",
+    "Torterra",
+    "Chimchar",
+    "Monferno",
+    "Infernape",
+    "Piplup",
+    "Prinplup",
+    "Empoleon",
+    "Starly",
+    "Staravia",
+    "Staraptor",
+    "Bidoof",
+    "Bibarel",
+    "Kricketot",
+    "Kricketune",
+    "Shinx",
+    "Luxio",
+    "Luxray",
+    "Budew",
+    "Roserade",
+    "Cranidos",
+    "Rampardos",
+    "Shieldon",
+    "Bastiodon",
+    "Burmy-Plant-Cloak",
+    "Wormadam-Plant-Cloak",
+    "Mothim",
+    "Combee",
+    "Vespiquen",
+    "Pachirisu",
+    "Buizel",
+    "Floatzel",
+    "Cherubi",
+    "Cherrim-Overcast",
+    "Shellos",
+    "Gastrodon",
+    "Ambipom",
+    "Drifloon",
+    "Drifblim",
+    "Buneary",
+    "Lopunny",
+    "Mismagius",
+    "Honchkrow",
+    "Glameow",
+    "Purugly",
+    "Chingling",
+    "Stunky",
+    "Skuntank",
+    "Bronzor",
+    "Bronzong",
+    "Bonsly",
+    "Mime Jr.",
+    "Happiny",
+    "Chatot",
+    "Spiritomb",
+    "Gible",
+    "Gabite",
+    "Garchomp",
+    "Munchlax",
+    "Riolu",
+    "Lucario",
+    "Hippopotas",
+    "Hippowdon",
+    "Skorupi",
+    "Drapion",
+    "Croagunk",
+    "Toxicroak",
+    "Carnivine",
+    "Finneon",
+    "Lumineon",
+    "Mantyke",
+    "Snover",
+    "Abomasnow",
+    "Weavile",
+    "Magnezone",
+    "Lickilicky",
+    "Rhyperior",
+    "Tangrowth",
+    "Electivire",
+    "Magmortar",
+    "Togekiss",
+    "Yanmega",
+    "Leafeon",
+    "Glaceon",
+    "Gliscor",
+    "Mamoswine",
+    "Porygon-Z",
+    "Gallade",
+    "Probopass",
+    "Dusknoir",
+    "Froslass",
+    "Rotom",
+    "Uxie",
+    "Mesprit",
+    "Azelf",
+    "Dialga",
+    "Palkia",
+    "Heatran",
+    "Regigigas",
+    "Giratina-Altered",
+    "Cresselia",
+    "Phione",
+    "Manaphy",
+    "Darkrai",
+    "Shaymin-Land",
+    "Arceus-Normal",
+    "Victini",
+    "Snivy",
+    "Servine",
+    "Serperior",
+    "Tepig",
+    "Pignite",
+    "Emboar",
+    "Oshawott",
+    "Dewott",
+    "Samurott",
+    "Patrat",
+    "Watchog",
+    "Lillipup",
+    "Herdier",
+    "Stoutland",
+    "Purrloin",
+    "Liepard",
+    "Pansage",
+    "Simisage",
+    "Pansear",
+    "Simisear",
+    "Panpour",
+    "Simipour",
+    "Munna",
+    "Musharna",
+    "Pidove",
+    "Tranquill",
+    "Unfezant",
+    "Blitzle",
+    "Zebstrika",
+    "Roggenrola",
+    "Boldore",
+    "Gigalith",
+    "Woobat",
+    "Swoobat",
+    "Drilbur",
+    "Excadrill",
+    "Audino",
+    "Timburr",
+    "Gurdurr",
+    "Conkeldurr",
+    "Tympole",
+    "Palpitoad",
+    "Seismitoad",
+    "Throh",
+    "Sawk",
+    "Sewaddle",
+    "Swadloon",
+    "Leavanny",
+    "Venipede",
+    "Whirlipede",
+    "Scolipede",
+    "Cottonee",
+    "Whimsicott",
+    "Petilil",
+    "Lilligant",
+    "Basculin",
+    "Sandile",
+    "Krokorok",
+    "Krookodile",
+    "Darumaka",
+    "Darmanitan-Standard-Mode",
+    "Maractus",
+    "Dwebble",
+    "Crustle",
+    "Scraggy",
+    "Scrafty",
+    "Sigilyph",
+    "Yamask",
+    "Cofagrigus",
+    "Tirtouga",
+    "Carracosta",
+    "Archen",
+    "Archeops",
+    "Trubbish",
+    "Garbodor",
+    "Zorua",
+    "Zoroark",
+    "Minccino",
+    "Cinccino",
+    "Gothita",
+    "Gothorita",
+    "Gothitelle",
+    "Solosis",
+    "Duosion",
+    "Reuniclus",
+    "Ducklett",
+    "Swanna",
+    "Vanillite",
+    "Vanillish",
+    "Vanilluxe",
+    "Deerling",
+    "Sawsbuck",
+    "Emolga",
+    "Karrablast",
+    "Escavalier",
+    "Foongus",
+    "Amoonguss",
+    "Frillish",
+    "Jellicent",
+    "Alomomola",
+    "Joltik",
+    "Galvantula",
+    "Ferroseed",
+    "Ferrothorn",
+    "Klink",
+    "Klang",
+    "Klinklang",
+    "Tynamo",
+    "Eelektrik",
+    "Eelektross",
+    "Elgyem",
+    "Beheeyem",
+    "Litwick",
+    "Lampent",
+    "Chandelure",
+    "Axew",
+    "Fraxure",
+    "Haxorus",
+    "Cubchoo",
+    "Beartic",
+    "Cryogonal",
+    "Shelmet",
+    "Accelgor",
+    "Stunfisk",
+    "Mienfoo",
+    "Mienshao",
+    "Druddigon",
+    "Golett",
+    "Golurk",
+    "Pawniard",
+    "Bisharp",
+    "Bouffalant",
+    "Rufflet",
+    "Braviary",
+    "Vullaby",
+    "Mandibuzz",
+    "Heatmor",
+    "Durant",
+    "Deino",
+    "Zweilous",
+    "Hydreigon",
+    "Larvesta",
+    "Volcarona",
+    "Cobalion",
+    "Terrakion",
+    "Virizion",
+    "Tornadus",
+    "Thundurus",
+    "Reshiram",
+    "Zekrom",
+    "Landorus",
+    "Kyurem",
+    "Keldeo-Ordinary",
+    "Meloetta-Aria",
+    "Genesect",
+    "Chespin",
+    "Quilladin",
+    "Chesnaught",
+    "Fennekin",
+    "Braixen",
+    "Delphox",
+    "Froakie",
+    "Frogadier",
+    "Greninja",
+    "Bunnelby",
+    "Diggersby",
+    "Fletchling",
+    "Fletchinder",
+    "Talonflame",
+    "Scatterbug",
+    "Spewpa",
+    "Vivillon",
+    "Litleo",
+    "Pyroar",
+    "Flabebe-Red-Flower",
+    "Floette-Red-Flower",
+    "Florges-Red-Flower",
+    "Skiddo",
+    "Gogoat",
+    "Pancham",
+    "Pangoro",
+    "Furfrou-Natural",
+    "Espurr",
+    "Meowstic",
+    "Honedge",
+    "Doublade",
+    "Aegislash-Shield",
+    "Spritzee",
+    "Aromatisse",
+    "Swirlix",
+    "Slurpuff",
+    "Inkay",
+    "Malamar",
+    "Binacle",
+    "Barbaracle",
+    "Skrelp",
+    "Dragalge",
+    "Clauncher",
+    "Clawitzer",
+    "Helioptile",
+    "Heliolisk",
+    "Tyrunt",
+    "Tyrantrum",
+    "Amaura",
+    "Aurorus",
+    "Sylveon",
+    "Hawlucha",
+    "Dedenne",
+    "Carbink",
+    "Goomy",
+    "Sliggoo",
+    "Goodra",
+    "Klefki",
+    "Phantump",
+    "Trevenant",
+    "Pumpkaboo-Average",
+    "Gourgeist-Average",
+    "Bergmite",
+    "Avalugg",
+    "Noibat",
+    "Noivern",
+    "Xerneas-Neutral",
+    "Yveltal",
+    "Zygarde-50-Aura-Break",
+    "Diancie",
+    "Hoopa-Confined",
+    "Volcanion",
+    "Rowlet",
+    "Dartrix",
+    "Decidueye",
+    "Litten",
+    "Torracat",
+    "Incineroar",
+    "Popplio",
+    "Brionne",
+    "Primarina",
+    "Pikipek",
+    "Trumbeak",
+    "Toucannon",
+    "Yungoos",
+    "Gumshoos",
+    "Grubbin",
+    "Charjabug",
+    "Vikavolt",
+    "Crabrawler",
+    "Crabominable",
+    "Oricorio-Baile",
+    "Cutiefly",
+    "Ribombee",
+    "Rockruff",
+    "Lycanroc",
+    "Wishiwashi",
+    "Mareanie",
+    "Toxapex",
+    "Mudbray",
+    "Mudsdale",
+    "Dewpider",
+    "Araquanid",
+    "Fomantis",
+    "Lurantis",
+    "Morelull",
+    "Shiinotic",
+    "Salandit",
+    "Salazzle",
+    "Stufful",
+    "Bewear",
+    "Bounsweet",
+    "Steenee",
+    "Tsareena",
+    "Comfey",
+    "Oranguru",
+    "Passimian",
+    "Wimpod",
+    "Golisopod",
+    "Sandygast",
+    "Palossand",
+    "Pyukumuku",
+    "Type-Null",
+    "Silvally-Normal",
+    "Minior-Meteor-Red",
+    "Komala",
+    "Turtonator",
+    "Togedemaru",
+    "Mimikyu-Disguised",
+    "Bruxish",
+    "Drampa",
+    "Dhelmise",
+    "Jangmo-o",
+    "Hakamo-o",
+    "Kommo-o",
+    "Tapu Koko",
+    "Tapu Lele",
+    "Tapu Bulu",
+    "Tapu Fini",
+    "Cosmog",
+    "Cosmoem",
+    "Solgaleo",
+    "Lunala",
+    "Nihilego",
+    "Buzzwole",
+    "Pheromosa",
+    "Xurkitree",
+    "Celesteela",
+    "Kartana",
+    "Guzzlord",
+    "Necrozma",
+    "Magearna",
+    "Marshadow",
+    "Poipole",
+    "Naganadel",
+    "Stakataka",
+    "Blacephalon",
+    "Zeraora",
+    "Meltan",
+    "Melmetal",
+    "Grookey",
+    "Thwackey",
+    "Rillaboom",
+    "Scorbunny",
+    "Raboot",
+    "Cinderace",
+    "Sobble",
+    "Drizzile",
+    "Inteleon",
+    "Skwovet",
+    "Greedent",
+    "Rookidee",
+    "Corvisquire",
+    "Corviknight",
+    "Blipbug",
+    "Dottler",
+    "Orbeetle",
+    "Nickit",
+    "Thievul",
+    "Gossifleur",
+    "Eldegoss",
+    "Wooloo",
+    "Dubwool",
+    "Chewtle",
+    "Drednaw",
+    "Yamper",
+    "Boltund",
+    "Rolycoly",
+    "Carkol",
+    "Coalossal",
+    "Applin",
+    "Flapple",
+    "Appletun",
+    "Silicobra",
+    "Sandaconda",
+    "Cramorant",
+    "Arrokuda",
+    "Barraskewda",
+    "Toxel",
+    "Toxtricity",
+    "Sizzlipede",
+    "Centiskorch",
+    "Clobbopus",
+    "Grapploct",
+    "Sinistea-Phony",
+    "Polteageist-Phony",
+    "Hatenna",
+    "Hattrem",
+    "Hatterene",
+    "Impidimp",
+    "Morgrem",
+    "Grimmsnarl",
+    "Obstagoon",
+    "Perrserker",
+    "Cursola",
+    "Sirfetch’d",
+    "Mr. Rime",
+    "Runerigus",
+    "Milcery",
+    "Alcremie-Strawberry-Vanilla-Cream",
+    "Falinks",
+    "Pincurchin",
+    "Snom",
+    "Frosmoth",
+    "Stonjourner",
+    "Eiscue-Ice-Face",
+    "Indeedee-Male",
+    "Morpeko-Full-Belly",
+    "Cufant",
+    "Copperajah",
+    "Dracozolt",
+    "Arctozolt",
+    "Dracovish",
+    "Arctovish",
+    "Duraludon",
+    "Dreepy",
+    "Drakloak",
+    "Dragapult",
+    "Zacian-Hero-Of-Many-Battles",
+    "Zamazenta-Hero-Of-Many-Battles",
+    "Eternatus",
+    "Kubfu",
+    "Urshifu-Single-Strike-Style",
+    "Zarude",
+    "Regieleki",
+    "Regidrago",
+    "Glastrier",
+    "Spectrier",
+    "Calyrex",
+    "Wyrdeer",
+    "Kleavor",
+    "Ursaluna",
+    "Basculegion",
+    "Sneasler",
+    "Overqwil",
+    "Enamorus",
+    "Venusaur-Mega",
+    "Charizard-Mega-X",
+    "Charizard-Mega-Y",
+    "Blastoise-Mega",
+    "Beedrill-Mega",
+    "Pidgeot-Mega",
+    "Alakazam-Mega",
+    "Slowbro-Mega",
+    "Gengar-Mega",
+    "Kangaskhan-Mega",
+    "Pinsir-Mega",
+    "Gyarados-Mega",
+    "Aerodactyl-Mega",
+    "Mewtwo-Mega-X",
+    "Mewtwo-Mega-Y",
+    "Ampharos-Mega",
+    "Steelix-Mega",
+    "Scizor-Mega",
+    "Heracross-Mega",
+    "Houndoom-Mega",
+    "Tyranitar-Mega",
+    "Sceptile-Mega",
+    "Blaziken-Mega",
+    "Swampert-Mega",
+    "Gardevoir-Mega",
+    "Sableye-Mega",
+    "Mawile-Mega",
+    "Aggron-Mega",
+    "Medicham-Mega",
+    "Manectric-Mega",
+    "Sharpedo-Mega",
+    "Camerupt-Mega",
+    "Altaria-Mega",
+    "Banette-Mega",
+    "Absol-Mega",
+    "Glalie-Mega",
+    "Salamence-Mega",
+    "Metagross-Mega",
+    "Latias-Mega",
+    "Latios-Mega",
+    "Lopunny-Mega",
+    "Garchomp-Mega",
+    "Lucario-Mega",
+    "Abomasnow-Mega",
+    "Gallade-Mega",
+    "Audino-Mega",
+    "Diancie-Mega",
+    "Rayquaza-Mega",
+    "Kyogre-Primal",
+    "Groudon-Primal",
+    "Rattata-Alola",
+    "Raticate-Alola",
+    "Raichu-Alola",
+    "Sandshrew-Alola",
+    "Sandslash-Alola",
+    "Vulpix-Alola",
+    "Ninetales-Alola",
+    "Diglett-Alola",
+    "Dugtrio-Alola",
+    "Meowth-Alola",
+    "Persian-Alola",
+    "Geodude-Alola",
+    "Graveler-Alola",
+    "Golem-Alola",
+    "Grimer-Alola",
+    "Muk-Alola",
+    "Exeggutor-Alola",
+    "Marowak-Alola",
+    "Meowth-Galar",
+    "Ponyta-Galar",
+    "Rapidash-Galar",
+    "Slowpoke-Galar",
+    "Slowbro-Galar",
+    "Farfetchd-Galar",
+    "Weezing-Galar",
+    "Mr. Mime-Galar",
+    "Articuno-Galar",
+    "Zapdos-Galar",
+    "Moltres-Galar",
+    "Slowking-Galar",
+    "Corsola-Galar",
+    "Zigzagoon-Galar",
+    "Linoone-Galar",
+    "Darumaka-Galar",
+    "Darmanitan-Galar-Standard-Mode",
+    "Yamask-Galar",
+    "Stunfisk-Galar",
+    "Growlithe-Hisui",
+    "Arcanine-Hisui",
+    "Voltorb-Hisui",
+    "Electrode-Hisui",
+    "Typhlosion-Hisui",
+    "Qwilfish-Hisui",
+    "Sneasel-Hisui",
+    "Samurott-Hisui",
+    "Lilligant-Hisui",
+    "Zorua-Hisui",
+    "Zoroark-Hisui",
+    "Braviary-Hisui",
+    "Sliggoo-Hisui",
+    "Goodra-Hisui",
+    "Avalugg-Hisui",
+    "Decidueye-Hisui",
+    "Pikachu-Cosplay",
+    "Pikachu-Rock-Star",
+    "Pikachu-Belle",
+    "Pikachu-Pop-Star",
+    "Pikachu-Ph-D",
+    "Pikachu-Libre",
+    "Pikachu-Original-Cap",
+    "Pikachu-Hoenn-Cap",
+    "Pikachu-Sinnoh-Cap",
+    "Pikachu-Unova-Cap",
+    "Pikachu-Kalos-Cap",
+    "Pikachu-Alola-Cap",
+    "Pikachu-Partner-Cap",
+    "Pikachu-World-Cap",
+    "Pichu-Spiky-Eared",
+    "Unown-B",
+    "Unown-C",
+    "Unown-D",
+    "Unown-E",
+    "Unown-F",
+    "Unown-G",
+    "Unown-H",
+    "Unown-I",
+    "Unown-J",
+    "Unown-K",
+    "Unown-L",
+    "Unown-M",
+    "Unown-N",
+    "Unown-O",
+    "Unown-P",
+    "Unown-Q",
+    "Unown-R",
+    "Unown-S",
+    "Unown-T",
+    "Unown-U",
+    "Unown-V",
+    "Unown-W",
+    "Unown-X",
+    "Unown-Y",
+    "Unown-Z",
+    "Unown-Emark",
+    "Unown-Qmark",
+    "Castform-Sunny",
+    "Castform-Rainy",
+    "Castform-Snowy",
+    "Deoxys-Attack",
+    "Deoxys-Defense",
+    "Deoxys-Speed",
+    "Burmy-Sandy-Cloak",
+    "Burmy-Trash-Cloak",
+    "Wormadam-Sandy-Cloak",
+    "Wormadam-Trash-Cloak",
+    "Cherrim-Sunshine",
+    "Shellos",
+    "Gastrodon",
+    "Rotom-Heat",
+    "Rotom-Wash",
+    "Rotom-Frost",
+    "Rotom-Fan",
+    "Rotom-Mow",
+    "Dialga-Origin",
+    "Palkia-Origin",
+    "Giratina-Origin",
+    "Shaymin-Sky",
+    "Arceus-Fighting",
+    "Arceus-Flying",
+    "Arceus-Poison",
+    "Arceus-Ground",
+    "Arceus-Rock",
+    "Arceus-Bug",
+    "Arceus-Ghost",
+    "Arceus-Steel",
+    "Arceus-Fire",
+    "Arceus-Water",
+    "Arceus-Grass",
+    "Arceus-Electric",
+    "Arceus-Psychic",
+    "Arceus-Ice",
+    "Arceus-Dragon",
+    "Arceus-Dark",
+    "Arceus-Fairy",
+    "Basculin-Blue-Striped",
+    "Basculin-White-Striped",
+    "Darmanitan-Zen-Mode",
+    "Darmanitan-Galar-Zen-Mode",
+    "Deerling-Summer",
+    "Deerling-Autumn",
+    "Deerling-Winter",
+    "Sawsbuck-Summer",
+    "Sawsbuck-Autumn",
+    "Sawsbuck-Winter",
+    "Tornadus-Therian",
+    "Thundurus-Therian",
+    "Landorus-Therian",
+    "Enamorus-Therian",
+    "Kyurem-White",
+    "Kyurem-Black",
+    "Keldeo-Resolute",
+    "Meloetta-Pirouette",
+    "Genesect-Douse-Drive",
+    "Genesect-Shock-Drive",
+    "Genesect-Burn-Drive",
+    "Genesect-Chill-Drive",
+    "Greninja-Battle-Bond",
+    "Greninja-Ash",
+    "Vivillon",
+    "Vivillon",
+    "Vivillon",
+    "Vivillon",
+    "Vivillon",
+    "Vivillon",
+    "Vivillon",
+    "Vivillon",
+    "Vivillon",
+    "Vivillon",
+    "Vivillon",
+    "Vivillon",
+    "Vivillon",
+    "Vivillon",
+    "Vivillon",
+    "Vivillon",
+    "Vivillon",
+    "Vivillon",
+    "Vivillon",
+    "Flabebe-Yellow-Flower",
+    "Flabebe-Orange-Flower",
+    "Flabebe-Blue-Flower",
+    "Flabebe-White-Flower",
+    "Floette-Yellow-Flower",
+    "Floette-Orange-Flower",
+    "Floette-Blue-Flower",
+    "Floette-White-Flower",
+    "Floette-Eternal-Flower",
+    "Florges-Yellow-Flower",
+    "Florges-Orange-Flower",
+    "Florges-Blue-Flower",
+    "Florges-White-Flower",
+    "Furfrou-Heart-Trim",
+    "Furfrou-Star-Trim",
+    "Furfrou-Diamond-Trim",
+    "Furfrou-Debutante-Trim",
+    "Furfrou-Matron-Trim",
+    "Furfrou-Dandy-Trim",
+    "Furfrou-La-Reine-Trim",
+    "Furfrou-Kabuki-Trim",
+    "Furfrou-Pharaoh-Trim",
+    "Meowstic-F",
+    "Aegislash-Blade",
+    "Pumpkaboo-Small",
+    "Pumpkaboo-Large",
+    "Pumpkaboo-Super",
+    "Gourgeist-Small",
+    "Gourgeist-Large",
+    "Gourgeist-Super",
+    "Xerneas-Active",
+    "Zygarde-10-Aura-Break",
+    "Zygarde-10-Power-Construct",
+    "Zygarde-50-Power-Construct",
+    "Zygarde-Complete",
+    "Hoopa-Unbound",
+    "Oricorio-Pom-Pom",
+    "Oricorio-Pau",
+    "Oricorio-Sensu",
+    "Rockruff-Own-Tempo",
+    "Lycanroc-Midnight",
+    "Lycanroc-Dusk",
+    "Wishiwashi-School",
+    "Silvally-Fighting",
+    "Silvally-Flying",
+    "Silvally-Poison",
+    "Silvally-Ground",
+    "Silvally-Rock",
+    "Silvally-Bug",
+    "Silvally-Ghost",
+    "Silvally-Steel",
+    "Silvally-Fire",
+    "Silvally-Water",
+    "Silvally-Grass",
+    "Silvally-Electric",
+    "Silvally-Psychic",
+    "Silvally-Ice",
+    "Silvally-Dragon",
+    "Silvally-Dark",
+    "Silvally-Fairy",
+    "Minior-Meteor-Orange",
+    "Minior-Meteor-Yellow",
+    "Minior-Meteor-Green",
+    "Minior-Meteor-Blue",
+    "Minior-Meteor-Indigo",
+    "Minior-Meteor-Violet",
+    "Minior-Core-Red",
+    "Minior-Core-Orange",
+    "Minior-Core-Yellow",
+    "Minior-Core-Green",
+    "Minior-Core-Blue",
+    "Minior-Core-Indigo",
+    "Minior-Core-Violet",
+    "Mimikyu-Busted",
+    "Necrozma-Dusk-Mane",
+    "Necrozma-Dawn-Wings",
+    "Necrozma-Ultra",
+    "Magearna-Original-Color",
+    "Cramorant-Gulping",
+    "Cramorant-Gorging",
+    "Toxtricity",
+    "Sinistea-Antique",
+    "Polteageist-Antique",
+    "Alcremie-Strawberry-Ruby-Cream",
+    "Alcremie-Strawberry-Matcha-Cream",
+    "Alcremie-Strawberry-Mint-Cream",
+    "Alcremie-Strawberry-Lemon-Cream",
+    "Alcremie-Strawberry-Salted-Cream",
+    "Alcremie-Strawberry-Ruby-Swirl",
+    "Alcremie-Strawberry-Caramel-Swirl",
+    "Alcremie-Strawberry-Rainbow-Swirl",
+    "Eiscue-Noice-Face",
+    "Indeedee-Female",
+    "Morpeko-Hangry",
+    "Zacian-Crowned-Sword",
+    "Zamazenta-Crowned-Shield",
+    "Eternatus-Eternamax",
+    "Urshifu-Rapid-Strike-Style",
+    "Zarude-Dada",
+    "Calyrex-Ice-Rider",
+    "Calyrex-Shadow-Rider",
+    "Basculegion-F",
+    "Alcremie-Berry-Vanilla-Cream",
+    "Alcremie-Berry-Ruby-Cream",
+    "Alcremie-Berry-Matcha-Cream",
+    "Alcremie-Berry-Mint-Cream",
+    "Alcremie-Berry-Lemon-Cream",
+    "Alcremie-Berry-Salted-Cream",
+    "Alcremie-Berry-Ruby-Swirl",
+    "Alcremie-Berry-Caramel-Swirl",
+    "Alcremie-Berry-Rainbow-Swirl",
+    "Alcremie-Love-Vanilla-Cream",
+    "Alcremie-Love-Ruby-Cream",
+    "Alcremie-Love-Matcha-Cream",
+    "Alcremie-Love-Mint-Cream",
+    "Alcremie-Love-Lemon-Cream",
+    "Alcremie-Love-Salted-Cream",
+    "Alcremie-Love-Ruby-Swirl",
+    "Alcremie-Love-Caramel-Swirl",
+    "Alcremie-Love-Rainbow-Swirl",
+    "Alcremie-Star-Vanilla-Cream",
+    "Alcremie-Star-Ruby-Cream",
+    "Alcremie-Star-Matcha-Cream",
+    "Alcremie-Star-Mint-Cream",
+    "Alcremie-Star-Lemon-Cream",
+    "Alcremie-Star-Salted-Cream",
+    "Alcremie-Star-Ruby-Swirl",
+    "Alcremie-Star-Caramel-Swirl",
+    "Alcremie-Star-Rainbow-Swirl",
+    "Alcremie-Clover-Vanilla-Cream",
+    "Alcremie-Clover-Ruby-Cream",
+    "Alcremie-Clover-Matcha-Cream",
+    "Alcremie-Clover-Mint-Cream",
+    "Alcremie-Clover-Lemon-Cream",
+    "Alcremie-Clover-Salted-Cream",
+    "Alcremie-Clover-Ruby-Swirl",
+    "Alcremie-Clover-Caramel-Swirl",
+    "Alcremie-Clover-Rainbow-Swirl",
+    "Alcremie-Flower-Vanilla-Cream",
+    "Alcremie-Flower-Ruby-Cream",
+    "Alcremie-Flower-Matcha-Cream",
+    "Alcremie-Flower-Mint-Cream",
+    "Alcremie-Flower-Lemon-Cream",
+    "Alcremie-Flower-Salted-Cream",
+    "Alcremie-Flower-Ruby-Swirl",
+    "Alcremie-Flower-Caramel-Swirl",
+    "Alcremie-Flower-Rainbow-Swirl",
+    "Alcremie-Ribbon-Vanilla-Cream",
+    "Alcremie-Ribbon-Ruby-Cream",
+    "Alcremie-Ribbon-Matcha-Cream",
+    "Alcremie-Ribbon-Mint-Cream",
+    "Alcremie-Ribbon-Lemon-Cream",
+    "Alcremie-Ribbon-Salted-Cream",
+    "Alcremie-Ribbon-Ruby-Swirl",
+    "Alcremie-Ribbon-Caramel-Swirl",
+    "Alcremie-Ribbon-Rainbow-Swirl",
+    "Sprigatito",
+    "Floragato",
+    "Meowscarada",
+    "Fuecoco",
+    "Crocalor",
+    "Skeledirge",
+    "Quaxly",
+    "Quaxwell",
+    "Quaquaval",
+    "Lechonk",
+    "Oinkologne",
+    "Oinkologne-F",
+    "Tarountula",
+    "Spidops",
+    "Nymble",
+    "Lokix",
+    "Pawmi",
+    "Pawmo",
+    "Pawmot",
+    "Tandemaus",
+    "Maushold-Family-Of-Three",
+    "Maushold-Family-Of-Four",
+    "Fidough",
+    "Dachsbun",
+    "Smoliv",
+    "Dolliv",
+    "Arboliva",
+    "Squawkabilly-Green-Plumage",
+    "Squawkabilly-Blue-Plumage",
+    "Squawkabilly-Yellow-Plumage",
+    "Squawkabilly-White-Plumage",
+    "Nacli",
+    "Naclstack",
+    "Garganacl",
+    "Charcadet",
+    "Armarouge",
+    "Ceruledge",
+    "Tadbulb",
+    "Bellibolt",
+    "Wattrel",
+    "Kilowattrel",
+    "Maschiff",
+    "Mabosstiff",
+    "Shroodle",
+    "Grafaiai",
+    "Bramblin",
+    "Brambleghast",
+    "Toedscool",
+    "Toedscruel",
+    "Klawf",
+    "Capsakid",
+    "Scovillain",
+    "Rellor",
+    "Rabsca",
+    "Flittle",
+    "Espathra",
+    "Tinkatink",
+    "Tinkatuff",
+    "Tinkaton",
+    "Wiglett",
+    "Wugtrio",
+    "Bombirdier",
+    "Finizen",
+    "Palafin-Zero",
+    "Palafin-Hero",
+    "Varoom",
+    "Revavroom",
+    "Cyclizar",
+    "Orthworm",
+    "Glimmet",
+    "Glimmora",
+    "Greavard",
+    "Houndstone",
+    "Flamigo",
+    "Cetoddle",
+    "Cetitan",
+    "Veluza",
+    "Dondozo",
+    "Tatsugiri",
+    "Tatsugiri",
+    "Tatsugiri",
+    "Annihilape",
+    "Clodsire",
+    "Farigiraf",
+    "Dudunsparce",
+    "Dudunsparce",
+    "Kingambit",
+    "Great Tusk",
+    "Scream Tail",
+    "Brute Bonnet",
+    "Flutter Mane",
+    "Slither Wing",
+    "Sandy Shocks",
+    "Iron Treads",
+    "Iron Bundle",
+    "Iron Hands",
+    "Iron Jugulis",
+    "Iron Moth",
+    "Iron Thorns",
+    "Frigibax",
+    "Arctibax",
+    "Baxcalibur",
+    "Gimmighoul-Chest",
+    "Gimmighoul-Roaming",
+    "Gholdengo",
+    "Wo-Chien",
+    "Chien-Pao",
+    "Ting-Lu",
+    "Chi-Yu",
+    "Roaring Moon",
+    "Iron Valiant",
+    "Koraidon",
+    "Miraidon",
+    "Tauros-Paldea-Combat",
+    "Tauros-Paldea-Blaze",
+    "Tauros-Paldea-Aqua",
+    "Wooper-Paldea",
+    "Walking Wake",
+    "Iron Leaves",
+    "Dipplin",
+    "Poltchageist",
+    "Poltchageist",
+    "Sinistcha",
+    "Sinistcha",
+    "Okidogi",
+    "Munkidori",
+    "Fezandipiti",
+    "Ogerpon",
+    "Ogerpon-Wellspring",
+    "Ogerpon-Hearthflame",
+    "Ogerpon-Cornerstone",
+    "Ogerpon-Teal-Mask-Tera",
+    "Ogerpon-Wellspring-Mask-Tera",
+    "Ogerpon-Hearthflame-Mask-Tera",
+    "Ogerpon-Cornerstone-Mask-Tera",
+    "Ursaluna-Bloodmoon",
+    "Archaludon",
+    "Hydrapple",
+    "Gouging Fire",
+    "Raging Bolt",
+    "Iron Boulder",
+    "Iron Crown",
+    "Terapagos-Normal",
+    "Terapagos-Terastal",
+    "Terapagos-Stellar",
+    "Pecharunt"
 }
 
 dexNumber = {
@@ -1897,1150 +3162,6 @@ dexNumber = {
 
 --End configOverlayPokemon
 
-abilities = {
-    "Stench",
-    "Drizzle",
-    "Speed Boost",
-    "Battle Armor",
-    "Sturdy",
-    "Damp",
-    "Limber",
-    "Sand Veil",
-    "Static",
-    "Volt Absorb",
-    "Water Absorb",
-    "Oblivious",
-    "Cloud Nine",
-    "Compound Eyes",
-    "Insomnia",
-    "Color Change",
-    "Immunity",
-    "Flash Fire",
-    "Shield Dust",
-    "Own Tempo",
-    "Suction Cups",
-    "Intimidate",
-    "Shadow Tag",
-    "Rough Skin",
-    "Wonder Guard",
-    "Levitate",
-    "Effect Spore",
-    "Synchronize",
-    "Clear Body",
-    "Natural Cure",
-    "Lightning Rod",
-    "Serene Grace",
-    "Swift Swim",
-    "Chlorophyll",
-    "Illuminate",
-    "Trace",
-    "Huge Power",
-    "Poison Point",
-    "Inner Focus",
-    "Magma Armor",
-    "Water Veil",
-    "Magnet Pull",
-    "Soundproof",
-    "Rain Dish",
-    "Sand Stream",
-    "Pressure",
-    "Thick Fat",
-    "Early Bird",
-    "Flame Body",
-    "Run Away",
-    "Keen Eye",
-    "Hyper Cutter",
-    "Pickup",
-    "Truant",
-    "Hustle",
-    "Cute Charm",
-    "Plus",
-    "Minus",
-    "Forecast",
-    "Sticky Hold",
-    "Shed Skin",
-    "Guts",
-    "Marvel Scale",
-    "Liquid Ooze",
-    "Overgrow",
-    "Blaze",
-    "Torrent",
-    "Swarm",
-    "Rock Head",
-    "Drought",
-    "Arena Trap",
-    "Vital Spirit",
-    "White Smoke",
-    "Pure Power",
-    "Shell Armor",
-    "Air Lock",
-    "Tangled Feet",
-    "Motor Drive",
-    "Rivalry",
-    "Steadfast",
-    "Snow Cloak",
-    "Gluttony",
-    "Anger Point",
-    "Unburden",
-    "Heatproof",
-    "Simple",
-    "Dry Skin",
-    "Download",
-    "Iron Fist",
-    "Poison Heal",
-    "Adaptability",
-    "Skill Link",
-    "Hydration",
-    "Solar Power",
-    "Quick Feet",
-    "Normalize",
-    "Sniper",
-    "Magic Guard",
-    "No Guard",
-    "Stall",
-    "Technician",
-    "Leaf Guard",
-    "Klutz",
-    "Mold Breaker",
-    "Super Luck",
-    "Aftermath",
-    "Anticipation",
-    "Forewarn",
-    "Unaware",
-    "Tinted Lens",
-    "Filter",
-    "Slow Start",
-    "Scrappy",
-    "Storm Drain",
-    "Ice Body",
-    "Solid Rock",
-    "Snow Warning",
-    "Honey Gather",
-    "Frisk",
-    "Reckless",
-    "Multitype",
-    "Flower Gift",
-    "Bad Dreams",
-    "Pickpocket",
-    "Sheer Force",
-    "Contrary",
-    "Unnerve",
-    "Defiant",
-    "Defeatist",
-    "Cursed Body",
-    "Healer",
-    "Friend Guard",
-    "Weak Armor",
-    "Heavy Metal",
-    "Light Metal",
-    "Multiscale",
-    "Toxic Boost",
-    "Flare Boost",
-    "Harvest",
-    "Telepathy",
-    "Moody",
-    "Overcoat",
-    "Poison Touch",
-    "Regenerator",
-    "Big Pecks",
-    "Sand Rush",
-    "Wonder Skin",
-    "Analytic",
-    "Illusion",
-    "Imposter",
-    "Infiltrator",
-    "Mummy",
-    "Moxie",
-    "Justified",
-    "Rattled",
-    "Magic Bounce",
-    "Sap Sipper",
-    "Prankster",
-    "Sand Force",
-    "Iron Barbs",
-    "Zen Mode",
-    "Victory Star",
-    "Turboblaze",
-    "Teravolt",
-    "Aroma Veil",
-    "Flower Veil",
-    "Cheek Pouch",
-    "Protean",
-    "Fur Coat",
-    "Magician",
-    "Bulletproof",
-    "Competitive",
-    "Strong Jaw",
-    "Refrigerate",
-    "Sweet Veil",
-    "Stance Change",
-    "Gale Wings",
-    "Mega Launcher",
-    "Grass Pelt",
-    "Symbiosis",
-    "Tough Claws",
-    "Pixilate",
-    "Gooey",
-    "Aerilate",
-    "Parental Bond",
-    "Dark Aura",
-    "Fairy Aura",
-    "Aura Break",
-    "Primordial Sea",
-    "Desolate Land",
-    "Delta Stream",
-    "Stamina",
-    "Wimp Out",
-    "Emergency Exit",
-    "Water Compaction",
-    "Merciless",
-    "Shields Down",
-    "Stakeout",
-    "Water Bubble",
-    "Steelworker",
-    "Berserk",
-    "Slush Rush",
-    "Long Reach",
-    "Liquid Voice",
-    "Triage",
-    "Galvanize",
-    "Surge Surfer",
-    "Schooling",
-    "Disguise",
-    "Battle Bond",
-    "Power Construct",
-    "Corrosion",
-    "Comatose",
-    "Queenly Majesty",
-    "Innards Out",
-    "Dancer",
-    "Battery",
-    "Fluffy",
-    "Dazzling",
-    "Soul Heart",
-    "Tangling Hair",
-    "Receiver",
-    "Power Of Alchemy",
-    "Beast Boost",
-    "Rks System",
-    "Electric Surge",
-    "Psychic Surge",
-    "Misty Surge",
-    "Grassy Surge",
-    "Full Metal Body",
-    "Shadow Shield",
-    "Prism Armor",
-    "Neuroforce",
-    "Intrepid Sword",
-    "Dauntless Shield",
-    "Libero",
-    "Ball Fetch",
-    "Cotton Down",
-    "Propeller Tail",
-    "Mirror Armor",
-    "Gulp Missile",
-    "Stalwart",
-    "Steam Engine",
-    "Punk Rock",
-    "Sand Spit",
-    "Ice Scales",
-    "Ripen",
-    "Ice Face",
-    "Power Spot",
-    "Mimicry",
-    "Screen Cleaner",
-    "Steely Spirit",
-    "Perish Body",
-    "Wandering Spirit",
-    "Gorilla Tactics",
-    "Neutralizing Gas",
-    "Pastel Veil",
-    "Hunger Switch",
-    "Quick Draw",
-    "Unseen Fist",
-    "Curious Medicine",
-    "Transistor",
-    "Dragons Maw",
-    "Chilling Neigh",
-    "Grim Neigh",
-    "As One (Glastrier)",
-    "As One (Spectrier)",
-    "Lingering Aroma",
-    "Seed Sower",
-    "Thermal Exchange",
-    "Anger Shell",
-    "Purifying Salt",
-    "Well Baked Body",
-    "Wind Rider",
-    "Guard Dog",
-    "Rocky Payload",
-    "Wind Power",
-    "Zero To Hero",
-    "Commander",
-    "Electromorphosis",
-    "Protosynthesis",
-    "Quark Drive",
-    "Good As Gold",
-    "Vessel Of Ruin",
-    "Sword Of Ruin",
-    "Tablets Of Ruin",
-    "Beads Of Ruin",
-    "Orichalcum Pulse",
-    "Hadron Engine",
-    "Opportunist",
-    "Cud Chew",
-    "Sharpness",
-    "Supreme Overlord",
-    "Costar",
-    "Toxic Debris",
-    "Armor Tail",
-    "Earth Eater",
-    "Mycelium Might",
-    "Hospitality",
-    "Mind's Eye",
-    "Embody Aspect (Teal)",
-    "Embody Aspect (Hearthflame)",
-    "Embody Aspect (Wellspring)",
-    "Embody Aspect (Cornerstone)",
-    "Toxic Chain",
-    "Supersweet Syrup",
-    "Tera Shift",
-    "Tera Shell",
-    "Teraform Zero",
-    "Poison Puppeteer",
-}
-
-item = {
-    "Poke Ball",
-    "Great Ball",
-    "Ultra Ball",
-    "Master Ball",
-    "Premier Ball",
-    "Heal Ball",
-    "Net Ball",
-    "Nest Ball",
-    "Dive Ball",
-    "Dusk Ball",
-    "Timer Ball",
-    "Quick Ball",
-    "Repeat Ball",
-    "Luxury Ball",
-    "Level Ball",
-    "Lure Ball",
-    "Moon Ball",
-    "Friend Ball",
-    "Love Ball",
-    "Fast Ball",
-    "Heavy Ball",
-    "Dream Ball",
-    "Safari Ball",
-    "Sport Ball",
-    "Park Ball",
-    "Beast Ball",
-    "Cherish Ball",
-    "Potion",
-    "Super Potion",
-    "Hyper Potion",
-    "Max Potion",
-    "Full Restore",
-    "Revive",
-    "Max Revive",
-    "Fresh Water",
-    "Soda Pop",
-    "Lemonade",
-    "Moomoo Milk",
-    "Energy Powder",
-    "Energy Root",
-    "Heal Powder",
-    "Revival Herb",
-    "Antidote",
-    "Paralyze Heal",
-    "Burn Heal",
-    "Ice Heal",
-    "Awakening",
-    "Full Heal",
-    "Ether",
-    "Max Ether",
-    "Elixir",
-    "Max Elixir",
-    "Berry Juice",
-    "Sacred Ash",
-    "Sweet Heart",
-    "Max Honey",
-    "Pewter Crunchies",
-    "Rage Candy Bar",
-    "Lava Cookie",
-    "Old Gateau",
-    "Casteliacone",
-    "Lumiose Galette",
-    "Shalour Sable",
-    "Big Malasada",
-    "Hp Up",
-    "Protein",
-    "Iron",
-    "Calcium",
-    "Zinc",
-    "Carbos",
-    "Pp Up",
-    "Pp Max",
-    "Health Feather",
-    "Muscle Feather",
-    "Resist Feather",
-    "Genius Feather",
-    "Clever Feather",
-    "Swift Feather",
-    "Ability Capsule",
-    "Ability Patch",
-    "Lonely Mint",
-    "Adamant Mint",
-    "Naughty Mint",
-    "Brave Mint",
-    "Bold Mint",
-    "Impish Mint",
-    "Lax Mint",
-    "Relaxed Mint",
-    "Modest Mint",
-    "Mild Mint",
-    "Rash Mint",
-    "Quiet Mint",
-    "Calm Mint",
-    "Gentle Mint",
-    "Careful Mint",
-    "Sassy Mint",
-    "Timid Mint",
-    "Hasty Mint",
-    "Jolly Mint",
-    "Naive Mint",
-    "Serious Mint",
-    "Rare Candy",
-    "Exp Candy Xs",
-    "Exp Candy S",
-    "Exp Candy M",
-    "Exp Candy L",
-    "Exp Candy Xl",
-    "Dynamax Candy",
-    "Blue Flute",
-    "Yellow Flute",
-    "Red Flute",
-    "Black Flute",
-    "White Flute",
-    "Repel",
-    "Super Repel",
-    "Max Repel",
-    "Lure",
-    "Super Lure",
-    "Max Lure",
-    "Escape Rope",
-    "X Attack",
-    "X Defense",
-    "X Sp Atk",
-    "X Sp Def",
-    "X Speed",
-    "X Accuracy",
-    "Dire Hit",
-    "Guard Spec",
-    "Poke Doll",
-    "Fluffy Tail",
-    "Poke Toy",
-    "Max Mushrooms",
-    "Bottle Cap",
-    "Gold Bottle Cap",
-    "Nugget",
-    "Big Nugget",
-    "Tiny Mushroom",
-    "Big Mushroom",
-    "Balm Mushroom",
-    "Pearl",
-    "Big Pearl",
-    "Pearl String",
-    "Stardust",
-    "Star Piece",
-    "Comet Shard",
-    "Shoal Salt",
-    "Shoal Shell",
-    "Red Shard",
-    "Blue Shard",
-    "Yellow Shard",
-    "Green Shard",
-    "Heart Scale",
-    "Honey",
-    "Rare Bone",
-    "Odd Keystone",
-    "Pretty Feather",
-    "Relic Copper",
-    "Relic Silver",
-    "Relic Gold",
-    "Relic Vase",
-    "Relic Band",
-    "Relic Statue",
-    "Relic Crown",
-    "Strange Souvenir",
-    "Helix Fossil",
-    "Dome Fossil",
-    "Old Amber",
-    "Root Fossil",
-    "Claw Fossil",
-    "Armor Fossil",
-    "Skull Fossil",
-    "Cover Fossil",
-    "Plume Fossil",
-    "Jaw Fossil",
-    "Sail Fossil",
-    "Fossilized Bird",
-    "Fossilized Fish",
-    "Fossilized Drake",
-    "Fossilized Dino",
-    "Growth Mulch",
-    "Damp Mulch",
-    "Stable Mulch",
-    "Gooey Mulch",
-    "Rich Mulch",
-    "Surprise Mulch",
-    "Boost Mulch",
-    "Amaze Mulch",
-    "Red Apricorn",
-    "Blue Apricorn",
-    "Yellow Apricorn",
-    "Green Apricorn",
-    "Pink Apricorn",
-    "White Apricorn",
-    "Black Apricorn",
-    "Wishing Piece",
-    "Galarica Twig",
-    "Armorite Ore",
-    "Dynite Ore",
-    "Orange Mail",
-    "Harbor Mail",
-    "Glitter Mail",
-    "Mech Mail",
-    "Wood Mail",
-    "Wave Mail",
-    "Bead Mail",
-    "Shadow Mail",
-    "Tropic Mail",
-    "Dream Mail",
-    "Fab Mail",
-    "Retro Mail",
-    "Fire Stone",
-    "Water Stone",
-    "Thunder Stone",
-    "Leaf Stone",
-    "Ice Stone",
-    "Sun Stone",
-    "Moon Stone",
-    "Shiny Stone",
-    "Dusk Stone",
-    "Dawn Stone",
-    "Sweet Apple",
-    "Tart Apple",
-    "Cracked Pot",
-    "Chipped Pot",
-    "Galarica Cuff",
-    "Galarica Wreath",
-    "Dragon Scale",
-    "Upgrade",
-    "Protector",
-    "Electirizer",
-    "Magmarizer",
-    "Dubious Disc",
-    "Reaper Cloth",
-    "Prism Scale",
-    "Whipped Dream",
-    "Sachet",
-    "Oval Stone",
-    "Strawberry Sweet",
-    "Love Sweet",
-    "Berry Sweet",
-    "Clover Sweet",
-    "Flower Sweet",
-    "Star Sweet",
-    "Ribbon Sweet",
-    "Everstone",
-    "Red Nectar",
-    "Yellow Nectar",
-    "Pink Nectar",
-    "Purple Nectar",
-    "Flame Plate",
-    "Splash Plate",
-    "Zap Plate",
-    "Meadow Plate",
-    "Icicle Plate",
-    "Fist Plate",
-    "Toxic Plate",
-    "Earth Plate",
-    "Sky Plate",
-    "Mind Plate",
-    "Insect Plate",
-    "Stone Plate",
-    "Spooky Plate",
-    "Draco Plate",
-    "Dread Plate",
-    "Iron Plate",
-    "Pixie Plate",
-    "Douse Drive",
-    "Shock Drive",
-    "Burn Drive",
-    "Chill Drive",
-    "Fire Memory",
-    "Water Memory",
-    "Electric Memory",
-    "Grass Memory",
-    "Ice Memory",
-    "Fighting Memory",
-    "Poison Memory",
-    "Ground Memory",
-    "Flying Memory",
-    "Psychic Memory",
-    "Bug Memory",
-    "Rock Memory",
-    "Ghost Memory",
-    "Dragon Memory",
-    "Dark Memory",
-    "Steel Memory",
-    "Fairy Memory",
-    "Rusted Sword",
-    "Rusted Shield",
-    "Red Orb",
-    "Blue Orb",
-    "Venusaurite",
-    "Charizardite X",
-    "Charizardite Y",
-    "Blastoisinite",
-    "Beedrillite",
-    "Pidgeotite",
-    "Alakazite",
-    "Slowbronite",
-    "Gengarite",
-    "Kangaskhanite",
-    "Pinsirite",
-    "Gyaradosite",
-    "Aerodactylite",
-    "Mewtwonite X",
-    "Mewtwonite Y",
-    "Ampharosite",
-    "Steelixite",
-    "Scizorite",
-    "Heracronite",
-    "Houndoominite",
-    "Tyranitarite",
-    "Sceptilite",
-    "Blazikenite",
-    "Swampertite",
-    "Gardevoirite",
-    "Sablenite",
-    "Mawilite",
-    "Aggronite",
-    "Medichamite",
-    "Manectite",
-    "Sharpedonite",
-    "Cameruptite",
-    "Altarianite",
-    "Banettite",
-    "Absolite",
-    "Glalitite",
-    "Salamencite",
-    "Metagrossite",
-    "Latiasite",
-    "Latiosite",
-    "Lopunnite",
-    "Garchompite",
-    "Lucarionite",
-    "Abomasite",
-    "Galladite",
-    "Audinite",
-    "Diancite",
-    "Normal Gem",
-    "Fire Gem",
-    "Water Gem",
-    "Electric Gem",
-    "Grass Gem",
-    "Ice Gem",
-    "Fighting Gem",
-    "Poison Gem",
-    "Ground Gem",
-    "Flying Gem",
-    "Psychic Gem",
-    "Bug Gem",
-    "Rock Gem",
-    "Ghost Gem",
-    "Dragon Gem",
-    "Dark Gem",
-    "Steel Gem",
-    "Fairy Gem",
-    "Normalium Z",
-    "Firium Z",
-    "Waterium Z",
-    "Electrium Z",
-    "Grassium Z",
-    "Icium Z",
-    "Fightinium Z",
-    "Poisonium Z",
-    "Groundium Z",
-    "Flyinium Z",
-    "Psychium Z",
-    "Buginium Z",
-    "Rockium Z",
-    "Ghostium Z",
-    "Dragonium Z",
-    "Darkinium Z",
-    "Steelium Z",
-    "Fairium Z",
-    "Pikanium Z",
-    "Eevium Z",
-    "Snorlium Z",
-    "Mewnium Z",
-    "Decidium Z",
-    "Incinium Z",
-    "Primarium Z",
-    "Lycanium Z",
-    "Mimikium Z",
-    "Kommonium Z",
-    "Tapunium Z",
-    "Solganium Z",
-    "Lunalium Z",
-    "Marshadium Z",
-    "Aloraichium Z",
-    "Pikashunium Z",
-    "Ultranecrozium Z",
-    "Light Ball",
-    "Leek",
-    "Thick Club",
-    "Lucky Punch",
-    "Metal Powder",
-    "Quick Powder",
-    "Deep Sea Scale",
-    "Deep Sea Tooth",
-    "Soul Dew",
-    "Adamant Orb",
-    "Lustrous Orb",
-    "Griseous Orb",
-    "Sea Incense",
-    "Lax Incense",
-    "Odd Incense",
-    "Rock Incense",
-    "Full Incense",
-    "Wave Incense",
-    "Rose Incense",
-    "Luck Incense",
-    "Pure Incense",
-    "Red Scarf",
-    "Blue Scarf",
-    "Pink Scarf",
-    "Green Scarf",
-    "Yellow Scarf",
-    "Macho Brace",
-    "Power Weight",
-    "Power Bracer",
-    "Power Belt",
-    "Power Lens",
-    "Power Band",
-    "Power Anklet",
-    "Silk Scarf",
-    "Charcoal",
-    "Mystic Water",
-    "Magnet",
-    "Miracle Seed",
-    "Never Melt Ice",
-    "Black Belt",
-    "Poison Barb",
-    "Soft Sand",
-    "Sharp Beak",
-    "Twisted Spoon",
-    "Silver Powder",
-    "Hard Stone",
-    "Spell Tag",
-    "Dragon Fang",
-    "Black Glasses",
-    "Metal Coat",
-    "Choice Band",
-    "Choice Specs",
-    "Choice Scarf",
-    "Flame Orb",
-    "Toxic Orb",
-    "Damp Rock",
-    "Heat Rock",
-    "Smooth Rock",
-    "Icy Rock",
-    "Electric Seed",
-    "Psychic Seed",
-    "Misty Seed",
-    "Grassy Seed",
-    "Absorb Bulb",
-    "Cell Battery",
-    "Luminous Moss",
-    "Snowball",
-    "Bright Powder",
-    "White Herb",
-    "Exp Share",
-    "Quick Claw",
-    "Soothe Bell",
-    "Mental Herb",
-    "Kings Rock",
-    "Amulet Coin",
-    "Cleanse Tag",
-    "Smoke Ball",
-    "Focus Band",
-    "Lucky Egg",
-    "Scope Lens",
-    "Leftovers",
-    "Shell Bell",
-    "Wide Lens",
-    "Muscle Band",
-    "Wise Glasses",
-    "Expert Belt",
-    "Light Clay",
-    "Life Orb",
-    "Power Herb",
-    "Focus Sash",
-    "Zoom Lens",
-    "Metronome",
-    "Iron Ball",
-    "Lagging Tail",
-    "Destiny Knot",
-    "Black Sludge",
-    "Grip Claw",
-    "Sticky Barb",
-    "Shed Shell",
-    "Big Root",
-    "Razor Claw",
-    "Razor Fang",
-    "Eviolite",
-    "Float Stone",
-    "Rocky Helmet",
-    "Air Balloon",
-    "Red Card",
-    "Ring Target",
-    "Binding Band",
-    "Eject Button",
-    "Weakness Policy",
-    "Assault Vest",
-    "Safety Goggles",
-    "Adrenaline Orb",
-    "Terrain Extender",
-    "Protective Pads",
-    "Throat Spray",
-    "Eject Pack",
-    "Heavy Duty Boots",
-    "Blunder Policy",
-    "Room Service",
-    "Utility Umbrella",
-    "Cheri Berry",
-    "Chesto Berry",
-    "Pecha Berry",
-    "Rawst Berry",
-    "Aspear Berry",
-    "Leppa Berry",
-    "Oran Berry",
-    "Persim Berry",
-    "Lum Berry",
-    "Sitrus Berry",
-    "Figy Berry",
-    "Wiki Berry",
-    "Mago Berry",
-    "Aguav Berry",
-    "Iapapa Berry",
-    "Razz Berry",
-    "Bluk Berry",
-    "Nanab Berry",
-    "Wepear Berry",
-    "Pinap Berry",
-    "Pomeg Berry",
-    "Kelpsy Berry",
-    "Qualot Berry",
-    "Hondew Berry",
-    "Grepa Berry",
-    "Tamato Berry",
-    "Cornn Berry",
-    "Magost Berry",
-    "Rabuta Berry",
-    "Nomel Berry",
-    "Spelon Berry",
-    "Pamtre Berry",
-    "Watmel Berry",
-    "Durin Berry",
-    "Belue Berry",
-    "Chilan Berry",
-    "Occa Berry",
-    "Passho Berry",
-    "Wacan Berry",
-    "Rindo Berry",
-    "Yache Berry",
-    "Chople Berry",
-    "Kebia Berry",
-    "Shuca Berry",
-    "Coba Berry",
-    "Payapa Berry",
-    "Tanga Berry",
-    "Charti Berry",
-    "Kasib Berry",
-    "Haban Berry",
-    "Colbur Berry",
-    "Babiri Berry",
-    "Roseli Berry",
-    "Liechi Berry",
-    "Ganlon Berry",
-    "Salac Berry",
-    "Petaya Berry",
-    "Apicot Berry",
-    "Lansat Berry",
-    "Starf Berry",
-    "Enigma Berry",
-    "Micle Berry",
-    "Custap Berry",
-    "Jaboca Berry",
-    "Rowap Berry",
-    "Kee Berry",
-    "Maranga Berry",
-    "Enigma Berry E Reader",
-    "TM01",
-    "TM02",
-    "TM03",
-    "TM04",
-    "TM05",
-    "TM06",
-    "TM07",
-    "TM08",
-    "TM09",
-    "TM10",
-    "TM11",
-    "TM12",
-    "TM13",
-    "TM14",
-    "TM15",
-    "TM16",
-    "TM17",
-    "TM18",
-    "TM19",
-    "TM20",
-    "TM21",
-    "TM22",
-    "TM23",
-    "TM24",
-    "TM25",
-    "TM26",
-    "TM27",
-    "TM28",
-    "TM29",
-    "TM30",
-    "TM31",
-    "TM32",
-    "TM33",
-    "TM34",
-    "TM35",
-    "TM36",
-    "TM37",
-    "TM38",
-    "TM39",
-    "TM40",
-    "TM41",
-    "TM42",
-    "TM43",
-    "TM44",
-    "TM45",
-    "TM46",
-    "TM47",
-    "TM48",
-    "TM49",
-    "TM50",
-    "TM51",
-    "TM52",
-    "TM53",
-    "TM54",
-    "TM55",
-    "TM56",
-    "TM57",
-    "TM58",
-    "TM59",
-    "TM60",
-    "TM61",
-    "TM62",
-    "TM63",
-    "TM64",
-    "TM65",
-    "TM66",
-    "TM67",
-    "TM68",
-    "TM69",
-    "TM70",
-    "TM71",
-    "TM72",
-    "TM73",
-    "TM74",
-    "TM75",
-    "TM76",
-    "TM77",
-    "TM78",
-    "TM79",
-    "TM80",
-    "TM81",
-    "TM82",
-    "TM83",
-    "TM84",
-    "TM85",
-    "TM86",
-    "TM87",
-    "TM88",
-    "TM89",
-    "TM90",
-    "TM91",
-    "TM92",
-    "TM93",
-    "TM94",
-    "TM95",
-    "TM96",
-    "TM97",
-    "TM98",
-    "TM99",
-    "TM100",
-    "HM01",
-    "HM02",
-    "HM03",
-    "HM04",
-    "HM05",
-    "HM06",
-    "HM07",
-    "HM08",
-    "Oval Charm",
-    "Shiny Charm",
-    "Catching Charm",
-    "Exp Charm",
-    "Rotom Catalog",
-    "Gracidea",
-    "Reveal Glass",
-    "Dna Splicers",
-    "Zygarde Cube",
-    "Prison Bottle",
-    "N Solarizer",
-    "N Lunarizer",
-    "Reins Of Unity",
-    "Mega Ring",
-    "Z Power Ring",
-    "Dynamax Band",
-    "Bicycle",
-    "Mach Bike",
-    "Acro Bike",
-    "Old Rod",
-    "Good Rod",
-    "Super Rod",
-    "Dowsing Machine",
-    "Town Map",
-    "Vs Seeker",
-    "Tm Case",
-    "Berry Pouch",
-    "Pokemon Box Link",
-    "Coin Case",
-    "Powder Jar",
-    "Wailmer Pail",
-    "Poke Radar",
-    "Pokeblock Case",
-    "Soot Sack",
-    "Poke Flute",
-    "Fame Checker",
-    "Teachy Tv",
-    "Ss Ticket",
-    "Eon Ticket",
-    "Mystic Ticket",
-    "Aurora Ticket",
-    "Old Sea Map",
-    "Letter",
-    "Devon Parts",
-    "Go Goggles",
-    "Devon Scope",
-    "Basement Key",
-    "Scanner",
-    "Storage Key",
-    "Key To Room 1",
-    "Key To Room 2",
-    "Key To Room 4",
-    "Key To Room 6",
-    "Meteorite",
-    "Magma Emblem",
-    "Contest Pass",
-    "Parcel",
-    "Secret Key",
-    "Bike Voucher",
-    "Gold Teeth",
-    "Card Key",
-    "Lift Key",
-    "Silph Scope",
-    "Tri Pass",
-    "Rainbow Pass",
-    "Tea",
-    "Ruby",
-    "Sapphire",
-    "Ability Shield",
-    "Clear Amulet",
-    "Punching Glove",
-    "Covert Cloak",
-    "Loaded Dice",
-    "Auspicious Armor",
-    "Booster Energy",
-    "Big Bamboo Shoot",
-    "Gimmighoul Coin",
-    "Leaders Crest",
-    "Malicious Armor",
-    "Mirror Herb",
-    "Scroll Of Darkness",
-    "Scroll Of Waters",
-    "Tera Orb",
-    "Tiny Bamboo Shoot",
-    "Bug Tera Shard",
-    "Dark Tera Shard",
-    "Dragon Tera Shard",
-    "Electric Tera Shard",
-    "Fairy Tera Shard",
-    "Fighting Tera Shard",
-    "Fire Tera Shard",
-    "Flying Tera Shard",
-    "Ghost Tera Shard",
-    "Grass Tera Shard",
-    "Ground Tera Shard",
-    "Ice Tera Shard",
-    "Normal Tera Shard",
-    "Poison Tera Shard",
-    "Psychic Tera Shard",
-    "Rock Tera Shard",
-    "Steel Tera Shard",
-    "Water Tera Shard",
-    "Adamant Crystal",
-    "Griseous Core",
-    "Lustrous Globe",
-    "Black Augurite",
-    "Linking Cord",
-    "Peat Block",
-    "Berserk Gene",
-    "Fairy Feather",
-    "Syrupy Apple",
-    "Unremarkable Teacup",
-    "Masterpiece Teacup",
-    "Cornerstone Mask",
-    "Wellspring Mask",
-    "Hearthflame Mask",
-    "Health Mochi",
-    "Muscle Mochi",
-    "Resist Mochi",
-    "Genius Mochi",
-    "Clever Mochi",
-    "Swift Mochi",
-    "Fresh Start Mochi",
-    "Glimmering Charm",
-    "Metal Alloy",
-    "Stellar Tera Shard",
-    "Jubilife Muffin",
-    "Remedy",
-    "Fine Remedy",
-    "Superb Remedy",
-    "Aux Evasion",
-    "Aux Guard",
-    "Aux Power",
-    "Aux Powerguard",
-    "Choice Dumpling",
-    "Swap Snack",
-    "Twice Spiced Radish",
-    "Pokeshi Doll",
-    "Strange Ball",
-}
-
 --Start configOverlayPokemon
 
 pokeballType = {
@@ -3099,6 +3220,8 @@ charmap = { [0]=
 	"l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "▶",
 	":", "Ä", "Ö", "Ü", "ä", "ö", "ü", "⬆", "⬇", "⬅", " ", " ", " ", " ", " ", ""
 }
+
+levelCap = 0 -- Sets the level for all mons based on first party slot
 
 function getCurve(n)
 	return emu:read8(speciesInfo+(speciesStructSize*n)+21)
@@ -3248,7 +3371,7 @@ function setBoxMon(address, newNature, IVs, moveSlot, moveName, level, species, 
     if (moveSlot ~= nil) then
         local moveIx = 0
         if (moveName ~= nil) then
-            moveIx = indexOf(move, moveName) - 1
+            moveIx = indexOf(move, moveName)
         end
         if (moveIx == nil) then
             console:log('Invalid move')
@@ -3511,7 +3634,7 @@ end
 function getPartyPrint(mon)
 	str = ""
 	str = str .. mons[mon.species]
-    if (item[mon.heldItem]) then
+    if ((item[mon.heldItem]) and (item[mon.heldItem] ~= nil) and (item[mon.heldItem] ~= "")) then
         str = str .. string.format(" @ %s", item[mon.heldItem]) 
     end
     str = str .. string.format("\n")
@@ -3520,11 +3643,11 @@ function getPartyPrint(mon)
 	str = str .. string.format("%s", getNature(mon)) .. " Nature" .. string.format("\n")
 	str = str .. string.format("IVs: %d HP / %d Atk / %d Def / %d SpA / %d SpD / %d Spe", mon.hpIV, mon.attackIV, mon.defenseIV, mon.spAttackIV, mon.spDefenseIV, mon.speedIV) .. string.format("\n")
 	for i=1,4 do
-		local mv = move[mon.moves[i] + 1]
+		local mv = move[mon.moves[i]]
 		if(mv == "Hidden Power") then
 			str = str .. string.format("- Hidden Power %s\n", getHP(mon))
 			else
-			if(mv ~= "") then
+			if(mv ~= "") and (mv ~= nil) then
 				str = str .. string.format("- %s\n", mv)
 			end
 		end
@@ -3536,7 +3659,7 @@ end
 function getPCPrint(mon)
 	str = ""
 	str = str .. mons[mon.species]
-    if (item[mon.heldItem]) then
+    if ((item[mon.heldItem]) and (item[mon.heldItem] ~= nil) and (item[mon.heldItem] ~= "")) then
         str = str .. string.format(" @ %s", item[mon.heldItem]) 
     end
     str = str .. string.format("\n")
@@ -3546,11 +3669,11 @@ function getPCPrint(mon)
 	str = str .. string.format("%s", getNature(mon)) .. " Nature" .. string.format("\n")
 	str = str .. string.format("IVs: %d HP / %d Atk / %d Def / %d SpA / %d SpD / %d Spe", mon.hpIV, mon.attackIV, mon.defenseIV, mon.spAttackIV, mon.spDefenseIV, mon.speedIV) .. string.format("\n")
 	for i=1,4 do
-		local mv = move[mon.moves[i] + 1]
+		local mv = move[mon.moves[i]]
 		if(mv == "Hidden Power") then
 			str = str .. string.format("- Hidden Power %s\n", getHP(mon))
 			else
-			if(mv ~= "") then
+			if(mv ~= "") and (mv ~= nil) then
 				str = str .. string.format("- %s\n", mv)
 			end
 		end
@@ -3680,7 +3803,10 @@ function startScript()
 
     -- Generate tables
     getMoveTable()
-    getMonsTable()
+    --getMonsTable()
+    getAbilityTable()
+    getMetLocationsTable()
+    getItemTable()
 
 	if not partyBuffer then
 		partyBuffer = console:createBuffer("Showdown Export")
@@ -3731,34 +3857,6 @@ function startScript()
     
     --End configPreStatus
 
-    --console:log("NEW Save block 1 address: " .. string.format("0x%08X",saveBlock1Adr))
-    --console:log("NEW Save block 2 address: " .. string.format("0x%08X",saveBlock2Adr))
-    --console:log("NEW Save block 3 address: " .. string.format("0x%08X",saveBlock3Adr))
-    console:log("NEW movesInfoAdr: " .. string.format("0x%08X", movesInfoAdr))
-    console:log("OLD storageLoc: " .. string.format("0x%08X", storageLoc))
-    console:log("NEW pokemonStorageAdr: " .. string.format("0x%08X", pokemonStorageAdr))
-    console:log("OLD partyCount: " .. string.format("0x%08X", partyCount))
-    console:log("NEW playerPartyCountAdr: " .. string.format("0x%08X", playerPartyCountAdr))
-    console:log("OLD partyloc: " .. string.format("0x%08X", partyloc))
-    console:log("NEW partyLocationAdr: " .. string.format("0x%08X", partyLocationAdr))
-    console:log("OLD speciesInfo: " .. string.format("0x%08X", speciesInfo))
-    console:log("NEW speciesInfoAdr: " .. string.format("0x%08X", speciesInfoAdr))
-    console:log("NEW movesCount: " .. string.format("%d", movesCount))
-    console:log("NEW numSpecies: " .. string.format("%d", numSpecies))
-    console:log("NEW abilitiesCount: " .. string.format("%d", abilitiesCount))
-    console:log("NEW metLocationCount: " .. string.format("%d", metLocationCount))
-    console:log("OLD monNameLength: " .. string.format("%d", monNameLength))
-    console:log("NEW pokemonNameLength: " .. string.format("%d", pokemonNameLength))
-    console:log("OLD playerNameLength: " .. string.format("%d", playerNameLength))
-    console:log("NEW playerNameLength2: " .. string.format("%d", playerNameLength2))
-    console:log("OLD boxMonSize: " .. string.format("%d", boxMonSize))
-    console:log("NEW boxPokemonSize: " .. string.format("%d", boxPokemonSize))
-    console:log("OLD partyMonSize: " .. string.format("%d", partyMonSize))
-    console:log("NEW partyPokemonSize: " .. string.format("%d", partyPokemonSize))
-    console:log("OLD speciesStructSize: " .. string.format("%d", speciesStructSize))
-    console:log("NEW speciesSize: " .. string.format("%d", speciesSize))
-    console:log("NEW movesSize: " .. string.format("%d", movesSize))
-    console:log("NEW moveNameLength: " .. string.format("%d", moveNameLength))
 
     end
 end
@@ -3776,7 +3874,7 @@ function update()
         -- Increment the frame counter for party/box checks
         overlayConfig.frameCounter = (overlayConfig.frameCounter + 1)
 
-        -- Only check every X frames to avoid performance issues
+        -- Only check every X frames to reduce performance issues
         if overlayConfig.frameCounter >= overlayConfig.checkInterval then
             overlayConfig.frameCounter = 0
             overlay()
@@ -3784,26 +3882,6 @@ function update()
     end
 
 --End configOverlayPokemon
-
---Start configCompanion
-
-    if companionConfig.enabled then
-        if not companionConfig.processParty and not companionConfig.processBoxes then
-            console:log("ERROR: companionConfig.processParty and companionConfig.processBoxes are both currently false.")
-            return
-        end
-
-        -- Increment the frame counter for party/box checks
-        companionConfig.frameCounter = (companionConfig.frameCounter + 1)
-
-        -- Only check every X frames to avoid performance issues
-        if companionConfig.frameCounter >= companionConfig.checkInterval then
-            companionConfig.frameCounter = 0
-            companion()
-        end
-    end
-
---End configCompanion
 
 end
 
@@ -3924,7 +4002,7 @@ function getPartyOverlay()
                 str = str .. party[i].species
             end
         else
-            str = str .. party[i].species
+            str = str .. dexNumber[party[i].species]
             str = str .. ",\n"
             str = str .. "          \"form\": \"standard\""
             str = str .. ",\n"
@@ -3948,249 +4026,7 @@ end
 
 --End configOverlayPokemon
 
-function companionEnable()
-    if not companionBufferWindow then
-        companionBufferWindow = console:createBuffer("Companion Export")
-        companionBufferWindow:setSize(200,1000)
-    end
-    if not companionConfig.processParty and not companionConfig.processBoxes then
-        console:log("ERROR: companionConfig.processParty and companionConfig.processBoxes are both currently false.")
-        return
-    end
-    if companionConfig.enabled == false then
-        companionConfig.enabled = true
-        console:log("companion.json writing enabled.")
-    else
-        console:log("ERROR: companion.json already enabled.")
-    end
-end
-
-function companionDisable()
-    if companionConfig.enabled == true then
-        companionConfig.enabled = false
-        console:log("companion.json writing disabled.")
-    else
-        console:log("ERROR: companion.json writing not currently enabled.")
-    end
-end
-
-function companion()
-    if companionConfig.enabled == false then
-		console:log("ERROR: please run companionEnable() first.")
-		return
-    end
-
-    str = "{\n"
-    if companionConfig.processParty then
-        str = getPartyCompanion()
-    end
-    if companionConfig.processBoxes then
-        str = getBoxCompanion()
-    end
-    str = str .. "}"
-    local file = io.open("companion.json", "w"):close()
-    file = io.open("companion.json", "w")
-    io.output(file)
-    companionBufferWindow:clear()
-    companionBufferWindow:print(str)
-    io.write(str)
-    io.close(file)
-end
-
-function getPartyCompanion()
-	local party = {}
-	local monStart = partyloc
-    mon = ""
-    variant = ""
-    str = str .. "  \"party\": [\n"
-	for i = 1, emu:read8(partyCount) do
-		party[i] = readBoxMon(monStart)
-        str = str .. "      {\n"
-        str = str .. "          \"dexnumber\": " 
-
-        -- EE defines different forms as different species which don't always match the dex number. 
-        -- This if block cleanses forms back to dex number and adds the form on a separate line.
-        if string.find(mons[party[i].species],"Nidoran") then
-            -- Dex number
-	        str = str .. string.format("%d,\n", dexNumber[party[i].species])
-            -- Species name
-	        str = str .. string.format("          \"species\": \"%s\",\n", mons[dexNumber[party[i].species]])
-            -- Form
-            str = str .. "          \"form\": \"standard\",\n"
-        elseif string.find(mons[party[i].species],"-") then
-            sep = string.find(mons[party[i].species],"-")
-            -- Dex number
-            str = str .. string.format("%d,\n", dexNumber[party[i].species])
-            -- Species name
-            str = str .. string.format("          \"species\": \"%s\",\n", mons[dexNumber[party[i].species]])
-            -- Form
-            str = str .. "          \"form\": \""
-            mon = mons[party[i].species]
-            variant = string.sub(mon, sep + 1, 100)
-            variant = string.gsub(variant, "%-", "")
-            str = str .. string.lower(variant)
-            str = str .. "\",\n"
-        -- Enamorus is the last mon before a big block of different forms
-        elseif party[i].species > 905 then
-            -- Dex number
-	        str = str .. string.format("%d,\n", dexNumber[party[i].species])
-            -- Species
-	        str = str .. string.format("          \"species\": \"%s\",\n", mons[party[i].species])
-            -- Form, for format consistency
-            str = str .. "          \"form\": \"standard\",\n"
-        else
-            -- Dex number
-	        str = str .. string.format("%d,\n", party[i].species)
-            -- Species
-	        str = str .. string.format("          \"species\": \"%s\",\n", mons[dexNumber[party[i].species]])
-            -- Form, for format consistency
-            str = str .. "          \"form\": \"standard\",\n"
-        end
-
-	    str = str .. string.format("          \"nickname\": \"%s\",\n", party[i].nickname)
-	    str = str .. string.format("          \"level\": %d,\n", calcLevel(party[i].experience, party[i].species))
-	    str = str .. string.format("          \"ivs\": [%d, %d, %d, %d, %d, %d],\n", party[i].hpIV, party[i].attackIV, party[i].defenseIV, party[i].spAttackIV, party[i].spDefenseIV, party[i].speedIV)
-	    str = str .. string.format("          \"nature\": \"%s\",\n", getNature(party[i]))
-	    str = str .. string.format("          \"ability\": \"%s\",\n", getAbility(party[i]))
-	    str = str .. string.format("          \"held_item\": \"%s\",\n", item[party[i].heldItem])
-	    str = str .. string.format("          \"met_location\": \"%s\",\n", metLocation[party[i].metLocation])
-	    str = str .. string.format("          \"met_level\": \"%d\",\n", party[i].metLevel)
-	    str = str .. string.format("          \"pokeball\": \"%s\",\n", tostring(pokeballType[party[i].pokeball]))
-	    str = str .. string.format("          \"shiny\": \"%d\",\n", party[i].shinyModifier)
-	    str = str .. "          \"gender\": \""
-
-        local genderRatio = emu:read8(speciesInfo + (speciesStructSize * party[i].species) + 0x12)
-        if (genderRatio == 0xFF) then
-            str = str .. "None\",\n"
-        elseif (genderRatio > (party[i].personality & 0xFF)) then
-            str = str .. "Female\",\n"
-        else
-            str = str .. "Male\",\n"
-        end
-
-	    str = str .. string.format("          \"moves\": \"[%s, %s, %s, %s]\",\n", move[party[i].moves[1] + 1], move[party[i].moves[2] + 1], move[party[i].moves[3] + 1], move[party[i].moves[4] + 1])
-        
-        if (readPartyMon(monStart + partyMonSize).species ~= 0) or companionConfig.processBoxes then
-            str = str .. "      },\n"
-        else
-            str = str .. "      }\n"
-        end
-
-		monStart = monStart + partyMonSize
-	end
-    if companionConfig.processBoxes then
-        str = str .. "  ],\n"
-    else
-        str = str .. "  ]\n"
-    end
-	return str
-end
-
-function getBoxCompanion()
-    address = storageLoc + 4
-    local pokemon = readBoxMon(address)
-    mon = ""
-    variant = ""
-    str = str .. "  \"boxes\": {\n"
-    i = 1
-    j = 1
-    k = 1
-    while j < 15 do
-        str = str .. "      \"" .. string.format("%d",j) .. "\": [\n"
-        while i < 30 do
-            if (emu:read32(address) ~=0) then
-                pokemon = readBoxMon(address)
-
-                str = str .. "          {\n"
-                str = str .. "            \"dexnumber\": " 
-
-                -- EE defines different forms as different species which don't always match the dex number. 
-                -- This if block cleanses forms back to dex number and adds the form on a separate line.
-                if string.find(mons[pokemon.species],"Nidoran") then
-                    -- Dex number
-                    str = str .. string.format("%d,\n", dexNumber[pokemon.species])
-                    -- Species name
-                    str = str .. string.format("            \"species\": \"%s\",\n", mons[dexNumber[pokemon.species]])
-                    -- Form
-                    str = str .. "            \"form\": \"standard\",\n"
-                elseif string.find(mons[pokemon.species],"-") then
-                    sep = string.find(mons[pokemon.species],"-")
-                    -- Dex number
-                    str = str .. string.format("%d,\n", dexNumber[pokemon.species])
-                    -- Species name
-                    str = str .. string.format("            \"species\": \"%s\",\n", mons[dexNumber[pokemon.species]])
-                    -- Form
-                    str = str .. "            \"form\": \""
-                    mon = mons[pokemon.species]
-                    variant = string.sub(mon, sep + 1, 100)
-                    variant = string.gsub(variant, "%-", "")
-                    str = str .. string.lower(variant)
-                    str = str .. "\",\n"
-                -- Enamorus is the last mon before a big block of different forms
-                elseif pokemon.species > 905 then
-                    -- Dex number
-                    str = str .. string.format("%d,\n", dexNumber[pokemon.species])
-                    -- Species
-                    str = str .. string.format("            \"species\": \"%s\",\n", mons[pokemon.species])
-                    -- Form, for format consistency
-                    str = str .. "            \"form\": \"standard\",\n"
-                else
-                    -- Dex number
-                    str = str .. string.format("%d,\n", pokemon.species)
-                    -- Species
-                    str = str .. string.format("            \"species\": \"%s\",\n", mons[dexNumber[pokemon.species]])
-                    -- Form, for format consistency
-                    str = str .. "            \"form\": \"standard\",\n"
-                end
-
-                str = str .. string.format("            \"nickname\": \"%s\",\n", pokemon.nickname)
-                str = str .. string.format("            \"level\": %d,\n", calcLevel(pokemon.experience, pokemon.species))
-                str = str .. string.format("            \"ivs\": [%d, %d, %d, %d, %d, %d],\n", pokemon.hpIV, pokemon.attackIV, pokemon.defenseIV, pokemon.spAttackIV, pokemon.spDefenseIV, pokemon.speedIV)
-                str = str .. string.format("            \"nature\": \"%s\",\n", getNature(pokemon))
-                str = str .. string.format("            \"ability\": \"%s\",\n", getAbility(pokemon))
-                str = str .. string.format("            \"held_item\": \"%s\",\n", item[pokemon.heldItem])
-                str = str .. string.format("            \"met_location\": \"%s\",\n", metLocation[pokemon.metLocation])
-                str = str .. string.format("            \"met_level\": \"%d\",\n", pokemon.metLevel)
-                str = str .. string.format("            \"pokeball\": \"%s\",\n", tostring(pokeballType[pokemon.pokeball]))
-                str = str .. string.format("            \"shiny\": \"%d\",\n", pokemon.shinyModifier)
-                str = str .. "              \"gender\": \""
-
-                local genderRatio = emu:read8(speciesInfo + (speciesStructSize * pokemon.species) + 0x12)
-                if (genderRatio == 0xFF) then
-                    str = str .. "None\",\n"
-                elseif (genderRatio > (pokemon.personality & 0xFF)) then
-                    str = str .. "Female\",\n"
-                else
-                    str = str .. "Male\",\n"
-                end
-
-                str = str .. string.format("            \"moves\": \"[%s, %s, %s, %s]\",\n", move[pokemon.moves[1] + 1], move[pokemon.moves[2] + 1], move[pokemon.moves[3] + 1], move[pokemon.moves[4] + 1])
-                
-                if i < 29 then
-                    str = str .. "          },\n"
-                else
-                    str = str .. "          }\n"
-                end
-            end
-
-            address = address + boxMonSize
-            i = i + 1
-        end
-        if j < 14 then
-            str = str .. "      ],\n"
-        else
-            str = str .. "      ]\n"
-        end
-    j = j + 1
-    end
-    str = str .. "  }\n"
-
-	return str
-end
-
---End configCompanion
-
-function export() -- P_LUA_SCRIPT_EXPORT
+function export()
 	if not partyBuffer then
 		console:log("error")
 		return
@@ -4209,49 +4045,49 @@ end
 
 --Start configPokemonEditing
 
-function setIVs(slot, IVs) -- P_LUA_SCRIPT_STATS
+function setIVs(slot, IVs)
     local address = getSlotAddress(slot)
     setBoxMon(address, nil, IVs, nil, nil, nil, nil, nil, nil)
 end
 
-function perfect(slot, newNature) -- P_LUA_SCRIPT_STATS
+function perfect(slot, newNature)
     local address = getSlotAddress(slot)
     setBoxMon(address, newNature, {31, 31, 31, 31, 31, 31}, nil, nil, nil, nil,
               nil, nil)
 end
 
-function setMove(slot, moveSlot, moveName) -- P_LUA_SCRIPT_MOVES
+function setMove(slot, moveSlot, moveName)
     local address = getSlotAddress(slot)
     setBoxMon(address, nil, nil, moveSlot, moveName, nil, nil, nil, nil)
 
 end
 
-function setNature(slot, newNature) -- P_LUA_SCRIPT_STATS
+function setNature(slot, newNature)
     local address = getSlotAddress(slot)
     setBoxMon(address, newNature, nil, nil, nil, nil, nil, nil, nil)
 end
 
-function setNatureAndIVs(slot, newNature, IVs) -- P_LUA_SCRIPT_STATS
+function setNatureAndIVs(slot, newNature, IVs)
     local address = getSlotAddress(slot)
     setBoxMon(address, newNature, IVs, nil, nil, nil, nil, nil, nil)
 end
 
-function setLevel(slot, newLevel) -- P_LUA_SCRIPT_POKEMON
+function setLevel(slot, newLevel)
     local address = getSlotAddress(slot)
     setBoxMon(address, nil, nil, nil, nil, newLevel, nil, nil, nil)
 end
 
-function setSpecies(slot, newSpecies) -- P_LUA_SCRIPT_POKEMON
+function setSpecies(slot, newSpecies)
     local address = getSlotAddress(slot)
     setBoxMon(address, nil, nil, nil, nil, nil, newSpecies, nil, nil)
 end
 
-function setAbility(slot, newAbilityNum) -- P_LUA_SCRIPT_POKEMON
+function setAbility(slot, newAbilityNum)
     local address = getSlotAddress(slot)
     setBoxMon(address, nil, nil, nil, nil, nil, nil, newAbilityNum, nil)
 end
 
-function setItem(slot, newHeldItem) -- P_LUA_SCRIPT_ITEMS
+function setItem(slot, newHeldItem)
     local address = getSlotAddress(slot)
     setBoxMon(address, nil, nil, nil, nil, nil, nil, nil, newHeldItem)
 end

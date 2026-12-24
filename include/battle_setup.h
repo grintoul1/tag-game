@@ -34,7 +34,7 @@ typedef union PACKED TrainerBattleParameter
         u8 continueScript:1;
         u8 facePlayer:1;
         u8 earlyRival:1;
-        u8 padding:1;
+        u8 skipFlagCheck:1;
         u8 objEventLocalIdA;
         u16 opponentA;
         u8 *introTextA;
@@ -88,6 +88,7 @@ void BattleSetup_StartRoamerBattle(void);
 void StartWallyTutorialBattle(void);
 void BattleSetup_StartScriptedWildBattle(void);
 void BattleSetup_StartScriptedDoubleWildBattle(void);
+void BattleSetup_StartScriptedRayquazaBattle(void);
 void BattleSetup_StartLatiBattle(void);
 void BattleSetup_StartLegendaryBattle(void);
 void StartGroudonKyogreBattle(void);
@@ -141,6 +142,7 @@ s32 TrainerIdToRematchTableId(const struct RematchTrainer *table, u16 trainerId)
 s32 FirstBattleTrainerIdToRematchTableId(const struct RematchTrainer *table, u16 trainerId);
 u16 GetRematchTrainerIdFromTable(const struct RematchTrainer *table, u16 firstBattleTrainerId);
 u8 GetRivalBattleFlags(void);
+void BattleSetup_StartBXPYBattle(u32 battleType);
 
 void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer);
 

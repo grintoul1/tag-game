@@ -14,6 +14,7 @@ SINGLE_BATTLE_TEST("Hydration cures non-volatile Status conditions if it is rain
     PARAMETRIZE { status = STATUS1_FROSTBITE; }
 
     GIVEN {
+        WITH_CONFIG(B_ABILITY_WEATHER_PLAYER, FALSE);
         PLAYER(SPECIES_VAPOREON) { Ability(ABILITY_HYDRATION); Status1(status); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
@@ -21,6 +22,10 @@ SINGLE_BATTLE_TEST("Hydration cures non-volatile Status conditions if it is rain
             if (status == STATUS1_NONE)
             {
                 MOVE(player, MOVE_RAIN_DANCE); MOVE(opponent, move);
+            }
+            else if (status == STATUS1_PARALYSIS)
+            {
+                MOVE(player, MOVE_RAIN_DANCE); MOVE(opponent, MOVE_RAIN_DANCE);
             }
             else
             {

@@ -86,7 +86,7 @@ AI_SINGLE_BATTLE_TEST("AI will not use Throat Chop if opposing mon has a better 
     GIVEN {
         ASSUME(GetMovePower(MOVE_PSYCHIC_FANGS) == 85);
         ASSUME(GetMovePower(MOVE_THROAT_CHOP) == 80);
-        ASSUME(GetMovePower(MOVE_DISARMING_VOICE) == 40);
+        ASSUME(GetMovePower(MOVE_DISARMING_VOICE) == 60);
         ASSUME(GetMovePower(MOVE_FLAME_BURST) == 70);
         ASSUME(MoveHasAdditionalEffect(MOVE_THROAT_CHOP, MOVE_EFFECT_THROAT_CHOP) == TRUE);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
@@ -334,3 +334,32 @@ AI_SINGLE_BATTLE_TEST("Retaliate sees damage correctly on the field")
         }
     }
 }
+
+AI_SINGLE_BATTLE_TEST("AI will use Focus Energy to boost crit rate")
+{
+    enum Ability ability;
+    PARAMETRIZE { ability = ABILITY_SWIFT_SWIM; }
+    PARAMETRIZE { ability = ABILITY_SNIPER; }
+    GIVEN {
+        ASSUME(GetMoveEffect(MOVE_FOCUS_ENERGY) == EFFECT_FOCUS_ENERGY);
+        ASSUME_MOVE_EFFECT_STAT_CHANGE(MOVE_DRACO_METEOR, self: TRUE, spAtk: -2);
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_KINGDRA) { Moves(MOVE_DRAGON_PULSE, MOVE_DRACO_METEOR, MOVE_FOCUS_ENERGY); Ability(ability); }
+    } WHEN {
+        if (ability == ABILITY_SWIFT_SWIM)
+        {
+            TURN { EXPECT_MOVE(opponent, MOVE_DRACO_METEOR); }
+            TURN { EXPECT_MOVE(opponent, MOVE_FOCUS_ENERGY); }
+            TURN { EXPECT_MOVE(opponent, MOVE_DRACO_METEOR); }
+        }
+        else
+        {
+            TURN { EXPECT_MOVE(opponent, MOVE_FOCUS_ENERGY); }
+            TURN { EXPECT_MOVE(opponent, MOVE_DRACO_METEOR); }
+            TURN { EXPECT_MOVE(opponent, MOVE_DRACO_METEOR); }
+        }
+    }
+}
+
+

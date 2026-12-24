@@ -54,7 +54,7 @@ VictoryRoad_1F_EventScript_WallyEntranceBattle::
 
 VictoryRoad_B1F_EventScript_WallyDoMultiBattle::
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
-	multi_2p_vs_1 TRAINER_WALLY_VR_1, VictoryRoad_1F_Text_WallyEntranceDefeat, PARTNER_EMMIE
+	multi_2_vs_1 TRAINER_WALLY_VR_1, VictoryRoad_1F_Text_WallyEntranceDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, VictoryRoad_B1F_EventScript_WallyVictory
 	fadescreen FADE_TO_BLACK
@@ -108,14 +108,14 @@ VictoryRoad_1F_EventScript_EntranceWally::
 
 @ This Wally appears and remains at the exit after the Hall of Fame is entered
 VictoryRoad_1F_EventScript_ExitWally::
-	trainerbattle_single TRAINER_WALLY_ROUTE_114, VictoryRoad_1F_Text_WallyIntro, VictoryRoad_1F_Text_WallyDefeat
+	trainerbattle_single TRAINER_WALLY_ROUTE_114_M_MUDKIP, VictoryRoad_1F_Text_WallyIntro, VictoryRoad_1F_Text_WallyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, VictoryRoad_1F_EventScript_RematchWally
 	msgbox VictoryRoad_1F_Text_WallyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 VictoryRoad_1F_EventScript_RematchWally::
-	trainerbattle_rematch TRAINER_WALLY_ROUTE_114, VictoryRoad_1F_Text_WallyIntro, VictoryRoad_1F_Text_WallyDefeat
+	trainerbattle_rematch TRAINER_WALLY_ROUTE_114_M_MUDKIP, VictoryRoad_1F_Text_WallyIntro, VictoryRoad_1F_Text_WallyDefeat
 	msgbox VictoryRoad_1F_Text_WallyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -141,7 +141,7 @@ end
 
 VictoryRoad_1F_EventScript_AlbertHopeDoMultiBattle::
 playbgm MUS_VICTORY_ROAD, TRUE
-multi_2p_vs_2 TRAINER_ALBERT, VictoryRoad_1F_Text_AlbertDefeat, TRAINER_HOPE, VictoryRoad_1F_Text_HopeDefeat, PARTNER_EMMIE
+multi_2_vs_2 TRAINER_ALBERT, VictoryRoad_1F_Text_AlbertDefeat, TRAINER_HOPE, VictoryRoad_1F_Text_HopeDefeat, PARTNER_EMMIE
 switch VAR_RESULT
 case 1, VictoryRoad_1F_EventScript_AlbertHopeVictory
 fadescreen FADE_TO_BLACK
@@ -180,7 +180,7 @@ end
 
 VictoryRoad_1F_EventScript_KatelynnQuincyDoMultiBattle::
 playbgm MUS_VICTORY_ROAD, TRUE
-multi_2p_vs_2 TRAINER_KATELYNN, VictoryRoad_1F_Text_KatelynnDefeat, TRAINER_QUINCY, VictoryRoad_1F_Text_QuincyDefeat, PARTNER_EMMIE
+multi_2_vs_2 TRAINER_KATELYNN, VictoryRoad_1F_Text_KatelynnDefeat, TRAINER_QUINCY, VictoryRoad_1F_Text_QuincyDefeat, PARTNER_EMMIE
 switch VAR_RESULT
 case 1, VictoryRoad_1F_EventScript_KatelynnQuincyVictory
 fadescreen FADE_TO_BLACK

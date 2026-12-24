@@ -1,8 +1,6 @@
 #ifndef GUARD_CONSTANTS_VARS_H
 #define GUARD_CONSTANTS_VARS_H
 
-#include "constants/vars_frlg.h"
-
 #define VARS_START 0x4000
 
 // temporary vars
@@ -47,6 +45,12 @@
 #define VAR_OBJ_GFX_ID_D           0x401D
 #define VAR_OBJ_GFX_ID_E           0x401E
 #define VAR_OBJ_GFX_ID_F           0x401F
+
+#if IS_FRLG
+
+#include "constants/vars_frlg.h"
+
+#else
 
 // general purpose vars
 #define VAR_RECYCLE_GOODS                                0x4020
@@ -116,8 +120,8 @@
 #define VAR_SOOTOPOLIS_CITY_STATE                        0x405E
 #define VAR_EVER_GRANDE_CITY_STATE                       0x405F // Unused Var
 #define VAR_ROUTE101_STATE                               0x4060 // Mossdeep Gym state
-#define VAR_ROUTE102_STATE                               0x4061 // Unused Var
-#define VAR_ROUTE103_STATE                               0x4062 // Unused Var
+#define VAR_UNUSED_4061                                  0x4061 // Unused Var
+#define VAR_UNUSED_4062                                  0x4062 // Unused Var
 #define VAR_ROUTE104_STATE                               0x4063
 #define VAR_ROUTE105_STATE                               0x4064 // Unused Var
 #define VAR_ROUTE106_STATE                               0x4065 // Unused Var
@@ -131,7 +135,7 @@
 #define VAR_ROUTE114_STATE                               0x406D // Unused Var
 #define VAR_ROUTE115_STATE                               0x406E // Unused Var
 #define VAR_ROUTE116_STATE                               0x406F
-#define VAR_ROUTE117_STATE                               0x4070 // Unused Var
+#define VAR_UNUSED_4070                                  0x4070 // Unused Var
 #define VAR_ROUTE118_STATE                               0x4071
 #define VAR_ROUTE119_STATE                               0x4072
 #define VAR_ROUTE120_STATE                               0x4073 // Unused Var
@@ -158,13 +162,13 @@
 #define VAR_CONTEST_TYPE                                 0x4088
 #define VAR_SECRET_BASE_INITIALIZED                      0x4089
 #define VAR_CONTEST_PRIZE_PICKUP                         0x408A
-#define VAR_RUSTBOROCITY_GYM_STATE                       0x408B // Used for Rustboro gym trainers
+#define VAR_UNUSED_408B                                  0x408B // Unused
 #define VAR_LITTLEROOT_HOUSES_STATE_BRENDAN              0x408C
 #define VAR_LITTLEROOT_RIVAL_STATE                       0x408D
 #define VAR_BOARD_BRINEY_BOAT_STATE                      0x408E
 #define VAR_DEVON_CORP_3F_STATE                          0x408F
 #define VAR_BRINEY_HOUSE_STATE                           0x4090
-#define VAR_MAUVILLECITY_GYM_STATE                       0x4091 // Used for Mauville gym trainers
+#define VAR_UNUSED_4091                                  0x4091 // Unused
 #define VAR_LITTLEROOT_INTRO_STATE                       0x4092
 #define VAR_MAUVILLE_GYM_STATE                           0x4093
 #define VAR_LILYCOVE_MUSEUM_2F_STATE                     0x4094
@@ -183,7 +187,7 @@
 #define VAR_PARTNER_EMMIE_STATE                          0x40A1 // Dictates Emmie dialogue throughout game
 #define VAR_SEAFLOOR_CAVERN_STATE                        0x40A2
 #define VAR_CABLE_CAR_STATION_STATE                      0x40A3
-#define VAR_SAFARI_ZONE_STATE                            0x40A4  // 0: In or out of SZ, 1: Player exiting SZ, 2: Player entering SZ
+#define VAR_SAFARI_WARP_STATE                            0x40A4 // see include/constants/safaris.h
 #define VAR_TRICK_HOUSE_BEING_WATCHED_STATE              0x40A5
 #define VAR_TRICK_HOUSE_FOUND_TRICK_MASTER               0x40A6
 #define VAR_TRICK_HOUSE_ENTRANCE_STATE                   0x40A7
@@ -271,13 +275,48 @@
 #define VAR_EMMIE_BATTLE_STATE                           0x40F9 // Determines whether Emmie battle triggers should activate
 #define VAR_FOLLOWER_AQUA_HIDEOUT_TABITHA                0x40FA // AHO Tabitha follower state
 #define VAR_AQUAHIDEOUT_STATE                            0x40FB // Unused Var
-#define VAR_UNUSED_0x40FC                                0x40FC // Unused Var
+#define VAR_BATTLE_GIMMICK                               0x40FC // Petalburg Gym gimmicks
 #define VAR_FOLLOWER_MAGMA_HIDEOUT_SHELLY                0x40FD // MHO Shelly follower state
 #define VAR_LEVEL_CAP                                    0x40FE // Level Caps
 #define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
 
 #define VARS_END                                         0x40FF
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)
+
+// FRLG vars
+#define VAR_MASSAGE_COOLDOWN_STEP_COUNTER   0
+#define VAR_ELEVATOR_FLOOR                  0
+#define VAR_RESORT_GORGEOUS_REQUESTED_MON   0
+#define VAR_RESORT_GORGEOUS_REWARD          0
+#define VAR_RESORT_GOREGEOUS_STEP_COUNTER   0
+#define VAR_TRAINER_CARD_MON_ICON_TINT_IDX  0
+#define VAR_TRAINER_CARD_MON_ICON_1         0
+#define VAR_TRAINER_CARD_MON_ICON_2         0
+#define VAR_TRAINER_CARD_MON_ICON_3         0
+#define VAR_TRAINER_CARD_MON_ICON_4         0
+#define VAR_TRAINER_CARD_MON_ICON_5         0
+#define VAR_TRAINER_CARD_MON_ICON_6         0
+#define VAR_HERACROSS_SIZE_RECORD           0
+#define VAR_MAGIKARP_SIZE_RECORD            0
+#define VAR_HOF_BRAG_STATE                  0
+#define VAR_EGG_BRAG_STATE                  0
+#define VAR_LINK_WIN_BRAG_STATE             0
+#define VAR_RENEWABLE_ITEM_STEP_COUNTER     0
+
+#define VAR_MAP_SCENE_PALLET_TOWN_OAK                        0
+#define VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB         0
+#define VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE               0
+#define VAR_MAP_SCENE_VIRIDIAN_CITY_MART                     0
+#define VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN                  0
+#define VAR_MAP_SCENE_SAFFRON_CITY_POKEMON_TRAINER_FAN_CLUB  0
+#define VAR_MAP_SCENE_ROUTE16                                0
+#define VAR_MAP_SCENE_ROUTE22                                0
+#define VAR_MAP_SCENE_INDIGO_PLATEAU_EXTERIOR                0
+#define VAR_MAP_SCENE_POKEMON_LEAGUE                         0
+#define VAR_MAP_SCENE_TRAINER_TOWER                          0
+#define VAR_MAP_SCENE_POKEMON_CENTER_TEALA                   0
+
+#endif
 
 #define SPECIAL_VARS_START            0x8000
 // special vars
@@ -306,6 +345,17 @@
 #define VAR_TRAINER_BATTLE_OPPONENT_A 0x8015 // Alias of TRAINER_BATTLE_PARAM.opponentA
 
 #define SPECIAL_VARS_END              0x8015
+
+// FRLG special vars (currently zeroed out)
+#define VAR_TEXT_COLOR                0
+#define VAR_PREV_TEXT_COLOR           0
+
+// Text color ids for VAR_TEXT_COLOR / VAR_PREV_TEXT_COLOR
+#define NPC_TEXT_COLOR_MALE      0 // Blue, for male NPCs
+#define NPC_TEXT_COLOR_FEMALE    1 // Red, for female NPCs
+#define NPC_TEXT_COLOR_MON       2 // Black, for Pokémon
+#define NPC_TEXT_COLOR_NEUTRAL   3 // Black, for inanimate objects and messages from the game
+#define NPC_TEXT_COLOR_DEFAULT 255 // If an NPC is selected, use the color specified by GetColorFromTextColorTable, otherwise use Neutral.
 
 // If an overworld trigger uses this pseudo-variable as the trigger check,
 // then the script will be run using RunScriptImmediately instead of in the

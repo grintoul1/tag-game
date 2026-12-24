@@ -30,7 +30,7 @@ end
 
 SootopolisCity_Gym_1F_EventScript_JuanDoMultiBattle::
 playbgm MUS_GYM, TRUE
-multi_2p_vs_1 TRAINER_JUAN_1, SootopolisCity_Gym_1F_Text_JuanDefeat, PARTNER_EMMIE
+multi_2_vs_1 TRAINER_JUAN_1, SootopolisCity_Gym_1F_Text_JuanDefeat, PARTNER_EMMIE
 switch VAR_RESULT
 case 1, SootopolisCity_Gym_1F_EventScript_JuanDefeated
 fadescreen FADE_TO_BLACK
@@ -119,7 +119,7 @@ SootopolisCity_Gym_1F_EventScript_JuanDefeated::
 	setflag FLAG_BADGE08_GET
 	setflag FLAG_HIDE_SOOTOPOLIS_CITY_RESIDENTS
 	setflag FLAG_HIDE_SOOTOPOLIS_CITY_STEVEN
-	setvar VAR_SOOTOPOLIS_CITY_STATE, 7
+	setvar VAR_SOOTOPOLIS_CITY_STATE, 8
 	setvar VAR_PARTNER_EMMIE_STATE, 71
 	setvar VAR_LEVEL_CAP, 97
 	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_MAN_1

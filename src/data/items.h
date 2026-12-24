@@ -9448,6 +9448,54 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_ToxicOrb,
     },
 
+    [ITEM_FROST_ORB] =
+    {
+        .name = ITEM_NAME("Frost Orb"),
+    #if I_PRICE >= GEN_9
+        .price = 15000,
+    #elif I_PRICE >= GEN_7
+        .price = 4000,
+    #else
+        .price = 200,
+    #endif
+        .holdEffect = HOLD_EFFECT_FROST_ORB,
+        .description = COMPOUND_STRING(
+            "A bizarre orb that\n"
+            "frostbites the\n"
+            "holder in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_FrostOrb,
+        .iconPalette = gItemIconPalette_FrostOrb,
+    },
+
+    [ITEM_ICY_ORB] =
+    {
+        .name = ITEM_NAME("Icy Orb"),
+    #if I_PRICE >= GEN_9
+        .price = 15000,
+    #elif I_PRICE >= GEN_7
+        .price = 4000,
+    #else
+        .price = 200,
+    #endif
+        .holdEffect = HOLD_EFFECT_ICY_ORB,
+        .description = COMPOUND_STRING(
+            "A bizarre orb that\n"
+            "freezes the\n"
+            "holder in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_IcyOrb,
+        .iconPalette = gItemIconPalette_IcyOrb,
+    },
+
 // Weather Rocks
 
     [ITEM_DAMP_ROCK] =
@@ -16165,6 +16213,79 @@ const struct ItemInfo gItemsInfo[] =
         .effect = gItemEffect_RareCandy,
         .iconPic = gItemIcon_ExpCandyXL,
         .iconPalette = gItemIconPalette_ExpCandies,
+    },
+
+    [ITEM_SERENE_SHAWL] =
+    {
+        .name = ITEM_NAME("Serene Shawl"),
+        .pluralName = ITEM_PLURAL_NAME("Serene Shawls"),
+        .price = 100,
+        .holdEffect = HOLD_EFFECT_SERENE_SHAWL,
+        .description = COMPOUND_STRING(
+            "Doubles odds for\n"
+            "added effects."),
+        .pocket = POCKET_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_CovertCloak,
+        .iconPalette = gItemIconPalette_CovertCloak,
+    },
+
+    [ITEM_INVERSION_POLICY] =
+    {
+        .name = ITEM_NAME("Inversion Policy"),
+        .pluralName = ITEM_PLURAL_NAME("Inversion Policies"),
+        .price = (I_PRICE >= GEN_9) ? 50000 : 1000,
+        .holdEffect = HOLD_EFFECT_INVERSION_POLICY,
+        .description = COMPOUND_STRING(
+            "Inverts type chart\n"
+            "until user leaves\n"
+            "the field."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_WeaknessPolicy,
+        .iconPalette = gItemIconPalette_WeaknessPolicy,
+    },
+
+    [ITEM_DISTRACTION_POLICY] =
+    {
+        .name = ITEM_NAME("Distraction Policy"),
+        .pluralName = ITEM_PLURAL_NAME("Distraction Policies"),
+        .price = (I_PRICE >= GEN_9) ? 50000 : 1000,
+        .holdEffect = HOLD_EFFECT_DISTRACTION_POLICY,
+        .description = COMPOUND_STRING(
+            "Inverts type chart\n"
+            "until user leaves\n"
+            "the field."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_WeaknessPolicy,
+        .iconPalette = gItemIconPalette_WeaknessPolicy,
+    },
+
+    [ITEM_SPOTLIGHT_POLICY] =
+    {
+        .name = ITEM_NAME("Spotlight Policy"),
+        .pluralName = ITEM_PLURAL_NAME("Spotlight Policies"),
+        .price = (I_PRICE >= GEN_9) ? 50000 : 1000,
+        .holdEffect = HOLD_EFFECT_SPOTLIGHT_POLICY,
+        .description = COMPOUND_STRING(
+            "Inverts type chart\n"
+            "until user leaves\n"
+            "the field."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_WeaknessPolicy,
+        .iconPalette = gItemIconPalette_WeaknessPolicy,
     },
 };
 

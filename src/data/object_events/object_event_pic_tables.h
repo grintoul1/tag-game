@@ -1285,11 +1285,9 @@ static const struct SpriteFrameImage sPicTable_Ball_DREAM[] = {
 static const struct SpriteFrameImage sPicTable_Ball_BEAST[] = {
     POKEBALL_PIC_FRAMES(Beast),
 };
-#ifdef ITEM_STRANGE_BALL
 static const struct SpriteFrameImage sPicTable_Ball_STRANGE[] = {
     POKEBALL_PIC_FRAMES(Strange),
 };
-#endif //ITEM_STRANGE_BALL
 #endif //OW_FOLLOWERS_POKEBALLS
 
 static const struct SpriteFrameImage sPicTable_DeoxysOld[] = {
@@ -1643,6 +1641,30 @@ static const struct SpriteFrameImage sPicTable_Bruno[] = {
     overworld_frame(gObjectEventPic_Bruno, 2, 4, 2),
     overworld_frame(gObjectEventPic_Bruno, 2, 4, 2),
 };*/
+
+static const struct SpriteFrameImage sPicTable_SuspiciousAquaM[] = {
+    overworld_ascending_frames(gObjectEventPic_SuspiciousAquaM, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_SuspiciousAquaF[] = {
+    overworld_ascending_frames(gObjectEventPic_SuspiciousAquaF, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_SuspiciousMagmaM[] = {
+    overworld_ascending_frames(gObjectEventPic_SuspiciousMagmaM, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_SuspiciousMagmaF[] = {
+    overworld_ascending_frames(gObjectEventPic_SuspiciousMagmaF, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_RocketJames[] = {
+    overworld_ascending_frames(gObjectEventPic_RocketJames, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_RocketJessie[] = {
+    overworld_ascending_frames(gObjectEventPic_RocketJessie, 4, 2),
+};
 
 #if IS_FRLG
 

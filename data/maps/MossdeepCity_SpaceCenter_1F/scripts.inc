@@ -37,7 +37,7 @@ MossdeepCity_SpaceCenter_1F_OnTransition:
 	call MossdeepCity_SpaceCenter_1F_EventScript_SetErikaGrunt
 	call_if_between VAR_MOSSDEEP_SPACE_CENTER_STATE, 2, 7, MossdeepCity_SpaceCenter_1F_EventScript_MoveBrock
 	call_if_between VAR_MOSSDEEP_SPACE_CENTER_STATE, 3, 7, MossdeepCity_SpaceCenter_1F_EventScript_MoveMisty
-	call_if_between VAR_MOSSDEEP_SPACE_CENTER_STATE, 1, 5, MossdeepCity_SpaceCenter_1F_EventScript_MoveSurge
+	call_if_between VAR_MOSSDEEP_SPACE_CENTER_STATE, 1, 3, MossdeepCity_SpaceCenter_1F_EventScript_MoveSurge
 	call_if_between VAR_MOSSDEEP_SPACE_CENTER_STATE, 1, 7, MossdeepCity_SpaceCenter_1F_EventScript_ShowErikaGrunt
 	goto_if_between VAR_MOSSDEEP_SPACE_CENTER_STATE, 1, 7, MossdeepCity_SpaceCenter_1F_EventScript_MoveObjectsForTeamMagma
 	end
@@ -352,7 +352,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_Grunt1Grunt2::
 MossdeepCity_SpaceCenter_1F_EventScript_Grunt1Grunt2BrockScriptJoin::
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	waitstate
 	delay 16
 	addobject VAR_0x8008
@@ -493,7 +493,7 @@ MossdeepCity_SpaceCenter_1F_Text_EmmieStayThere:
 MossdeepCity_SpaceCenter_1F_EventScript_AquaGrunt1Grunt2BrockScriptJoin::
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	waitstate
 	delay 16
 	addobject VAR_0x8008
@@ -620,7 +620,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_MistyEmmieHelpErika::
 	closemessage
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	waitstate
 	applymovement OBJ_EVENT_ID_PLAYER, MossdeepCity_SpaceCenter_1F_Movement_ApproachGrunt3Grunt4Stage1
 	applymovement LOCALID_SPACE_CENTER_1F_MISTY, MossdeepCity_SpaceCenter_1F_Movement_ApproachGrunt3Grunt4Stage1
@@ -752,7 +752,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_MistyContinue3::
 	closemessage
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	waitstate
 	applymovement OBJ_EVENT_ID_PLAYER, MossdeepCity_SpaceCenter_1F_Movement_ApproachGrunt3Grunt4Stage3Player
 	applymovement LOCALID_SPACE_CENTER_1F_MISTY, MossdeepCity_SpaceCenter_1F_Movement_ApproachGrunt3Grunt4Stage1
@@ -941,7 +941,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_Grunt5Grunt6Trigger::
 	msgbox MossdeepCity_SpaceCenter_1F_Text_SurgeHelpMe, MSGBOX_AUTOCLOSE
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	waitstate
 	goto MossdeepCity_SpaceCenter_1F_EventScript_SurgeContinue4
 MossdeepCity_SpaceCenter_1F_EventScript_SurgeNotYouAgainTrigger::
@@ -976,7 +976,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_Surge::
 	msgbox MossdeepCity_SpaceCenter_1F_Text_SurgeHelpMe, MSGBOX_AUTOCLOSE
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	waitstate
 	goto MossdeepCity_SpaceCenter_1F_EventScript_SurgeContinue
 MossdeepCity_SpaceCenter_1F_EventScript_SurgeNotYouAgain::
@@ -999,23 +999,31 @@ MossdeepCity_SpaceCenter_1F_EventScript_SurgeContinue::
 	applymovement LOCALID_SPACE_CENTER_1F_SAILOR, MossdeepCity_SpaceCenter_1F_Movement_SailorMoveForEmmieGrunt
 	waitmovement
 	getobjectcurrentxy OBJ_EVENT_ID_NPC_FOLLOWER, CURRENT_POSITION, VAR_TEMP_5, VAR_TEMP_4
-	goto_if_eq VAR_TEMP_5, 9, MossdeepCity_SpaceCenter_1F_Movement_SurgeSceneEmmieFacePlayerNorth
+	goto_if_eq VAR_TEMP_5, 9, MossdeepCity_SpaceCenter_1F_EventScript_SurgeSceneEmmieFacePlayerX9
+MossdeepCity_SpaceCenter_1F_EventScript_SurgeSceneEmmieFacePlayerRight::
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_WalkInPlaceFasterRight
 	goto MossdeepCity_SpaceCenter_1F_EventScript_SurgeContinue2
-MossdeepCity_SpaceCenter_1F_Movement_SurgeSceneEmmieFacePlayerNorth::
+MossdeepCity_SpaceCenter_1F_EventScript_SurgeSceneEmmieFacePlayerX9::
+	getobjectcurrentxy OBJ_EVENT_ID_PLAYER, CURRENT_POSITION, VAR_TEMP_5, VAR_TEMP_4
+	goto_if_eq VAR_TEMP_5, 10, MossdeepCity_SpaceCenter_1F_EventScript_SurgeSceneEmmieFacePlayerRight
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement
 MossdeepCity_SpaceCenter_1F_EventScript_SurgeContinue2::
+	waitmovement
+	getobjectcurrentxy OBJ_EVENT_ID_NPC_FOLLOWER, CURRENT_POSITION, VAR_TEMP_5, VAR_TEMP_4
 	msgbox MossdeepCity_SpaceCenter_1F_Text_EmmieHereWeGoAgain, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_TEMP_5, 9, MossdeepCity_SpaceCenter_1F_EventScript_SurgeSceneEmmieApproachEmmieGrunt
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_FaceLeft
+	goto MossdeepCity_SpaceCenter_1F_EventScript_SurgeContinue3
+MossdeepCity_SpaceCenter_1F_EventScript_SurgeSceneEmmieApproachEmmieGrunt::
+	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, MossdeepCity_SpaceCenter_1F_Movement_SurgeSceneEmmieApproachEmmieGrunt
+MossdeepCity_SpaceCenter_1F_EventScript_SurgeContinue3::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft
 	applymovement LOCALID_SPACE_CENTER_1F_SURGE, Common_Movement_FaceLeft
 	applymovement VAR_0x8008, MossdeepCity_SpaceCenter_1F_Movement_SurgeSceneEmmieGruntApproachEmmie
-	waitmovement
+	waitmovementall
 	applymovement VAR_0x8008, Common_Movement_WalkInPlaceFasterRight
 	waitmovement
 	msgbox MossdeepCity_SpaceCenter_1F_Text_EmmieGruntReallyRude, MSGBOX_AUTOCLOSE
-MossdeepCity_SpaceCenter_1F_EventScript_SurgeContinue3::
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement
 	msgbox MossdeepCity_SpaceCenter_1F_Text_EmmieTerriblySorry, MSGBOX_AUTOCLOSE
@@ -1043,12 +1051,12 @@ MossdeepCity_SpaceCenter_1F_EventScript_SurgeContinue3::
 	waitmovement
 	msgbox MossdeepCity_SpaceCenter_1F_Text_SurgeLetsDoThis, MSGBOX_AUTOCLOSE
 	getobjectcurrentxy OBJ_EVENT_ID_PLAYER, CURRENT_POSITION, VAR_TEMP_5, VAR_TEMP_4
-	goto_if_eq VAR_TEMP_4, 5, MossdeepCity_SpaceCenter_1F_Movement_SurgeContinue5
+	goto_if_eq VAR_TEMP_4, 5, MossdeepCity_SpaceCenter_1F_EventScript_SurgeContinue5
 	applymovement OBJ_EVENT_ID_PLAYER, MossdeepCity_SpaceCenter_1F_Movement_PlayerApproachesGrunts56
-	goto MossdeepCity_SpaceCenter_1F_Movement_SurgeContinue6
-MossdeepCity_SpaceCenter_1F_Movement_SurgeContinue5::
+	goto MossdeepCity_SpaceCenter_1F_EventScript_SurgeContinue6
+MossdeepCity_SpaceCenter_1F_EventScript_SurgeContinue5::
 	applymovement OBJ_EVENT_ID_PLAYER, MossdeepCity_SpaceCenter_1F_Movement_SurgeApproachesGrunts
-MossdeepCity_SpaceCenter_1F_Movement_SurgeContinue6::
+MossdeepCity_SpaceCenter_1F_EventScript_SurgeContinue6::
 	applymovement LOCALID_SPACE_CENTER_1F_SURGE, MossdeepCity_SpaceCenter_1F_Movement_SurgeApproachesGrunts
 	waitmovementall
 	goto MossdeepCity_SpaceCenter_1F_EventScript_Grunt5Grunt6
@@ -1410,6 +1418,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_StairsScene::
 	applymovement VAR_0x8008, Common_Movement_KnockedBackDown
 	waitmovement
 	applymovement OBJ_EVENT_ID_CAMERA, MossdeepCity_SpaceCenter_1F_Movement_CameraPanBackFromActionStairs
+	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_WalkSlowDown
 	applymovement VAR_0x8008, Common_Movement_QuestionMark
 	applymovement VAR_0x8009, Common_Movement_QuestionMark
 	waitmovement
@@ -1422,8 +1431,8 @@ MossdeepCity_SpaceCenter_1F_EventScript_StairsScene::
 	end
 
 MossdeepCity_SpaceCenter_1F_Text_EmmieDontBelieveWeHaveMet:
-	.string "Emmie: Hi! I don't believe we have met\n"
-	.string "yet!$"
+	.string "Emmie: Hi! I don't believe that we have\n"
+	.string "met yet!$"
 
 MossdeepCity_SpaceCenter_1F_EventScript_EmmieApproachSurge12::
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, MossdeepCity_SpaceCenter_1F_Movement_EmmieApproachSurge12

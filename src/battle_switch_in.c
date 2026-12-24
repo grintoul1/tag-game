@@ -143,7 +143,7 @@ bool32 DoSwitchInEvents(void)
         while (gBattleStruct->switchInBattlerCounter < gBattlersCount)
         {
             enum BattlerId battler = gBattlersByRawSpeed[gBattleStruct->switchInBattlerCounter++];
-            if (AbilityBattleEffects(ABILITYEFFECT_OPPORTUNIST, battler, calcValues.abilities[battler], 0, TRUE))
+            if (AbilityBattleEffects(ABILITYEFFECT_OPPORTUNIST, battler, calcValues.abilities[battler], MOVE_NONE, TRUE))
                 return TRUE;
         }
         gBattleStruct->switchInBattlerCounter = 0;
@@ -234,9 +234,9 @@ static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues)
             BattleScriptCall(BattleScript_LunarDanceActivates);
             effect = TRUE;
         }
-        else if (gBattleStruct->zmove.healReplacement & 1u << battler)
+        else if (gBattleStruct->battlerState[battler].zMoveHealReplacement)
         {
-            gBattleStruct->zmove.healReplacement &= ~(1u << battler);
+            gBattleStruct->battlerState[battler].zMoveHealReplacement = FALSE;
             SetHealAmount(battler, GetNonDynamaxMaxHP(battler));
             gBattleScripting.battler = battler;
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_Z_HP_TRAP;
@@ -418,6 +418,20 @@ static bool32 SecondEventBlockEvents(struct BattleCalcValues *calcValues)
     case SECOND_EVENT_BOOSTER_ENERGY:
         if (ItemBattleEffects(battler, 0, calcValues->holdEffects[battler], IsBoosterEnergyActivation))
             effect = TRUE;
+        gBattleStruct->eventState.battlerSwitchIn++;
+        break;
+    case SECOND_EVENT_PARTNER_IMMUNITY_SLIDE:
+        switch (battler)
+        {
+        case B_BATTLER_2:
+            if (ShouldDoTrainerSlide(B_BATTLER_2, TRAINER_SLIDE_PARTNER_IMMUNITY_SWITCH))
+            {
+                BattleScriptCall(BattleScript_TrainerBSlideMsgRet);
+            }
+            break;
+        default:
+            break;
+        }
         gBattleStruct->eventState.battlerSwitchIn++;
         break;
     case SECOND_EVENT_BLOCK_COUNT:

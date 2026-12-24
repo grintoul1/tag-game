@@ -79,7 +79,7 @@
 #define FLAG_HIDE_FORTREE_KANTONIANS        0x32
 #define FLAG_RUSTBORO_ERIKA_INTRO_GIVEN     0x33
 #define FLAG_HIDE_MOSSDEEP_CITY_GYM_SABRINA 0x34
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
+#define FLAG_GAUNTLET        0x35 // Enforces gauntlet rules
 #define FLAG_UNUSED_0x036    0x36 // Unused Flag
 #define FLAG_UNUSED_0x037    0x37 // Unused Flag
 #define FLAG_UNUSED_0x038    0x38 // Unused Flag
@@ -135,7 +135,7 @@
 #define FLAG_MOSSDEEP_GYM_SWITCH_3           0x66 //
 #define FLAG_MOSSDEEP_GYM_SWITCH_4           0x67 //
 
-#define FLAG_UNUSED_0x068                    0x68  // Unused Flag
+#define FLAG_INVERSE_BATTLE                  0x68
 
 #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0x69
 #define FLAG_RECEIVED_HM_STRENGTH            0x6A
@@ -733,9 +733,9 @@
 #define FLAG_BADGE14_GET   0x29F
 #define FLAG_BADGE15_GET   0x2A0
 #define FLAG_BADGE16_GET   0x2A1
-#define FLAG_UNUSED_0x2A2  0x2A2 // Unused Flag
-#define FLAG_UNUSED_0x2A3  0x2A3 // Unused Flag
-#define FLAG_UNUSED_0x2A4  0x2A4 // Unused Flag
+#define FLAG_DEFEATED_JOHTO_DOGS  0x2A2
+#define FLAG_DEFEATED_PARADOGS  0x2A3
+#define FLAG_DEFEATED_MYTHICAL  0x2A4
 #define FLAG_UNUSED_0x2A5  0x2A5 // Unused Flag
 #define FLAG_UNUSED_0x2A6  0x2A6 // Unused Flag
 #define FLAG_UNUSED_0x2A7  0x2A7 // Unused Flag
@@ -1233,9 +1233,9 @@
 #define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_KOGA                0x494 // Koga & Janine
 #define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_MAGMA_GRUNTS        0x495
 #define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_AQUA_GRUNTS         0x496
-#define FLAG_UNUSED_0x497                                           0x497 // Unused Flag
-#define FLAG_UNUSED_0x498                                           0x498 // Unused Flag
-#define FLAG_UNUSED_0x499                                           0x499 // Unused Flag
+#define FLAG_HIDE_KANTO_DOGS                                        0x497
+#define FLAG_HIDE_PARADOGS                                          0x498
+#define FLAG_HIDE_BEACH_GRUNTS                                      0x499
 #define FLAG_UNUSED_0x49A                                           0x49A // Unused Flag
 #define FLAG_UNUSED_0x49B                                           0x49B // Unused Flag
 #define FLAG_UNUSED_0x49C                                           0x49C // Unused Flag
@@ -1407,7 +1407,7 @@
 // Sets abnormal weather on maps that check for it
 #define FLAG_SYS_WEATHER_CTRL                       (SYSTEM_FLAGS + 0x2A)
 #define FLAG_SYS_CYCLING_ROAD                       (SYSTEM_FLAGS + 0x2B)
-#define FLAG_SYS_SAFARI_MODE                        (SYSTEM_FLAGS + 0x2C)
+#define FLAG_SYS_SAFARI_MODE                        (SYSTEM_FLAGS + 0x2C) // Unused Flag
 #define FLAG_SYS_CRUISE_MODE                        (SYSTEM_FLAGS + 0x2D)
 
 #define FLAG_UNUSED_0x88E                           (SYSTEM_FLAGS + 0x2E) // Unused Flag

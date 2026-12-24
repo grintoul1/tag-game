@@ -41,7 +41,7 @@ DOUBLE_BATTLE_TEST("Terrain Boost: Expanding Force hits both foes in Psychic Ter
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_EXPANDING_FORCE, target: opponentLeft); MOVE(playerRight, MOVE_PSYCHIC_TERRAIN); }
-        TURN { MOVE(playerLeft, MOVE_EXPANDING_FORCE, target: opponentLeft); }
+        TURN { MOVE(playerLeft, MOVE_EXPANDING_FORCE, target: playerRight); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EXPANDING_FORCE, playerLeft);
         HP_BAR(opponentLeft);
@@ -84,18 +84,18 @@ SINGLE_BATTLE_TEST("Terrain Boost: Rising Voltage doubles in power if target is 
     }
 }
 
-SINGLE_BATTLE_TEST("Terrain Boost: Misty Explosion increases in power by 50% when affected by Misty Terrain")
+SINGLE_BATTLE_TEST("Terrain Boost: Misty Explosion increases in power by 25% when affected by Misty Terrain")
 {
     s16 damage[3];
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_MISTY_EXPLOSION) == EFFECT_TERRAIN_BOOST);
-        ASSUME(GetMoveTerrainBoost_Percent(MOVE_MISTY_EXPLOSION) == 50);
+        ASSUME(GetMoveTerrainBoost_Percent(MOVE_MISTY_EXPLOSION) == 25);
         ASSUME(GetMoveTerrainBoost_GroundCheck(MOVE_MISTY_EXPLOSION) == GROUND_CHECK_USER);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(999); HP(999); }
     } WHEN {
         TURN { MOVE(player, MOVE_MISTY_EXPLOSION); SEND_OUT(player, 1); MOVE(opponent, MOVE_MISTY_TERRAIN); }
         TURN { MOVE(player, MOVE_MISTY_EXPLOSION); SEND_OUT(player, 2); }
@@ -114,7 +114,7 @@ SINGLE_BATTLE_TEST("Terrain Boost: Misty Explosion increases in power by 50% whe
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MISTY_EXPLOSION, player);
         HP_BAR(opponent, captureDamage: &damage[2]);
     } THEN {
-        EXPECT_MUL_EQ(damage[0], UQ_4_12(1.5), damage[1]);
+        EXPECT_MUL_EQ(damage[0], UQ_4_12(1.25), damage[1]);
         EXPECT_EQ(damage[0], damage[2]);
     }
 }

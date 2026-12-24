@@ -148,7 +148,7 @@ struct Trainer
 
 struct TrainerClass
 {
-    u8 name[16];
+    u8 name[18];
     u8 money;
     u16 ball;
 };
@@ -223,6 +223,8 @@ extern const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT];
 extern const struct Trainer gBattlePartners[DIFFICULTY_COUNT][PARTNER_COUNT];
 
 extern const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT];
+
+extern const u16 gTrainerApproachMusicStyles[TRAINER_ENCOUNTER_MUSIC_COUNT];
 
 extern const struct EggData gEggDatas[EGG_ID_COUNT];
 
@@ -334,6 +336,11 @@ static inline const struct StartingStatuses GetTrainerStartingStatusFromId(u16 t
 static inline const enum TrainerBattleType GetTrainerBattleType(u16 trainerId)
 {
     return GetTrainerStructFromId(trainerId)->battleType;
+}
+
+static inline bool32 IsDoubleBattleTrainer(u16 trainerId)
+{
+    return (GetTrainerBattleType(trainerId) == TRAINER_BATTLE_TYPE_DOUBLES);
 }
 
 static inline const u8 GetTrainerPartySizeFromId(u16 trainerId)

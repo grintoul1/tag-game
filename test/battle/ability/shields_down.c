@@ -1,7 +1,7 @@
 #include "global.h"
 #include "test/battle.h"
 
-SINGLE_BATTLE_TEST("Minior Core doesn't transform into Minior Meteor on switch-in if it has 1/2 or less health")
+SINGLE_BATTLE_TEST("Shields Down: Minior Core doesn't transform into Minior Meteor on switch-in if it has 1/2 or less health")
 {
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
@@ -19,7 +19,7 @@ SINGLE_BATTLE_TEST("Minior Core doesn't transform into Minior Meteor on switch-i
     }
 }
 
-SINGLE_BATTLE_TEST("Minior Core transforms into Minior Meteor on switch-in if it has more than 1/2 health")
+SINGLE_BATTLE_TEST("Shields Down: Minior Core transforms into Minior Meteor on switch-in if it has more than 1/2 health")
 {
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
@@ -35,7 +35,7 @@ SINGLE_BATTLE_TEST("Minior Core transforms into Minior Meteor on switch-in if it
     }
 }
 
-SINGLE_BATTLE_TEST("Minior Core transforms into Minior Meteor on battle start if it has more than 1/2 health")
+SINGLE_BATTLE_TEST("Shields Down: Minior Core transforms into Minior Meteor on battle start if it has more than 1/2 health")
 {
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
@@ -77,7 +77,7 @@ SINGLE_BATTLE_TEST("Shields Down protects Minior Meteor from status conditions")
     }
 }
 
-WILD_BATTLE_TEST("Wild Minior appear in Meteor form without transforming")// To be replaced with WILD_DOUBLE_BATTLE_TEST when that is made possible.
+WILD_BATTLE_TEST("Shields Down: Wild Minior appear in Meteor form without transforming")// To be replaced with WILD_DOUBLE_BATTLE_TEST when that is made possible.
 {
     GIVEN {
         PLAYER(SPECIES_MINIOR_CORE) { Ability(ABILITY_SHIELDS_DOWN); }
@@ -97,7 +97,7 @@ WILD_BATTLE_TEST("Wild Minior appear in Meteor form without transforming")// To 
     }
 }
 
-SINGLE_BATTLE_TEST("Trainers' Minior appear in Core form")
+SINGLE_BATTLE_TEST("Shields Down: Trainers' Minior appear in Core form")
 {
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) 

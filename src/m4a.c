@@ -6,9 +6,7 @@ extern const u8 gCgb3Vol[];
 
 #define BSS_CODE __attribute__((section(".bss.code")))
 
-BSS_CODE ALIGNED(4) char SoundMainRAM_Buffer[0xB40] = {0}; // Mixer HQ Check
-BSS_CODE ALIGNED(4) u32 hq_buffer_ptr[0xE0] = {0}; // Mixer HQ Check
-
+BSS_CODE ALIGNED(4) u32 hq_buffer_ptr[0xE0] = {0};
 COMMON_DATA struct SoundInfo gSoundInfo = {0};
 COMMON_DATA struct PokemonCrySong gPokemonCrySongs[MAX_POKEMON_CRIES] = {0};
 COMMON_DATA struct MusicPlayerInfo gPokemonCryMusicPlayers[MAX_POKEMON_CRIES] = {0};
@@ -72,8 +70,6 @@ void MPlayFadeOut(struct MusicPlayerInfo *mplayInfo, u16 speed)
 void m4aSoundInit(void)
 {
     s32 i;
-
-    CpuCopy32((void *)((s32)SoundMainRAM & ~1), SoundMainRAM_Buffer, sizeof(SoundMainRAM_Buffer));
 
     SoundInit(&gSoundInfo);
     MPlayExtender(gCgbChans);
@@ -948,7 +944,7 @@ void CgbSound(void)
                 {
                 case 1:
                     *nrx0ptr = channels->sweep;
-                    // fallthrough
+                    [[fallthrough]];
                 case 2:
                     *nrx1ptr = ((u32)channels->wavePointer << 6) + channels->length;
                     goto init_env_step_time_dir;

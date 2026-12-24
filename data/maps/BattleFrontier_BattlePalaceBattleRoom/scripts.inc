@@ -16,8 +16,8 @@ BattleFrontier_BattlePalaceBattleRoom_OnTransition:
 
 BattleFrontier_BattlePalaceBattleRoom_EventScript_SetPlayerGfx::
 	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, BattleFrontier_BattlePalaceBattleRoom_EventScript_SetPlayerGfxMale
-	goto_if_eq VAR_RESULT, FEMALE, BattleFrontier_BattlePalaceBattleRoom_EventScript_SetPlayerGfxFemale
+	goto_if_eq VAR_RESULT, TRAINER_GENDER_MALE, BattleFrontier_BattlePalaceBattleRoom_EventScript_SetPlayerGfxMale
+	goto_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, BattleFrontier_BattlePalaceBattleRoom_EventScript_SetPlayerGfxFemale
 	return
 
 @ The opponent's gfx are set to the players by default
@@ -60,7 +60,7 @@ BattleFrontier_BattlePalaceBattleRoom_EventScript_SpenserBattle::
 
 BattleFrontier_BattlePalaceBattleRoom_EventScript_SpenserDoMultiBattle::
 	playbgm MUS_B_PALACE, TRUE
-	multi_2p_vs_1 TRAINER_SPENSER, BattleFrontier_BattlePalaceBattleRoom_Text_SpenserDefeat, PARTNER_EMMIE
+	multi_2_vs_1 TRAINER_SPENSER, BattleFrontier_BattlePalaceBattleRoom_Text_SpenserDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, BattleFrontier_BattlePalaceBattleRoom_EventScript_SpenserVictory
 	fadescreen FADE_TO_BLACK

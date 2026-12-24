@@ -22,8 +22,7 @@ Route113_OnTransition:
 
 Route113_EventScript_CheckSetAshWeather::
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
-	goto_if_lt VAR_TEMP_0, 19, Route113_EventScript_DontSetAshWeather
-	goto_if_gt VAR_TEMP_0, 84, Route113_EventScript_DontSetAshWeather
+	goto_if_notbetween VAR_TEMP_0, 19, 84, Route113_EventScript_DontSetAshWeather
 	setweather WEATHER_VOLCANIC_ASH
 	return
 
@@ -109,7 +108,7 @@ end
 
 Route113_EventScript_LaoLungDoMultiBattle::
 playbgm MUS_ROUTE113, TRUE
-multi_2p_vs_2 TRAINER_LAO_1, Route113_Text_LaoDefeat, TRAINER_LUNG, Route113_Text_LungDefeat, PARTNER_EMMIE
+multi_2_vs_2 TRAINER_LAO_1, Route113_Text_LaoDefeat, TRAINER_LUNG, Route113_Text_LungDefeat, PARTNER_EMMIE
 switch VAR_RESULT
 case 1, Route113_EventScript_LaoLungVictory
 fadescreen FADE_TO_BLACK
@@ -166,7 +165,7 @@ end
 
 Route113_EventScript_ToriTiaDoMultiBattle::
 playbgm MUS_ROUTE113, TRUE
-multi_2p_vs_1 TRAINER_TORI_AND_TIA, Route113_Text_ToriDefeat, PARTNER_EMMIE
+multi_2_vs_1 TRAINER_TORI_AND_TIA, Route113_Text_ToriDefeat, PARTNER_EMMIE
 switch VAR_RESULT
 case 1, Route113_EventScript_ToriTiaVictory
 fadescreen FADE_TO_BLACK
@@ -219,7 +218,7 @@ end
 
 Route113_EventScript_CobySophieDoMultiBattle::
 playbgm MUS_ROUTE113, TRUE
-multi_2p_vs_2 TRAINER_COBY, Route113_Text_CobyDefeat, TRAINER_SOPHIE, Route113_Text_SophieDefeat, PARTNER_EMMIE
+multi_2_vs_2 TRAINER_COBY, Route113_Text_CobyDefeat, TRAINER_SOPHIE, Route113_Text_SophieDefeat, PARTNER_EMMIE
 switch VAR_RESULT
 case 1, Route113_EventScript_CobySophieVictory
 fadescreen FADE_TO_BLACK

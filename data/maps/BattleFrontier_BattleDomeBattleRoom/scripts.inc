@@ -26,8 +26,8 @@ BattleFrontier_BattleDomeBattleRoom_OnTransition:
 
 BattleFrontier_BattleDomeBattleRoom_EventScript_SetPlayerGfx::
 	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, BattleFrontier_BattleDomeBattleRoom_EventScript_SetPlayerGfxMale
-	goto_if_eq VAR_RESULT, FEMALE, BattleFrontier_BattleDomeBattleRoom_EventScript_SetPlayerGfxFemale
+	goto_if_eq VAR_RESULT, TRAINER_GENDER_MALE, BattleFrontier_BattleDomeBattleRoom_EventScript_SetPlayerGfxMale
+	goto_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, BattleFrontier_BattleDomeBattleRoom_EventScript_SetPlayerGfxFemale
 	return
 
 BattleFrontier_BattleDomeBattleRoom_EventScript_SetPlayerGfxMale::
@@ -68,7 +68,7 @@ BattleFrontier_BattleDomeBattleRoom_EventScript_TuckerBattle::
 
 BattleFrontier_BattleDomeBattleRoom_EventScript_TuckerDoMultiBattle::
 	playbgm MUS_B_DOME, TRUE
-	multi_2p_vs_1 TRAINER_TUCKER, BattleFrontier_BattleDomeBattleRoom_Text_TuckerDefeat, PARTNER_EMMIE
+	multi_2_vs_1 TRAINER_TUCKER, BattleFrontier_BattleDomeBattleRoom_Text_TuckerDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, BattleFrontier_BattleDomeBattleRoom_EventScript_TuckerVictory
 	fadescreen FADE_TO_BLACK
@@ -167,7 +167,6 @@ BattleFrontier_BattleDomeBattleRoom_EventScript_BattleOpponent::
 	tower_getopponentintro 0
 	msgbox gStringVar4, MSGBOX_DEFAULT
 	closemessage
-	dome_initopponentparty
 	call BattleFrontier_BattleDomeBattleRoom_EventScript_DoDomeBattle
 	setvar VAR_TEMP_2, NO_DRAW
 	switch VAR_RESULT

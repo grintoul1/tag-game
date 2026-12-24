@@ -1,9 +1,6 @@
 #ifndef GUARD_CONSTANTS_PARTY_MENU_H
 #define GUARD_CONSTANTS_PARTY_MENU_H
 
-#define PC_MON_CHOSEN 0xFE
-#define PARTY_NOTHING_CHOSEN 0xFF
-
 #define AILMENT_NONE  0
 #define AILMENT_PSN   1
 #define AILMENT_PRZ   2
@@ -67,6 +64,8 @@
 #define PARTY_MSG_WHICH_STATUS              32
 #define PARTY_MSG_SET_HP                    33 
 #define PARTY_MSG_CANNOT_SELECT             34
+#define PARTY_MSG_PLAYER_NO_MONS            35
+#define PARTY_MSG_PARTNER_NO_MONS           36
 
 #define PARTY_MSG_NONE                      127
 

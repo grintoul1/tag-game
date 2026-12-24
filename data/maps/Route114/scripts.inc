@@ -64,8 +64,8 @@ Route114_EventScript_WallyRivalBattle::
 	applymovement LOCALID_ROUTE114_RIVAL, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	checkplayergender
-	call_if_eq VAR_RESULT, MALE, Route114_EventScript_ShowMayMessage
-	call_if_eq VAR_RESULT, FEMALE, Route114_EventScript_ShowBrendanMessage
+	call_if_eq VAR_RESULT, TRAINER_GENDER_MALE, Route114_EventScript_ShowMayMessage
+	call_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, Route114_EventScript_ShowBrendanMessage
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_FaceRight
 	waitmovement 0
@@ -86,8 +86,8 @@ Route114_EventScript_WallyRivalBattle::
 	applymovement LOCALID_ROUTE114_RIVAL, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	checkplayergender
-	call_if_eq VAR_RESULT, MALE, Route114_EventScript_MayWallyJoinMe
-	call_if_eq VAR_RESULT, FEMALE, Route114_EventScript_BrendanWallyJoinMe
+	call_if_eq VAR_RESULT, TRAINER_GENDER_MALE, Route114_EventScript_MayWallyJoinMe
+	call_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, Route114_EventScript_BrendanWallyJoinMe
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_FaceRight
 	applymovement LOCALID_ROUTE114_WALLY, Common_Movement_WalkInPlaceFasterLeft
@@ -98,8 +98,8 @@ Route114_EventScript_WallyRivalBattle::
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_FaceRight
 	waitmovement 0
 	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, Route114_EventScript_MayWallySetupBattle
-	goto_if_eq VAR_RESULT, FEMALE, Route114_EventScript_BrendanWallySetupBattle
+	goto_if_eq VAR_RESULT, TRAINER_GENDER_MALE, Route114_EventScript_MayWallySetupBattle
+	goto_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, Route114_EventScript_BrendanWallySetupBattle
 	releaseall
 	end
 
@@ -119,7 +119,7 @@ Route114_EventScript_BrendanWallySetupBattle::
 
 Route114_EventScript_MayBattleTreecko::
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
-	multi_2p_vs_2 TRAINER_MAY_ROUTE_114_TREECKO, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114, Route114_Text_WallyDefeat, PARTNER_EMMIE
+	multi_2_vs_2 TRAINER_MAY_ROUTE_114_TREECKO, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114_M_MUDKIP, Route114_Text_WallyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route114_EventScript_RivalWallyVictory
 	fadescreen FADE_TO_BLACK
@@ -128,7 +128,7 @@ Route114_EventScript_MayBattleTreecko::
 
 Route114_EventScript_MayBattleTorchic::
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
-	multi_2p_vs_2 TRAINER_MAY_ROUTE_114_TORCHIC, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114, Route114_Text_WallyDefeat, PARTNER_EMMIE
+	multi_2_vs_2 TRAINER_MAY_ROUTE_114_TORCHIC, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114_M_MUDKIP, Route114_Text_WallyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route114_EventScript_RivalWallyVictory
 	fadescreen FADE_TO_BLACK
@@ -137,7 +137,7 @@ Route114_EventScript_MayBattleTorchic::
 
 Route114_EventScript_MayBattleMudkip::
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
-	multi_2p_vs_2 TRAINER_MAY_ROUTE_114_MUDKIP, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114, Route114_Text_WallyDefeat, PARTNER_EMMIE
+	multi_2_vs_2 TRAINER_MAY_ROUTE_114_MUDKIP, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114_M_MUDKIP, Route114_Text_WallyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route114_EventScript_RivalWallyVictory
 	fadescreen FADE_TO_BLACK
@@ -146,7 +146,7 @@ Route114_EventScript_MayBattleMudkip::
 
 Route114_EventScript_BrendanBattleTreecko::
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
-	multi_2p_vs_2 TRAINER_BRENDAN_ROUTE_114_TREECKO, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114, Route114_Text_WallyDefeat, PARTNER_EMMIE
+	multi_2_vs_2 TRAINER_BRENDAN_ROUTE_114_TREECKO, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114_M_MUDKIP, Route114_Text_WallyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route114_EventScript_RivalWallyVictory
 	fadescreen FADE_TO_BLACK
@@ -155,7 +155,7 @@ Route114_EventScript_BrendanBattleTreecko::
 
 Route114_EventScript_BrendanBattleTorchic::
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
-	multi_2p_vs_2 TRAINER_BRENDAN_ROUTE_114_TORCHIC, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114, Route114_Text_WallyDefeat, PARTNER_EMMIE
+	multi_2_vs_2 TRAINER_BRENDAN_ROUTE_114_TORCHIC, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114_M_MUDKIP, Route114_Text_WallyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route114_EventScript_RivalWallyVictory
 	fadescreen FADE_TO_BLACK
@@ -164,7 +164,7 @@ Route114_EventScript_BrendanBattleTorchic::
 
 Route114_EventScript_BrendanBattleMudkip::
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
-	multi_2p_vs_2 TRAINER_BRENDAN_ROUTE_114_MUDKIP, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114, Route114_Text_WallyDefeat, PARTNER_EMMIE
+	multi_2_vs_2 TRAINER_BRENDAN_ROUTE_114_MUDKIP, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114_M_MUDKIP, Route114_Text_WallyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route114_EventScript_RivalWallyVictory
 	fadescreen FADE_TO_BLACK
@@ -176,16 +176,16 @@ Route114_EventScript_RivalWallyVictory::
 	applymovement LOCALID_ROUTE114_RIVAL, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	checkplayergender
-	call_if_eq VAR_RESULT, MALE, Route114_EventScript_MayPostBattle
-	call_if_eq VAR_RESULT, FEMALE, Route114_EventScript_BrendanPostBattle
+	call_if_eq VAR_RESULT, TRAINER_GENDER_MALE, Route114_EventScript_MayPostBattle
+	call_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, Route114_EventScript_BrendanPostBattle
 	applymovement OBJ_EVENT_ID_PLAYER, Route114_Movement_PlayerWatchRivalApproachWally
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Route114_Movement_PlayerWatchRivalApproachWally
 	applymovement LOCALID_ROUTE114_WALLY, Route114_Movement_WallyWatchRivalApproachWally
 	applymovement LOCALID_ROUTE114_RIVAL, Route114_Movement_RivalApproachWally
 	waitmovement 0
 	checkplayergender
-	call_if_eq VAR_RESULT, MALE, Route114_EventScript_MayWallyWithMe
-	call_if_eq VAR_RESULT, FEMALE, Route114_EventScript_BrendanWallyWithMe
+	call_if_eq VAR_RESULT, TRAINER_GENDER_MALE, Route114_EventScript_MayWallyWithMe
+	call_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, Route114_EventScript_BrendanWallyWithMe
 	applymovement LOCALID_ROUTE114_WALLY, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	msgbox Route114_Text_WallyPostBattle, MSGBOX_AUTOCLOSE
@@ -546,7 +546,7 @@ end
 
 Route114_EventScript_Grunt_Route_114_3Grunt_Route_114_4DoMultiBattle::
 playbgm MUS_ROUTE110, TRUE
-multi_2p_vs_2 TRAINER_GRUNT_ROUTE_114_3, Route114_Text_Grunt_Route_114_3Defeat, TRAINER_GRUNT_ROUTE_114_4, Route114_Text_Grunt_Route_114_4Defeat, PARTNER_EMMIE
+multi_2_vs_2 TRAINER_GRUNT_ROUTE_114_3, Route114_Text_Grunt_Route_114_3Defeat, TRAINER_GRUNT_ROUTE_114_4, Route114_Text_Grunt_Route_114_4Defeat, PARTNER_EMMIE
 switch VAR_RESULT
 case 1, Route114_EventScript_Grunt_Route_114_3Grunt_Route_114_4Victory
 fadescreen FADE_TO_BLACK
@@ -602,7 +602,7 @@ end
 
 Route114_EventScript_Grunt_Route_114_5Grunt_Route_114_6DoMultiBattle::
 playbgm MUS_ROUTE110, TRUE
-multi_2p_vs_2 TRAINER_GRUNT_ROUTE_114_5, Route114_Text_Grunt_Route_114_5Defeat, TRAINER_GRUNT_ROUTE_114_6, Route114_Text_Grunt_Route_114_6Defeat, PARTNER_EMMIE
+multi_2_vs_2 TRAINER_GRUNT_ROUTE_114_5, Route114_Text_Grunt_Route_114_5Defeat, TRAINER_GRUNT_ROUTE_114_6, Route114_Text_Grunt_Route_114_6Defeat, PARTNER_EMMIE
 switch VAR_RESULT
 case 1, Route114_EventScript_Grunt_Route_114_5Grunt_Route_114_6Victory
 fadescreen FADE_TO_BLACK
@@ -648,7 +648,7 @@ end
 
 Route114_EventScript_SteveCharlotteDoMultiBattle::
 playbgm MUS_ROUTE110, TRUE
-multi_2p_vs_2 TRAINER_STEVE_1, Route114_Text_SteveDefeat, TRAINER_CHARLOTTE, Route114_Text_CharlotteDefeat, PARTNER_EMMIE
+multi_2_vs_2 TRAINER_STEVE_1, Route114_Text_SteveDefeat, TRAINER_CHARLOTTE, Route114_Text_CharlotteDefeat, PARTNER_EMMIE
 switch VAR_RESULT
 case 1, Route114_EventScript_SteveCharlotteVictory
 fadescreen FADE_TO_BLACK
@@ -708,7 +708,7 @@ end
 
 Route114_EventScript_Grunt_Route_114_1Grunt_Route_114_2DoMultiBattle::
 playbgm MUS_ROUTE110, TRUE
-multi_2p_vs_2 TRAINER_GRUNT_ROUTE_114_1, Route114_Text_Grunt_Route_114_1Defeat, TRAINER_GRUNT_ROUTE_114_2, Route114_Text_Grunt_Route_114_2Defeat, PARTNER_EMMIE
+multi_2_vs_2 TRAINER_GRUNT_ROUTE_114_1, Route114_Text_Grunt_Route_114_1Defeat, TRAINER_GRUNT_ROUTE_114_2, Route114_Text_Grunt_Route_114_2Defeat, PARTNER_EMMIE
 switch VAR_RESULT
 case 1, Route114_EventScript_Grunt_Route_114_1Grunt_Route_114_2Victory
 fadescreen FADE_TO_BLACK
@@ -771,7 +771,7 @@ end
 
 Route114_EventScript_IvyTyraDoMultiBattle::
 playbgm MUS_ROUTE110, TRUE
-multi_2p_vs_1 TRAINER_TYRA_AND_IVY, Route114_Text_IvyDefeat, PARTNER_EMMIE
+multi_2_vs_1 TRAINER_TYRA_AND_IVY, Route114_Text_IvyDefeat, PARTNER_EMMIE
 switch VAR_RESULT
 case 1, Route114_EventScript_IvyTyraVictory
 fadescreen FADE_TO_BLACK
@@ -829,7 +829,7 @@ end
 
 Route114_EventScript_KaiClaudeDoMultiBattle::
 playbgm MUS_ROUTE110, TRUE
-multi_2p_vs_2 TRAINER_KAI, Route114_Text_KaiDefeat, TRAINER_CLAUDE, Route114_Text_ClaudeDefeat, PARTNER_EMMIE
+multi_2_vs_2 TRAINER_KAI, Route114_Text_KaiDefeat, TRAINER_CLAUDE, Route114_Text_ClaudeDefeat, PARTNER_EMMIE
 switch VAR_RESULT
 case 1, Route114_EventScript_KaiClaudeVictory
 fadescreen FADE_TO_BLACK

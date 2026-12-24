@@ -885,78 +885,18 @@ gSongTable::
 	song mus_colosseum_relic_stone_shrine, MUSIC_PLAYER_BGM, 0
 	song mus_colosseum_story_mode_normal_battle_arranged, MUSIC_PLAYER_BGM, 0
 	song mus_colosseum_vs_cipher_admin, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_vs_miror_b, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_agb_fanfa1b, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_agb_fanfa5, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_agb_me_asa, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_agb_me_shinka, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_agb_shinka, MUSIC_PLAYER_BGM, 0
 	song mus_colosseum_battle2, MUSIC_PLAYER_BGM, 0
 	song mus_colosseum_battle5, MUSIC_PLAYER_BGM, 0
 	song mus_colosseum_battle6, MUSIC_PLAYER_BGM, 0
 	song mus_colosseum_battle7, MUSIC_PLAYER_BGM, 0
 	song mus_colosseum_battle8, MUSIC_PLAYER_BGM, 0
 	song mus_colosseum_battle9, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_battle9plus, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_chakumelo00, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_chakumelo01, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_chakumelo02, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_chakumelo03, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_chakumelo04, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_chakumelo05, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_chakumelo06, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_chakumelo07, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_chakumelo08, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_chakumelo09, MUSIC_PLAYER_BGM, 0
 	song mus_colosseum_country, MUSIC_PLAYER_BGM, 0
 	song mus_colosseum_darkside4, MUSIC_PLAYER_BGM, 0
 	song mus_colosseum_darkside, MUSIC_PLAYER_BGM, 0
 	song mus_colosseum_darkunder, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_demo_roll, MUSIC_PLAYER_BGM, 0
 	song mus_colosseum_dungeon, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_end_ev_1, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_end_ev_2, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_end_roll_b, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_end_roll_c, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_ev_kinpaku, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_ev_shadow, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_ev_shiccho, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_ev_snatch, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_fanfare00, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_fanfare01, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_fanfare02, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_fanfare03, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_gs_logo, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_gtsolo, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_hyper_shiccho, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_jyakira, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_level_up, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_me_chukei, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_me_ex_tre, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_me_fue, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_me_news, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_me_relive, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_me_snatch, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_me_undertime, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_me_welcome, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_me_win, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_me_winwin, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_miraclebo, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_mirrorbo, MUSIC_PLAYER_BGM, 0
 	song mus_colosseum_mt_battle, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_null_bgm, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_open_roll, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_pokecen, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_saint, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_shinpi, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_siren_atmos, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_stand2, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_stand, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_title, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_tool_battle1, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_tool_battle2, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_tool_battle3, MUSIC_PLAYER_BGM, 0
-	song mus_colosseum_tool_music, MUSIC_PLAYER_BGM, 0
 	song mus_colosseum_tretre, MUSIC_PLAYER_BGM, 0
 	song mus_colosseum_virtual, MUSIC_PLAYER_BGM, 0
 	song mus_colosseum_watercity, MUSIC_PLAYER_BGM, 0
@@ -1055,6 +995,65 @@ gSongTable::
 	song mus_bw_sage, MUSIC_PLAYER_BGM, 0
 	song mus_bw_castelia, MUSIC_PLAYER_BGM, 0
 	song mus_hg_rival_exit, MUSIC_PLAYER_BGM, 0
+	song mus_dp_vs_galactic_commander, MUSIC_PLAYER_BGM, 0
+	song mus_bw_vs_team_plasma, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_wigglytuffs_guild, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_at_the_end_of_the_day, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_temporal_tower, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_through_the_sea_of_time, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_foggy_forest, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_a_wish_for_peace, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_job_clear, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_craggy_coast, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_deep_dark_crater, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_on_the_beach_at_dusk, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_top_menu_theme, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_time_gear, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_heartwarming, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_treasure_town, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_drenched_bluff, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_apple_woods, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_southern_jungle, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_do_your_best_as_always, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_kecleons_shop, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_goodnight, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_spacial_cliffs, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_temporal_spire, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_wigglytuffs_guild_remix, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_pelipper_island, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_sky_peak_forest, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_ending_theme, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_hidden_land, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_shaymin_village, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_illusion_stone_chamber, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_far_amp_plains, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_in_the_future, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_a_fun_exploration, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_team_charms_theme, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_spindas_cafe, MUSIC_PLAYER_BGM, 0
+	song mus_pmd_vast_ice_mountain_peak, MUSIC_PLAYER_BGM, 0
+	song mus_ever_grande, MUSIC_PLAYER_BGM, 0
+	song mus_hg_vs_rocket_plus_1, MUSIC_PLAYER_BGM, 0
+	song mus_hg_vs_rocket_plus_2, MUSIC_PLAYER_BGM, 0
+	song mus_rg_vs_gym_leader_plus_1, MUSIC_PLAYER_BGM, 0
+	song mus_rg_vs_gym_leader_plus_2, MUSIC_PLAYER_BGM, 0
+	song mus_rg_vs_gym_leader_plus_3, MUSIC_PLAYER_BGM, 0
+	song mus_rg_vs_gym_leader_minus_1, MUSIC_PLAYER_BGM, 0
+	song mus_rg_vs_gym_leader_minus_2, MUSIC_PLAYER_BGM, 0
+	song mus_rg_vs_gym_leader_minus_3, MUSIC_PLAYER_BGM, 0
+	song mus_hg_encounter_rocket, MUSIC_PLAYER_BGM, 0
+	song mus_hg_victory_wild, MUSIC_PLAYER_BGM, 0
+	song mus_hg_victory_trainer, MUSIC_PLAYER_BGM, 0
+	song mus_hg_victory_gym_leader, MUSIC_PLAYER_BGM, 0
+	song mus_hg_ss_aqua, MUSIC_PLAYER_BGM, 0
+	song mus_hg_pewter, MUSIC_PLAYER_BGM, 0
+	song mus_hg_obtain_badge, MUSIC_PLAYER_BGM, 0
+	song mus_hg_lavender, MUSIC_PLAYER_BGM, 0
+	song mus_hg_hall_of_fame, MUSIC_PLAYER_BGM, 0
+	song mus_hg_game_corner, MUSIC_PLAYER_BGM, 0
+	song mus_vs_pokemon_sinnoh, MUSIC_PLAYER_BGM, 0
+	song mus_gs_vs_frontier_brain, MUSIC_PLAYER_BGM, 0
+	song mus_gs_vs_sinnoh_frontier_brain, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

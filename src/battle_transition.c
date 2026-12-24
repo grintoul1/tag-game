@@ -8,6 +8,7 @@
 #include "field_camera.h"
 #include "field_effect.h"
 #include "field_weather.h"
+#include "follower_npc.h"
 #include "gpu_regs.h"
 #include "main.h"
 #include "malloc.h"
@@ -28,6 +29,8 @@
 #include "constants/rgb.h"
 
 #define PALTAG_UNUSED_MUGSHOT 0x100A
+
+#define B_MUGSHOT_OFFSET 16
 
 #define B_TRANS_DMA_FLAGS (1 | ((DMA_SRC_INC | DMA_DEST_FIXED | DMA_REPEAT | DMA_16BIT | DMA_START_HBLANK | DMA_ENABLE) << 16))
 
@@ -121,6 +124,7 @@ static void Task_Regirock(u8);
 static void Task_Kyogre(u8);
 static void Task_Groudon(u8);
 static void Task_Rayquaza(u8);
+static void Task_RayquazaTag(u8);
 static void Task_ShredSplit(u8);
 static void Task_Blackhole(u8);
 static void Task_BlackholePulsate(u8);
@@ -176,9 +180,13 @@ static bool8 WeatherTrio_WaitFade(struct Task *);
 static bool8 Kyogre_Init(struct Task *);
 static bool8 Kyogre_PaletteFlash(struct Task *);
 static bool8 Kyogre_PaletteBrighten(struct Task *);
+static bool8 KyogreRayquaza_PaletteFlash(struct Task *);
+//static bool8 KyogreRayquaza_PaletteBrighten(struct Task *);
 static bool8 Groudon_Init(struct Task *);
 static bool8 Groudon_PaletteFlash(struct Task *);
 static bool8 Groudon_PaletteBrighten(struct Task *);
+static bool8 GroudonRayquaza_PaletteFlash(struct Task *);
+//static bool8 GroudonRayquaza_PaletteBrighten(struct Task *);
 static bool8 WeatherDuo_FadeOut(struct Task *);
 static bool8 WeatherDuo_End(struct Task *);
 static bool8 BigPokeball_Init(struct Task *);
@@ -237,6 +245,7 @@ static bool8 FrontierLogoWave_Main(struct Task *);
 static bool8 Rayquaza_Init(struct Task *);
 static bool8 Rayquaza_SetGfx(struct Task *);
 static bool8 Rayquaza_PaletteFlash(struct Task *);
+static bool8 RayquazaTag_PaletteFlash(struct Task *);
 static bool8 Rayquaza_FadeToBlack(struct Task *);
 static bool8 Rayquaza_WaitFade(struct Task *);
 static bool8 Rayquaza_SetBlack(struct Task *);
@@ -395,6 +404,7 @@ static const TaskFunc sTasks_Main[B_TRANSITION_COUNT] =
     [B_TRANSITION_FRONTIER_CIRCLES_SYMMETRIC_SPIRAL_IN_SEQ] = Task_FrontierCirclesSymmetricSpiralInSeq,
     [B_TRANSITION_AQUA_MAGMA] = Task_Aqua_Magma,
     [B_TRANSITION_BLUR_BRIGHTEN] = Task_BlurBrighten,
+    [B_TRANSITION_RAYQUAZA_TAG] = Task_RayquazaTag,
 };
 
 static const TransitionStateFunc sTaskHandlers[] =
@@ -731,6 +741,22 @@ static const TransitionStateFunc sRayquaza_Funcs[] =
     Blackhole_GrowEnd
 };
 
+static const TransitionStateFunc sRayquazaTag_Funcs[] =
+{
+    WeatherTrio_BgFadeBlack,
+    WeatherTrio_WaitFade,
+    Kyogre_Init,
+    KyogreRayquaza_PaletteFlash,
+    Groudon_Init,
+    GroudonRayquaza_PaletteFlash,
+    Rayquaza_Init,
+    Rayquaza_SetGfx,
+    RayquazaTag_PaletteFlash,
+    Rayquaza_FadeToBlack,
+    Rayquaza_WaitFade,
+    WeatherDuo_End
+};
+
 static const TransitionStateFunc sWhiteBarsFade_Funcs[] =
 {
     WhiteBarsFade_Init,
@@ -955,10 +981,10 @@ static const u16 *const sOpponentMugshotsPals[MUGSHOT_COLOR_COUNT] =
     [MUGSHOT_COLOR_SABRINA_AND_LIZA]    = sMugshotPal_SabrinaAndLiza
 };
 
-static const u16 *const sPlayerMugshotsPals[GENDER_COUNT] =
+static const u16 *const sPlayerMugshotsPals[TRAINER_GENDER_COUNT] =
 {
-    [MALE] = sMugshotPal_Brendan,
-    [FEMALE] = sMugshotPal_May
+    [TRAINER_GENDER_MALE] = sMugshotPal_Brendan,
+    [TRAINER_GENDER_FEMALE] = sMugshotPal_May
 };
 
 static const u16 sUnusedTrainerPalette[] = INCGFX_U16("graphics/battle_transitions/unused_trainer.pal", ".gbapal");
@@ -1751,6 +1777,40 @@ static bool8 Kyogre_PaletteBrighten(struct Task *task)
     return FALSE;
 }
 
+static bool8 KyogreRayquaza_PaletteFlash(struct Task *task)
+{
+    if (task->tTimer % 3 == 0)
+    {
+        u16 offset = task->tTimer % 30;
+        offset /= 3;
+        LoadPalette(&sKyogre1_Palette[offset * 16], BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    }
+    if (++task->tTimer > 70)
+    {
+        task->tState++;
+        task->tTimer = 0;
+    }
+
+    return FALSE;
+}
+
+/*static bool8 KyogreRayquaza_PaletteBrighten(struct Task *task)
+{
+    if (task->tTimer % 5 == 0)
+    {
+        s16 offset = task->tTimer / 5;
+        LoadPalette(&sKyogre2_Palette[offset * 16], BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    }
+    if (++task->tTimer > 48)
+    {
+        task->tState++;
+        task->tTimer = 0;
+        task->tEndDelay = 30;
+    }
+
+    return FALSE;
+}*/
+
 static bool8 WeatherDuo_FadeOut(struct Task *task)
 {
     BeginNormalPaletteFade(PALETTES_OBJECTS | (1 << 15), 1, 0, 16, RGB_BLACK);
@@ -2529,7 +2589,6 @@ static bool8 Mugshot_ShowBanner(struct Task *task)
     u8 i, sinIndex;
     u16 *toStore;
     s16 x;
-    s32 mergedValue;
 
     sTransitionData->VBlank_DMA = FALSE;
 
@@ -2568,8 +2627,7 @@ static bool8 Mugshot_ShowBanner(struct Task *task)
     if (task->tBottomBannerX < 0)
         task->tBottomBannerX = 0;
 
-    mergedValue = *(s32 *)(&task->tTopBannerX);
-    if (mergedValue == DISPLAY_WIDTH)
+    if (task->tTopBannerX == DISPLAY_WIDTH && task->tBottomBannerX == 0)
         task->tState++;
 
     sTransitionData->BG0HOFS_Lower -= 8;
@@ -2599,12 +2657,12 @@ static bool8 Mugshot_StartOpponentSlide(struct Task *task)
     sTransitionData->BG0HOFS_Upper += 8;
 
     SetTrainerPicSlideDirection(task->tOpponentSpriteAId, 0);
-    if (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
+    if (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))
     {
             SetTrainerPicSlideDirection(task->tOpponentSpriteBId, 0);
     }
     SetTrainerPicSlideDirection(task->tPlayerSpriteId, 1);
-    if (gPartnerTrainerId != TRAINER_PARTNER(PARTNER_NONE) && gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+    if (gPartnerTrainerId != TRAINER_PARTNER(PARTNER_NONE) && HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
     {
         SetTrainerPicSlideDirection(task->tPartnerSpriteId, 1);
     }
@@ -2614,7 +2672,7 @@ static bool8 Mugshot_StartOpponentSlide(struct Task *task)
 
     PlaySE(SE_MUGSHOT);
 
-    if (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
+    if (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))
     {
         IncrementTrainerPicState(task->tOpponentSpriteBId);
     }
@@ -2632,7 +2690,7 @@ static bool8 Mugshot_WaitStartPlayerSlide(struct Task *task)
     if (IsTrainerPicSlideDone(task->tOpponentSpriteAId))
     {
         task->tState++;
-        if (gPartnerTrainerId != TRAINER_PARTNER(PARTNER_NONE) && gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+        if (gPartnerTrainerId != TRAINER_PARTNER(PARTNER_NONE) && HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
         {
             IncrementTrainerPicState(task->tPartnerSpriteId);
         }
@@ -2646,7 +2704,7 @@ static bool8 Mugshot_WaitPlayerSlide(struct Task *task)
     sTransitionData->BG0HOFS_Lower -= 8;
     sTransitionData->BG0HOFS_Upper += 8;
 
-    if (gPartnerTrainerId != TRAINER_PARTNER(PARTNER_NONE) && gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+    if (gPartnerTrainerId != TRAINER_PARTNER(PARTNER_NONE) && HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
     {
         if (IsTrainerPicSlideDone(task->tPartnerSpriteId))
         {
@@ -2803,25 +2861,28 @@ static void HBlankCB_Mugshots(void)
 
 static void Mugshots_CreateTrainerPics(struct Task *task)
 {
-    struct Sprite *opponentSpriteA, *opponentSpriteB=0, *playerSprite, *partnerSprite=0;
+    struct Sprite *opponentSpriteA, *opponentSpriteB, *playerSprite, *partnerSprite;
 
     enum TrainerPicID trainerAPicId = GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentA);
-    enum TrainerPicID trainerBPicId = TRAINER_PIC_NONE;
-    if (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && TRAINER_BATTLE_PARAM.opponentB != 0xFFFF)
-        trainerBPicId = GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentB);
-    enum TrainerPicID partnerPicId = GetTrainerPicFromId(gPartnerTrainerId);
+    enum TrainerPicID playerPicId = PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender);
+
+    if (FollowerNPCIsBattlePartner())
+        gPartnerTrainerId = TRAINER_PARTNER(GetFollowerNPCData(FNPC_DATA_BATTLE_PARTNER));
+
     struct Coords16 mugshotCoordsA = GetTrainerFrontPicMugshotCoords(trainerAPicId);
+    struct Coords16 mugshotCoordsPlayer = GetTrainerFrontPicMugshotCoords(playerPicId);
     s16 opponentARotationScales = 0;
     s16 opponentBRotationScales = 0;
 
     gReservedSpritePaletteCount = 10;
-    if (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && TRAINER_BATTLE_PARAM.opponentB != 0xFFFF && gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
+    if (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && TRAINER_BATTLE_PARAM.opponentB != 0xFFFF && HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))
     {
+        enum TrainerPicID trainerBPicId = GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentB);
         struct Coords16 mugshotCoordsB = GetTrainerFrontPicMugshotCoords(trainerBPicId);
         task->tOpponentSpriteBId = CreateTrainerSprite(trainerBPicId,
-                                                    mugshotCoordsB.x - 240,
+                                                    mugshotCoordsB.x - 128,
                                                     mugshotCoordsB.y + 42,
-                                                    0, NULL);
+                                                    1, NULL);
         opponentSpriteB = &gSprites[task->tOpponentSpriteBId];
         opponentSpriteB->callback = SpriteCB_MugshotTrainerPicPartner;
         opponentSpriteB->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
@@ -2839,12 +2900,14 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
                                                   0, NULL);
 
     gReservedSpritePaletteCount = 12;
-    if (gPartnerTrainerId != TRAINER_PARTNER(PARTNER_NONE) && gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+    if (gPartnerTrainerId != TRAINER_PARTNER(PARTNER_NONE) && HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
     {
+        enum TrainerPicID partnerPicId = GetTrainerPicFromId(gPartnerTrainerId);
+        struct Coords16 mugshotCoordsPartner = GetTrainerFrontPicMugshotCoords(partnerPicId);
         task->tPartnerSpriteId = CreateTrainerSprite(partnerPicId,
-                                                DISPLAY_WIDTH + 240,
-                                                106,
-                                                0, NULL);
+                                                DISPLAY_WIDTH - mugshotCoordsPartner.x + 128,
+                                                mugshotCoordsPartner.y + 106,
+                                                1, NULL);
         partnerSprite = &gSprites[task->tPartnerSpriteId];
         partnerSprite->callback = SpriteCB_MugshotTrainerPicPartner;
         partnerSprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
@@ -2855,9 +2918,9 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
         SetOamMatrixRotationScaling(partnerSprite->oam.matrixNum, -512, 512, 0);
     }
 
-    task->tPlayerSpriteId = CreateTrainerSprite(PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender),
-                                                DISPLAY_WIDTH + 32,
-                                                106,
+    task->tPlayerSpriteId = CreateTrainerSprite(playerPicId,
+                                                DISPLAY_WIDTH - mugshotCoordsPlayer.x + 32,
+                                                mugshotCoordsPlayer.y + 106,
                                                 0, NULL);
 
     opponentSpriteA = &gSprites[task->tOpponentSpriteAId];
@@ -2921,11 +2984,13 @@ static bool8 MugshotTrainerPic_Init(struct Sprite *sprite)
 static bool8 MugshotTrainerPic_Slide(struct Sprite *sprite)
 {
     sprite->x += sprite->sSlideSpeed;
+    bool32 partner = (gPartnerTrainerId != TRAINER_NONE && gPartnerTrainerId != TRAINER_PARTNER(TRAINER_NONE));
+    bool32 oppB = (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && TRAINER_BATTLE_PARAM.opponentB != 0xFFFF);
 
     // Advance state when pic passes ~40% of screen
-    if (sprite->sSlideDir && sprite->x < DISPLAY_WIDTH - 107)
+    if (sprite->sSlideDir && sprite->x < (DISPLAY_WIDTH - (107 + (partner ? B_MUGSHOT_OFFSET : 0))))
         sprite->sState++;
-    else if (!sprite->sSlideDir && sprite->x > 103)
+    else if (!sprite->sSlideDir && sprite->x > (107 + (oppB ? B_MUGSHOT_OFFSET : 0)))
         sprite->sState++;
     return FALSE;
 }
@@ -2935,9 +3000,9 @@ static bool8 MugshotTrainerPic_SlidePartner(struct Sprite *sprite)
     sprite->x += sprite->sSlideSpeed;
 
     // Advance state when pic passes ~40% of screen
-    if (sprite->sSlideDir && sprite->x < DISPLAY_WIDTH - 60)
+     if (sprite->sSlideDir && sprite->x < (DISPLAY_WIDTH - (60 + B_MUGSHOT_OFFSET)))
         sprite->sState++;
-    else if (!sprite->sSlideDir && sprite->x > 60)
+    else if (!sprite->sSlideDir && sprite->x > (60 + B_MUGSHOT_OFFSET))
         sprite->sState++;
     return FALSE;
 }
@@ -3660,7 +3725,23 @@ static bool8 Groudon_PaletteFlash(struct Task *task)
         u16 offset = (task->tTimer % 30) / 3;
         LoadPalette(&sGroudon1_Palette[offset * 16], BG_PLTT_ID(15), PLTT_SIZE_4BPP);
     }
-    if (++task->tTimer > 58)
+    if (++task->tTimer > 30)
+    {
+        task->tState++;
+        task->tTimer = 0;
+    }
+
+    return FALSE;
+}
+
+static bool8 GroudonRayquaza_PaletteFlash(struct Task *task)
+{
+    if (task->tTimer % 3 == 0)
+    {
+        u16 offset = (task->tTimer % 30) / 3;
+        LoadPalette(&sGroudon1_Palette[offset * 16], BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    }
+    if (++task->tTimer > 70)
     {
         task->tState++;
         task->tTimer = 0;
@@ -3686,6 +3767,23 @@ static bool8 Groudon_PaletteBrighten(struct Task *task)
     return FALSE;
 }
 
+/*static bool8 GroudonRayquaza_PaletteBrighten(struct Task *task)
+{
+    if (task->tTimer % 5 == 0)
+    {
+        s16 offset = task->tTimer / 5;
+        LoadPalette(&sGroudon2_Palette[offset * 16], BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    }
+    if (++task->tTimer > 48)
+    {
+        task->tState++;
+        task->tTimer = 0;
+        task->tEndDelay = 30;
+    }
+
+    return FALSE;
+}*/
+
 #undef tTimer
 #undef tEndDelay
 
@@ -3700,6 +3798,11 @@ static bool8 Groudon_PaletteBrighten(struct Task *task)
 static void Task_Rayquaza(u8 taskId)
 {
     while (sRayquaza_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+static void Task_RayquazaTag(u8 taskId)
+{
+    while (sRayquazaTag_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
 }
 
 static bool8 Rayquaza_Init(struct Task *task)
@@ -3748,6 +3851,23 @@ static bool8 Rayquaza_PaletteFlash(struct Task *task)
         LoadPalette(palPtr, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
     }
     if (++task->tTimer > 40)
+    {
+        task->tState++;
+        task->tTimer = 0;
+    }
+
+    return FALSE;
+}
+
+static bool8 RayquazaTag_PaletteFlash(struct Task *task)
+{
+    if ((task->tTimer % 4) == 0)
+    {
+        u16 value = task->tTimer / 4;
+        const u16 *palPtr = &sRayquaza_Palette[(value + 5) * 16];
+        LoadPalette(palPtr, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    }
+    if (++task->tTimer > 30)
     {
         task->tState++;
         task->tTimer = 0;

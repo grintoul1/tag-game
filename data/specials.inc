@@ -63,7 +63,7 @@ gSpecials::
 	def_special LoadPlayerParty
 	def_special SaveEliteFourPool
 	def_special LoadEliteFourPool
-	def_special ChooseHalfPartyForBattle, waitstate=1
+	def_special ChoosePartyForBattle, waitstate=1
 	def_special ChooseHalfPartyForEliteFour, waitstate=1
 	def_special ChooseHalfPartyForPlayerHideout, waitstate=1
 	def_special ChooseHalfPartyForPartnerHideout, waitstate=1
@@ -94,14 +94,13 @@ gSpecials::
 	def_special BattleSetup_StartRematchBattle, waitstate=1
 	def_special ShowPokemonStorageSystemPC, waitstate=1
 	def_special ShowPokemonStorageSystemPCEliteFour, waitstate=1
-	def_special CountMonsInBoxEliteFour, waitstate=1
+	def_special CountMonsInBoxEliteFour
 	def_special RestorePlayerBox, waitstate=1
 	def_special HasEnoughMonsForDoubleBattle
 	def_special TurnOffTVScreen
 	def_special DoTVShow
 	def_special DoPokeNews
 	def_special GetRandomActiveShowIdx
-	def_special GetSelectedTVShow
 	def_special InterviewBefore
 	def_special InterviewAfter
 	def_special IsLeadMonNicknamedOrNotEnglish
@@ -225,7 +224,7 @@ gSpecials::
 	def_special ChooseSendDaycareMon, waitstate=1
 	def_special ShowDaycareLevelMenu, waitstate=1
 	def_special GetNumLevelsGainedFromDaycare
-	def_special GetDaycareCost
+	def_special GetDaycareCostAndPrepareString
 	def_special TakePokemonFromDaycare
 	def_special ScriptHatchMon
 	def_special EggHatch, waitstate=1
@@ -239,8 +238,6 @@ gSpecials::
 	def_special RotatingGate_InitPuzzleAndGraphics
 	def_special SetSSTidalFlag
 	def_special ResetSSTidalFlag
-	def_special EnterSafariMode
-	def_special ExitSafariMode
 	def_special GetPokeblockFeederInFront
 	def_special OpenPokeblockCaseOnFeeder, waitstate=1
 	def_special IsMirageIslandPresent
@@ -593,6 +590,7 @@ gSpecials::
 	def_special CanTeachMoveBoxMon
 	def_special ObjectEventInteractionGetApricornTreeData
 	def_special ObjectEventInteractionPickApricornTree
+	def_special StartMining
 	def_special GetFrlgPokedexCount
 	def_special HasAllMons
 	def_special GetProfOaksRatingMessage

@@ -19,6 +19,7 @@
 #include "constants/berry.h"
 #include "constants/cable_club.h"
 #include "constants/coins.h"
+#include "constants/comparison_operators.h"
 #include "constants/contest.h"
 #include "constants/daycare.h"
 #include "constants/decorations.h"
@@ -58,6 +59,7 @@
 #include "constants/random_mon_generation.h"
 #include "constants/rtc.h"
 #include "constants/roulette.h"
+#include "constants/safaris.h"
 #include "constants/script_menu.h"
 #include "constants/seagallop.h"
 #include "constants/secret_bases.h"
@@ -75,6 +77,7 @@
 #include "constants/vars.h"
 #include "constants/weather.h"
 #include "constants/speaker_names.h"
+#include "constants/bxpy.h" 
 	.include "asm/macros.inc"
 	.include "asm/macros/event.inc"
 	.include "constants/constants.inc"
@@ -1311,7 +1314,7 @@ Common_Text_StevenSpeech:
 
 Common_EventScript_ResetEmmie::
 	destroyfollowernpc
-	setfollowernpc 7, FNPC_ALL_NO_WHITEOUT, Common_EventScript_Emmie
+	setfollowernpc 7, FNPC_ALL_NO_WHITEOUT, Common_EventScript_Emmie, PARTNER_EMMIE
 	delay 16
 	clearflag FLAG_HIDE_EMMIE_RESET
 	end
@@ -1943,8 +1946,8 @@ Common_Text_EmmiePeopleInRed:
 
 Common_EventScript_EmmieSeeMeteorFalls::
 	checkplayergender
-	call_if_eq VAR_RESULT, MALE, Common_EventScript_EmmieSeeMeteorFallsMale
-	call_if_eq VAR_RESULT, FEMALE, Common_EventScript_EmmieSeeMeteorFallsFemale
+	call_if_eq VAR_RESULT, TRAINER_GENDER_MALE, Common_EventScript_EmmieSeeMeteorFallsMale
+	call_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, Common_EventScript_EmmieSeeMeteorFallsFemale
 	return
 
 Common_EventScript_EmmieSeeMeteorFallsMale::
@@ -2656,7 +2659,7 @@ Common_EventScript_EmmieBattle2::
 Common_EventScript_EmmieBattle2ChoosePartyForMultiBattle::
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	waitstate
 	goto_if_ne VAR_RESULT, 0, Common_EventScript_EmmieBattle2DoMultiBattle
 	special LoadPlayerParty
@@ -2699,8 +2702,8 @@ Common_EventScript_EmmieBattleVictory2::
 Common_EventScript_EmmieBattle3::
 	checkplayergender
 	playbgm MUS_ENCOUNTER_CHAMPION, TRUE
-	call_if_eq VAR_RESULT, MALE, Common_EventScript_EmmieBattle3ReadyMale
-	call_if_eq VAR_RESULT, FEMALE, Common_Text_EmmieBattle3ReadyFemale
+	call_if_eq VAR_RESULT, TRAINER_GENDER_MALE, Common_EventScript_EmmieBattle3ReadyMale
+	call_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, Common_Text_EmmieBattle3ReadyFemale
 	changefollowerbattler PARTNER_NONE
 	setvar VAR_0x8004, SPECIAL_BATTLE_EMMIE
 	setvar VAR_0x8005, TRAINER_EMMIE_3
@@ -3411,6 +3414,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/battle_frontier.inc"
 	.include "data/scripts/apricorn_tree.inc"
 	.include "data/scripts/wild_encounter.inc"
+	.include "data/scripts/bxpy.inc" 
 
 	.include "data/maps/ShoalCavern/scripts.inc"
 

@@ -1166,7 +1166,56 @@ void SetFollowerNPCSprite(u32 spriteIndex)
     }
 }
 
-static void ChooseFirstThreeEligibleMons(void)
+static void GetFirstThreeMonsForEmmieBattle(void)
+{
+    u32 i, firstEligible, hp = 1, count = 0;
+
+    ClearSelectedPartyOrder();
+
+    for (firstEligible = 0; firstEligible < MULTI_PARTY_SIZE; firstEligible++)
+    {
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][firstEligible], MON_DATA_HP) != 0
+         && GetMonData(&gParties[B_TRAINER_PLAYER][firstEligible], MON_DATA_IS_EGG) == FALSE
+         && GetMonData(&gParties[B_TRAINER_PLAYER][firstEligible], MON_DATA_SPECIES) != SPECIES_NONE)
+        {
+            gSelectedOrderFromParty[0] = (firstEligible + 1);
+            count++;
+            DebugPrintf("firstEligible %d count %d", firstEligible, count);
+            break;
+        }
+    }
+
+    // If player slots have no valid mons...
+    assertf(count, "No valid mons for player")
+    {
+        SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP, &hp);
+
+        for (i = 0; i < MULTI_PARTY_SIZE; i++)
+        {
+            gSelectedOrderFromParty[count] = (i + 1);
+            count++;
+        }
+
+        return;
+    }
+
+    DebugPrintf("found eligible");
+
+    for (i = 0; i < MULTI_PARTY_SIZE; i++)
+    {
+        if (i == firstEligible)
+            {DebugPrintf("skipping firstEligible %d", firstEligible); continue; }
+
+        gSelectedOrderFromParty[count] = (i + 1);
+        count++;
+        DebugPrintf("setting %d count %d", i, count);
+
+        if (count == 3)
+            break;
+    }
+}
+
+static void ChooseFirstEligibleMons(void)
 {
     u32 i;
     u32 count = 0;
@@ -1183,7 +1232,7 @@ static void ChooseFirstThreeEligibleMons(void)
             count++;
         }
 
-        if (count == 3)
+        if (count == MULTI_PARTY_SIZE)
             break;
     }
 }
@@ -1681,25 +1730,38 @@ bool32 IsNPCFollowerWildBattle(void)
 
 void PrepareForFollowerNPCBattle(void)
 {
+    if (gBattleTypeFlags & BATTLE_TYPE_RAYQUAZA) return;
     // Load the partner party if the NPC follower should participate.
-    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER && FollowerNPCIsBattlePartner())
+    if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER) && FollowerNPCIsBattlePartner())
     {
-        SavePlayerParty();
-        ChooseFirstThreeEligibleMons();
-        ReducePlayerPartyToSelectedMons();
-        VarSet(VAR_0x8004, FRONTIER_UTIL_FUNC_SET_DATA);
-        VarSet(VAR_0x8005, FRONTIER_DATA_SELECTED_MON_ORDER);
-        CallFrontierUtilFunc();
+        DebugPrintf("%s, %d", __func__, __LINE__);
         gPartnerTrainerId = TRAINER_PARTNER(GetFollowerNPCData(FNPC_DATA_BATTLE_PARTNER));
         FillPartnerParty(gPartnerTrainerId);
+        if (AreMultiPartiesHalfTeams())
+        {
+            SavePlayerParty();
+            DebugPrintf("%s, %d gPartnerTrainerId %d TRAINER_PARTNER(PARTNER_EMMIE) %d", __func__, __LINE__, gPartnerTrainerId, TRAINER_PARTNER(PARTNER_EMMIE));
+            if (gPartnerTrainerId == TRAINER_PARTNER(PARTNER_EMMIE))
+                GetFirstThreeMonsForEmmieBattle();
+            else
+                ChooseFirstEligibleMons();
+
+            ReducePlayerPartyToSelectedMons();
+            VarSet(VAR_0x8004, FRONTIER_UTIL_FUNC_SET_DATA);
+            VarSet(VAR_0x8005, FRONTIER_DATA_SELECTED_MON_ORDER);
+            CallFrontierUtilFunc();
+        }
     }
 }
 
 void RestorePartyAfterFollowerNPCBattle(void)
 {
-    VarSet(VAR_0x8004, FRONTIER_UTIL_FUNC_SAVE_PARTY);
-    CallFrontierUtilFunc();
-    LoadPlayerParty();
+    if (!IsPlayerMultiPartyFullTeam())
+    {
+        VarSet(VAR_0x8004, FRONTIER_UTIL_FUNC_SAVE_PARTY);
+        CallFrontierUtilFunc();
+        LoadPlayerParty();
+    }
 }
 
 void FollowerNPC_TryRemoveFollowerOnWhiteOut(void)

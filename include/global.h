@@ -44,6 +44,7 @@
 #define _(x)        {x}
 #define __(x)       {x}
 #define COMPOUND_STRING(x) 0
+#define MAYBE_COMPOUND_STRING(x) 0
 #define INCBIN(...) {0}
 #define INCBIN_U8   INCBIN
 #define INCBIN_U16  INCBIN
@@ -250,6 +251,32 @@ struct NPCFollower
     u16 flags;
     u8 battlePartner; // If you have more than 255 total battle partners defined, change this to a u16
 };
+
+#include "constants/safaris.h"
+
+struct Pokeblock
+{
+    u8 color;
+    u8 spicy;
+    u8 dry;
+    u8 sweet;
+    u8 bitter;
+    u8 sour;
+    u8 feel;
+};
+
+struct PokeblockFeeder
+{
+    s16 x;
+    s16 y;
+    s8 mapNum;
+    s8 mapGroup;
+    u8 stepCounter;
+    u8 padding;
+    struct Pokeblock pokeblock;
+};
+
+#define NUM_POKEBLOCK_FEEDERS 10
 
 #include "constants/items.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
@@ -522,7 +549,7 @@ struct ApprenticeQuestion
 {
     u8 questionId:2;
     u8 monId:2;
-    u8 moveSlot:2;
+    enum MoveSlot moveSlot:2;
     u8 suggestedChange:2; // TRUE if told to use held item or second move, FALSE if told to use no item or first move
     //u8 padding;
     u16 data; // used both as an itemId and a move
@@ -566,7 +593,7 @@ struct RankingHall2P
 struct SaveBlock2
 {
     /*0x00*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
-    /*0x08*/ u8 playerGender; // MALE, FEMALE
+    /*0x08*/ u8 playerGender; // TRAINER_GENDER_MALE, TRAINER_GENDER_FEMALE
     /*0x09*/ u8 specialSaveWarpFlags;
     /*0x0A*/ u8 playerTrainerId[TRAINER_ID_LENGTH];
     /*0x0E*/ u16 playTimeHours;
@@ -657,16 +684,41 @@ struct ItemSlot
     u16 quantity;
 };
 
-struct Pokeblock
+struct SaveBlock3
 {
-    u8 color;
-    u8 spicy;
-    u8 dry;
-    u8 sweet;
-    u8 bitter;
-    u8 sour;
-    u8 feel;
-};
+#if OW_USE_FAKE_RTC
+    struct SiiRtcInfo fakeRTC;
+#endif
+#if FNPC_ENABLE_NPC_FOLLOWERS
+    struct NPCFollower NPCfollower;
+#endif
+#if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
+    u8 itemFlags[ITEM_FLAGS_COUNT];
+#endif
+#if USE_DEXNAV_SEARCH_LEVELS == TRUE
+    u8 dexNavSearchLevels[NUM_SPECIES];
+#endif
+    u8 dexNavChain;
+    u8 eliteFourPoolCount;
+    u8 padding2;
+    u8 padding3;
+    struct Pokemon eliteFourPool[PARTY_SIZE];
+#if APRICORN_TREE_COUNT > 0
+    u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
+#endif
+#if OW_ALLOW_SAFARI_SAVING
+    enum SafariEvents activeSafari:8;
+    u8 numSafariBalls;
+    u8 safariZoneCaughtMons;
+    u8 safariZonePkblkUses;
+    u16 safariZoneStepCounter;
+#if !OW_DISABLE_POKEFEEDERS
+    struct PokeblockFeeder pokeblockFeeders[NUM_POKEBLOCK_FEEDERS];
+#endif // !OW_DISABLE_POKEFEEDERS
+#endif // OW_ALLOW_SAFARI_SAVING
+}; /* max size 1624 bytes */
+
+extern struct SaveBlock3 *gSaveBlock3Ptr;
 
 struct Roamer
 {
@@ -856,7 +908,7 @@ struct DaycareMon
 struct DayCare
 {
     struct DaycareMon mons[DAYCARE_MON_COUNT];
-    u32 offspringPersonality;
+    u32 offspringPersonality; // Unused in Expansion
     u32 stepCounter;
 };
 
@@ -1113,7 +1165,8 @@ struct SaveBlock1
     /*0x139C*/ u16 vars[VARS_COUNT];
     /*0x159C*/ u32 gameStats[NUM_GAME_STATS];
     /*0x169C*/ struct BerryTree berryTrees[BERRY_TREES_COUNT];
-    /*0x1A9C*/ struct SecretBase secretBases[SECRET_BASES_COUNT];
+    /*0x1A9C*/ struct SecretBase secretBases[1];
+    /*0x1B9C*/ u8 secretBasePadding[3040];
     /*0x271C*/ u8 playerRoomDecorations[DECOR_MAX_PLAYERS_HOUSE];
     /*0x2728*/ u8 playerRoomDecorationPositions[DECOR_MAX_PLAYERS_HOUSE];
     /*0x2734*/ u8 decorationDesks[10];
@@ -1194,37 +1247,25 @@ struct SaveBlock1
 
 extern struct SaveBlock1 *gSaveBlock1Ptr;
 
-struct SaveBlock3
-{
-#if OW_USE_FAKE_RTC
-    struct SiiRtcInfo fakeRTC;
-#endif
-#if FNPC_ENABLE_NPC_FOLLOWERS
-    struct NPCFollower NPCfollower;
-#endif
-#if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
-    u8 itemFlags[ITEM_FLAGS_COUNT];
-#endif
-#if USE_DEXNAV_SEARCH_LEVELS == TRUE
-    u8 dexNavSearchLevels[NUM_SPECIES];
-#endif
-    u8 dexNavChain;
-    u8 eliteFourPoolCount;
-    u8 padding2;
-    u8 padding3;
-    struct Pokemon eliteFourPool[PARTY_SIZE];
-#if APRICORN_TREE_COUNT > 0
-    u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
-#endif
-}; /* max size 1624 bytes */
-
-extern struct SaveBlock3 *gSaveBlock3Ptr;
-
 struct MapPosition
 {
     s16 x;
     s16 y;
     s8 elevation;
+};
+
+struct FacilityMonGenerator
+{
+    const struct TrainerMon *facilityMonList;
+    const struct BattleFrontierTrainer *frontierTrainerList;
+    u32 otId;
+    u32 fixedIV:6;
+    u32 partyLevel:7;
+    u32 facility:4;
+    u32 partySize:3;
+    u32 battleMode:3;
+    enum FrontierLevelMode lvlMode:2;
+    u32 padding:7;
 };
 
 #if TESTING

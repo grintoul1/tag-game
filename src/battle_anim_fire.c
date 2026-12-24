@@ -897,6 +897,7 @@ static void AnimTask_EruptionLaunchRocks_Step(u8 taskId)
     case 0:
         PrepareEruptAnimTaskData(task, task->tAttackerSpriteId, 0x100, 0x100, 0xE0, 0x200, 32);
         task->tState++;
+        [[fallthrough]];
     case 1:
         if (++task->tTimer1 > 1)
         {
@@ -1016,7 +1017,7 @@ static void CreateEruptionLaunchRocks(u8 spriteId, u8 taskId, u8 activeSpritesId
 
     for (i = 0, j = 0; i <= 6; i++)
     {
-        u8 spriteId = CreateSprite(&gEruptionLaunchRockSpriteTemplate, x, y, 2);
+        u8 spriteId = CreateSpriteUnchecked(&gEruptionLaunchRockSpriteTemplate, x, y, 2);
 
         if (spriteId != MAX_SPRITES)
         {
@@ -1140,7 +1141,7 @@ static void AnimEruptionFallingRock_Step(struct Sprite *sprite)
         }
 
         sprite->sState++;
-        // fall through
+        [[fallthrough]];
     case 1:
         // Rock is falling
         sprite->y += 8;
@@ -1275,7 +1276,7 @@ static void AnimWillOWispFire(struct Sprite *sprite)
 
     if (IsDoubleBattle()
      && !IsContest()
-     && IsBattlerAlive(BATTLE_PARTNER(gBattleAnimTarget))
+     && IsBattlerAlive(GetPartnerBattler(gBattleAnimTarget))
      && GetMoveTarget(gAnimMoveIndex) == TARGET_BOTH)
         SetAverageBattlerPositions(gBattleAnimTarget, TRUE, &sprite->x, &sprite->y);
 
@@ -1311,7 +1312,7 @@ void AnimTask_MoveHeatWaveTargets(u8 taskId)
     struct Task *task = &gTasks[taskId];
 
     task->data[12] = IsOnPlayerSide(gBattleAnimAttacker) ? 1 : -1;
-    task->data[13] = IsBattlerSpriteVisible(BATTLE_PARTNER(gBattleAnimTarget)) + 1;
+    task->data[13] = IsBattlerSpriteVisible(GetPartnerBattler(gBattleAnimTarget)) + 1;
     task->data[14] = GetAnimBattlerSpriteId(ANIM_TARGET);
     task->data[15] = GetAnimBattlerSpriteId(ANIM_DEF_PARTNER);
 

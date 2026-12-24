@@ -151,7 +151,7 @@ const u32 gObjectEventPic_AquaMemberM[] = INCGFX_U32("graphics/object_events/pic
 const u32 gObjectEventPic_AquaMemberF[] = INCGFX_U32("graphics/object_events/pics/people/team_aqua/aqua_member_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_MagmaMemberM[] = INCGFX_U32("graphics/object_events/pics/people/team_magma/magma_member_m.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_MagmaMemberF[] = INCGFX_U32("graphics/object_events/pics/people/team_magma/magma_member_f.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u32 gObjectEventPic_AquaAdminM[] = INCGFX_U32("graphics/object_events/pics/people/team_aqua/aqua_admin_m.png", ".4bpp");
+const u32 gObjectEventPic_AquaAdminM[] = INCGFX_U32("graphics/object_events/pics/people/team_aqua/aqua_admin_m.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_AquaAdminF[] = INCGFX_U32("graphics/object_events/pics/people/team_aqua/aqua_admin_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_MagmaAdminM[] = INCGFX_U32("graphics/object_events/pics/people/team_magma/magma_admin_m.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_MagmaAdminF[] = INCGFX_U32("graphics/object_events/pics/people/team_magma/magma_admin_f.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -438,9 +438,7 @@ const u32 gObjectEventPic_MoonBall[] = INCGFX_U32("graphics/object_events/pics/m
 const u32 gObjectEventPic_SportBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_sport.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_DreamBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_dream.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_BeastBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_beast.png", ".4bpp", "-mwidth 2 -mheight 4");
-#ifdef ITEM_STRANGE_BALL
 const u32 gObjectEventPic_StrangeBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_strange.png", ".4bpp", "-mwidth 2 -mheight 4");
-#endif //ITEM_STRANGE_BALL
 #endif //OW_FOLLOWERS_POKEBALLS
 
 #if OW_FOLLOWERS_POKEBALLS
@@ -477,9 +475,7 @@ const u16 gObjectEventPal_DreamBall[] = INCGFX_U16("graphics/object_events/pics/
 // Gen VII
 const u16 gObjectEventPal_BeastBall[] = INCGFX_U16("graphics/object_events/pics/misc/ball_beast.png", ".gbapal");
 // Gen VIII
-#ifdef ITEM_STRANGE_BALL
 const u16 gObjectEventPal_StrangeBall[] = INCGFX_U16("graphics/object_events/pics/misc/ball_strange.png", ".gbapal");
-#endif //ITEM_STRANGE_BALL
 #endif //OW_FOLLOWERS_POKEBALLS
 
 const u32 gFieldEffectObjectPic_CaveDust[] = INCGFX_U32("graphics/field_effects/pics/cave_dust.png", ".4bpp");
@@ -503,6 +499,12 @@ const u16 gObjectEventPic_Lance[] = INCGFX_U16("graphics/object_events/pics/peop
 const u16 gObjectEventPic_Blue[] = INCGFX_U16("graphics/object_events/pics/people/blue.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Giovanni[] = INCGFX_U16("graphics/object_events/pics/people/giovanni.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Janine[] = INCGFX_U16("graphics/object_events/pics/people/janine.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_SuspiciousAquaM[] = INCGFX_U16("graphics/object_events/pics/people/suspicious_grunt_aqua_m.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_SuspiciousAquaF[] = INCGFX_U16("graphics/object_events/pics/people/suspicious_grunt_aqua_f.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_SuspiciousMagmaM[] = INCGFX_U16("graphics/object_events/pics/people/suspicious_grunt_magma_m.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_SuspiciousMagmaF[] = INCGFX_U16("graphics/object_events/pics/people/suspicious_grunt_magma_f.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_RocketJames[] = INCGFX_U16("graphics/object_events/pics/people/rocket_james.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_RocketJessie[] = INCGFX_U16("graphics/object_events/pics/people/rocket_jessie.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_PlayerFrlg[] = INCGFX_U16("graphics/object_events/palettes/player_frlg.pal", ".gbapal");
 const u16 gObjectEventPal_PlayerReflectionFrlg[] = INCGFX_U16("graphics/object_events/palettes/player_reflection_frlg.pal", ".gbapal");
 const u16 gObjectEventPal_NpcBlue[] = INCGFX_U16("graphics/object_events/palettes/npc_blue.pal", ".gbapal");
@@ -525,6 +527,12 @@ const u16 gObjectEventPal_Bruno[] = INCGFX_U16("graphics/object_events/palettes/
 const u16 gObjectEventPal_Agatha[] = INCGFX_U16("graphics/object_events/palettes/agatha.pal", ".gbapal");
 const u16 gObjectEventPal_Lance[] = INCGFX_U16("graphics/object_events/palettes/lance.pal", ".gbapal");
 const u16 gObjectEventPal_Giovanni[] = INCGFX_U16("graphics/object_events/palettes/giovanni.pal", ".gbapal");
+const u16 gObjectEventPal_SuspiciousAquaM[] = INCGFX_U16("graphics/object_events/palettes/suspicious_grunt_aqua_m.pal", ".gbapal");
+const u16 gObjectEventPal_SuspiciousAquaF[] = INCGFX_U16("graphics/object_events/palettes/suspicious_grunt_aqua_f.pal", ".gbapal");
+const u16 gObjectEventPal_SuspiciousMagmaM[] = INCGFX_U16("graphics/object_events/palettes/suspicious_grunt_magma_m.pal", ".gbapal");
+const u16 gObjectEventPal_SuspiciousMagmaF[] = INCGFX_U16("graphics/object_events/palettes/suspicious_grunt_magma_f.pal", ".gbapal");
+const u16 gObjectEventPal_RocketJames[] = INCGFX_U16("graphics/object_events/palettes/rocket_james.pal", ".gbapal");
+const u16 gObjectEventPal_RocketJessie[] = INCGFX_U16("graphics/object_events/palettes/rocket_jessie.pal", ".gbapal");
 
 #if IS_FRLG
 
@@ -591,7 +599,7 @@ const u16 gObjectEventPic_CamperFrlg[] = INCGFX_U16("graphics/object_events/pics
 const u16 gObjectEventPic_PicnickerFrlg[] = INCGFX_U16("graphics/object_events/pics/people/picnicker_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_CooltrainerM[] = INCGFX_U16("graphics/object_events/pics/people/cooltrainer_m.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_CooltrainerF[] = INCGFX_U16("graphics/object_events/pics/people/cooltrainer_f.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_PokeManiacFrlg[] = INCGFX_U16("graphics/object_events/pics/people/poke_maniac_frlg.png", ".4bpp");
+const u16 gObjectEventPic_PokeManiacFrlg[] = INCGFX_U16("graphics/object_events/pics/people/poke_maniac_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Channeler[] = INCGFX_U16("graphics/object_events/pics/people/channeler.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_RocketF[] = INCGFX_U16("graphics/object_events/pics/people/rocket_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_SwimmerMWater[] = INCGFX_U16("graphics/object_events/pics/people/swimmer_m_water.png", ".4bpp", "-mwidth 2 -mheight 4");
