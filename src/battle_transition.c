@@ -313,7 +313,7 @@ EWRAM_DATA static struct TransitionData *sTransitionData = NULL;
 static const u32 sBigPokeball_Tileset[] = INCGFX_U32("graphics/battle_transitions/big_pokeball.png", ".4bpp");
 static const u32 sPokeballTrail_Tileset[] = INCGFX_U32("graphics/battle_transitions/pokeball_trail.png", ".4bpp");
 static const u8 sPokeball_Gfx[] = INCGFX_U8("graphics/battle_transitions/pokeball.png", ".4bpp");
-static const u32 sEliteFour_Tileset[] = INCGFX_U32("graphics/battle_transitions/elite_four_bg.png", ".4bpp");
+static const u32 sEliteFour_Tileset[] = INCGFX_U32("graphics/battle_transitions/elite_four_bg_big.png", ".4bpp");
 static const u8 sUnusedBrendan_Gfx[] = INCGFX_U8("graphics/battle_transitions/unused_brendan.png", ".4bpp");
 static const u8 sUnusedLass_Gfx[] = INCGFX_U8("graphics/battle_transitions/unused_lass.png", ".4bpp");
 static const u32 sShrinkingBoxTileset[] = INCGFX_U32("graphics/battle_transitions/shrinking_box.png", ".4bpp");
@@ -991,7 +991,7 @@ static const u16 sUnusedTrainerPalette[] = INCGFX_U16("graphics/battle_transitio
 static const struct SpritePalette sSpritePalette_UnusedTrainer = {sUnusedTrainerPalette, PALTAG_UNUSED_MUGSHOT};
 
 static const u16 sBigPokeball_Tilemap[] = INCBIN_U16("graphics/battle_transitions/big_pokeball_map.bin");
-static const u16 sMugshotsTilemap[] = INCBIN_U16("graphics/battle_transitions/elite_four_bg_map.bin");
+static const u16 sMugshotsTilemap[] = INCBIN_U16("graphics/battle_transitions/elite_four_bg_big_map.bin");
 
 static const TransitionStateFunc sFrontierLogoWiggle_Funcs[] =
 {
@@ -2524,7 +2524,7 @@ static bool8 Mugshot_SetGfx(struct Task *task)
     enum MugshotColor mugshotColor = GetTrainerMugshotColorFromId(TRAINER_BATTLE_PARAM.opponentA);
 
     GetBg0TilesDst(&tilemap, &tileset);
-    CpuSet(sEliteFour_Tileset, tileset, 0xF0);
+    CpuSet(sEliteFour_Tileset, tileset, 0x200);
 
     if (mugshotColor >= ARRAY_COUNT(sOpponentMugshotsPals))
         mugshotColor = MUGSHOT_COLOR_PURPLE;
@@ -2906,7 +2906,7 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
         struct Coords16 mugshotCoordsPartner = GetTrainerFrontPicMugshotCoords(partnerPicId);
         task->tPartnerSpriteId = CreateTrainerSprite(partnerPicId,
                                                 DISPLAY_WIDTH - mugshotCoordsPartner.x + 128,
-                                                mugshotCoordsPartner.y + 106,
+                                                mugshotCoordsPartner.y + 122,
                                                 1, NULL);
         partnerSprite = &gSprites[task->tPartnerSpriteId];
         partnerSprite->callback = SpriteCB_MugshotTrainerPicPartner;
@@ -2920,7 +2920,7 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
 
     task->tPlayerSpriteId = CreateTrainerSprite(playerPicId,
                                                 DISPLAY_WIDTH - mugshotCoordsPlayer.x + 32,
-                                                mugshotCoordsPlayer.y + 106,
+                                                mugshotCoordsPlayer.y + 122,
                                                 0, NULL);
 
     opponentSpriteA = &gSprites[task->tOpponentSpriteAId];
