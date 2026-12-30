@@ -41,10 +41,11 @@ pr_list = list(dict.fromkeys(pr_list))
 prs = {}
 
 class PRData:
-    def __init__(self, title, author, body):
+    def __init__(self, title, author, body, merged_by):
         self.author = author
         self.title = title
         self.body = body
+        self.merged_by = merged_by
         self.labels = []
         self.included = False
         self.bullets = []
@@ -52,7 +53,7 @@ class PRData:
 for prno in pr_list:
     print("Fetching #%s (%s/%s)" % (prno, pr_list.index(prno) + 1, len(pr_list)))
     pr = repo.get_pull(int(prno))
-    prs[prno] = PRData(pr.title, [pr.user.login], pr.body)
+    prs[prno] = PRData(pr.title, [pr.user.login], pr.body, pr.merged_by)
     for x in pr.labels:
         prs[prno].labels.append(x.name)
     # pull collaborators from body
@@ -230,5 +231,5 @@ g.close()
 # check which issues are left behind!
 for x in prs:
     if prs[x].included == False:
-        print("#%s “%s” could not be categorized!" % (x, prs[x].title))
+        print("#%s “%s” could not be categorized! Merged by “%s”." % (x, prs[x].title, prs[x].merged_by.login))
         print(prs[x].labels)
