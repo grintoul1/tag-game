@@ -1,13 +1,13 @@
 import sys
 
-def update_version(old_version, current_version):
+def update_version(new_version):
     eever_new_line_1 = f"#define EXPANSION_VERSION_MAJOR {new_version['version_major']}\n"
     eever_new_line_2 = f"#define EXPANSION_VERSION_MINOR {new_version['version_minor']}\n"
     eever_new_line_3 = f"#define EXPANSION_VERSION_PATCH {new_version['version_patch']}\n"
     eever_new_line_4 = "#define EXPANSION_TAGGED_RELEASE FALSE\n"
 
     # Update expansion.h
-    with open("include/constants/expansion.h", 'r') as eever:
+    with open("include/constants/expansion.h", 'r', newline="") as eever:
         lines = eever.readlines()
 
     for line_no, line in enumerate(lines):
@@ -20,7 +20,7 @@ def update_version(old_version, current_version):
         elif 'EXPANSION_TAGGED_RELEASE' in line:
             lines[line_no] = lines[line_no].replace(line, eever_new_line_4)
 
-    with open("include/constants/expansion.h", 'w') as eever:
+    with open("include/constants/expansion.h", 'w', newline="") as eever:
         eever.writelines(lines)
 
 
@@ -36,5 +36,5 @@ def get_new_version():
 
 
 if __name__ == '__main__':
-    new_version = get_old_version("include/constants/expansion.h")
+    new_version = get_new_version()
     update_version(new_version)

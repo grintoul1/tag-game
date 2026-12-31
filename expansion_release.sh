@@ -184,6 +184,11 @@ select yn in "Yes" "No"; do
     esac
 done
 
+# ENTER YOUR DETAILS HERE
+git config --global user.email "liam.rintoul@outlook.com"
+git config --global user.name "grintoul1"
+git config core.filemode false
+
 # Stage and commit the outputs
 git switch -c expansion-$VERSION_MAJOR-$VERSION_MINOR-$VERSION_PATCH
 git add README.md
@@ -202,13 +207,13 @@ RELEASE_COMMIT=$(git log | head -n 1 | awk -F "commit " '{print $2}')
 if ((RELEASE_TYPE == RELEASE_PATCH)); then
     NEW_MAJOR=$VERSION_MAJOR
     NEW_MINOR=$VERSION_MINOR
-    NEW_PATCH=$VERSION_PATCH+1
+    NEW_PATCH=$((VERSION_PATCH + 1))
 elif ((RELEASE_TYPE == RELEASE_MINOR)); then
     NEW_MAJOR=$VERSION_MAJOR
-    NEW_MINOR=$VERSION_MINOR+1
+    NEW_MINOR=$((VERSION_MINOR + 1))
     NEW_PATCH=0
 else
-    NEW_MAJOR=$VERSION_MAJOR+1
+    NEW_MAJOR=$((VERSION_MAJOR + 1))
     NEW_MINOR=0
     NEW_PATCH=0
 fi
@@ -277,13 +282,13 @@ select yn in "Yes" "No"; do
 done
 
 # Push release branch to the repo
-git push --set-upstream expansion-$VERSION_MAJOR-$VERSION_MINOR-$VERSION_PATCH
+git push --set-upstream origin expansion-$VERSION_MAJOR-$VERSION_MINOR-$VERSION_PATCH
 
 # Raise the PR with the release and new cycle commits
 gh pr new -t "Expansion ${VERSION_FULL} Release" -T pull_request_template.md -B master --draft=false
 
 echo "The release PR has been raised. Please notify the maintainers and only proceed once merged."
-echo "Please return Yes (1) when the release PR has been raised, else return No (2) to terminate this routine."
+echo "Please return Yes (1) when the release PR has been merged, else return No (2) to terminate this routine."
 select yn in "Yes" "No"; do
     case $yn in
         Yes ) break;;
@@ -310,4 +315,5 @@ else
     echo "Expansion release script complete."
 fi
 
+# Exit venv
 deactivate

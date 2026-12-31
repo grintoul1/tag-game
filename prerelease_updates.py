@@ -11,19 +11,19 @@ def update_version(old_version, current_version):
     eever_new_line_2 = "#define EXPANSION_TAGGED_RELEASE TRUE\n"
 
     # Update README.md
-    with open("README.md", 'r') as readme:
+    with open("README.md", 'r', newline="") as readme:
         lines = readme.readlines()
 
     for line_no, line in enumerate(lines):
         if 'Based off RHH\'s pokeemerald-expansion' in line:
             lines[line_no] = lines[line_no].replace(line, readme_new_line_1)
 
-    with open("README.md", 'w') as readme:
+    with open("README.md", 'w', newline="") as readme:
         readme.writelines(lines)
     
 
     # Update .yaml files
-    with open(".github/ISSUE_TEMPLATE/01_battle_engine_bugs.yaml", 'r') as yaml1:
+    with open(".github/ISSUE_TEMPLATE/01_battle_engine_bugs.yaml", 'r', newline="") as yaml1:
         lines = yaml1.readlines()
 
     for line_no, line in enumerate(lines):
@@ -32,11 +32,11 @@ def update_version(old_version, current_version):
         elif 'upcoming (Edge)' in line:
             lines[line_no] = lines[line_no].replace(line, yaml_new_line_2)
 
-    with open(".github/ISSUE_TEMPLATE/01_battle_engine_bugs.yaml", 'w') as yaml1:
+    with open(".github/ISSUE_TEMPLATE/01_battle_engine_bugs.yaml", 'w', newline="") as yaml1:
         yaml1.writelines(lines)
 
 
-    with open(".github/ISSUE_TEMPLATE/02_battle_ai_issues.yaml", 'r') as yaml2:
+    with open(".github/ISSUE_TEMPLATE/02_battle_ai_issues.yaml", 'r', newline="") as yaml2:
         lines = yaml2.readlines()
 
     for line_no, line in enumerate(lines):
@@ -45,11 +45,11 @@ def update_version(old_version, current_version):
         elif 'upcoming (Edge)' in line:
             lines[line_no] = lines[line_no].replace(line, yaml_new_line_2)
 
-    with open(".github/ISSUE_TEMPLATE/02_battle_ai_issues.yaml", 'w') as yaml2:
+    with open(".github/ISSUE_TEMPLATE/02_battle_ai_issues.yaml", 'w', newline="") as yaml2:
         yaml2.writelines(lines)
 
 
-    with open(".github/ISSUE_TEMPLATE/04_other_errors.yaml", 'r') as yaml4:
+    with open(".github/ISSUE_TEMPLATE/04_other_errors.yaml", 'r', newline="") as yaml4:
         lines = yaml4.readlines()
 
     for line_no, line in enumerate(lines):
@@ -58,24 +58,24 @@ def update_version(old_version, current_version):
         elif 'upcoming (Edge)' in line:
             lines[line_no] = lines[line_no].replace(line, yaml_new_line_2)
 
-    with open(".github/ISSUE_TEMPLATE/04_other_errors.yaml", 'w') as yaml4:
+    with open(".github/ISSUE_TEMPLATE/04_other_errors.yaml", 'w', newline="") as yaml4:
         yaml4.writelines(lines)
 
 
     # Update docs/SUMMARY.md
-    with open("docs/SUMMARY.md", 'r') as summary:
+    with open("docs/SUMMARY.md", 'r', newline="") as summary:
         lines = summary.readlines()
 
     for line_no, line in enumerate(lines):
         if f'[Version {old_version['version_full']}]' in line:
             lines[line_no] = lines[line_no].replace(line, summary_new_line_1)
 
-    with open("docs/SUMMARY.md", 'w') as summary:
+    with open("docs/SUMMARY.md", 'w', newline="") as summary:
         summary.writelines(lines)
 
 
     # Update expansion.h
-    with open("include/constants/expansion.h", 'r') as eever:
+    with open("include/constants/expansion.h", 'r', newline="") as eever:
         lines = eever.readlines()
 
     for line_no, line in enumerate(lines):
@@ -84,13 +84,13 @@ def update_version(old_version, current_version):
         elif 'EXPANSION_TAGGED_RELEASE' in line:
             lines[line_no] = lines[line_no].replace(line, eever_new_line_2)
 
-    with open("include/constants/expansion.h", 'w') as eever:
+    with open("include/constants/expansion.h", 'w', newline="") as eever:
         eever.writelines(lines)
 
 
 def get_old_version(expansion_file):
     values = {}
-    with open (expansion_file, 'r') as content:
+    with open (expansion_file, 'r', newline="") as content:
         for line in content:
             if '// Last version: ' in line:
                 values['version_full'] = line.strip().split(": ",2)[1]
