@@ -164,6 +164,150 @@ select yn in "Yes" "No"; do
     esac
 done
 
+# Run the release commit updates
 python3 prerelease_updates.py $VERSION_FULL $RELEASE_TYPE
+
+echo "Release changes applied. Please review."
+echo "Please return Yes (1) when ready to commit the release changes, else return No (2) to terminate this routine."
+select yn in "Yes" "No"; do
+    case $yn in
+        Yes ) break;;
+        No ) exit 1;;
+    esac
+done
+
+echo "Secondary confirmation..."
+select yn in "Yes" "No"; do
+    case $yn in
+        Yes ) break;;
+        No ) exit 1;;
+    esac
+done
+
+# Stage and commit the outputs
+git switch -c expansion-$VERSION_MAJOR-$VERSION_MINOR-$VERSION_PATCH
+git add README.md
+git add docs/SUMMARY.md
+git add .github/ISSUE_TEMPLATE/01_battle_engine_bugs.yaml
+git add .github/ISSUE_TEMPLATE/02_battle_ai_issues.yaml
+git add .github/ISSUE_TEMPLATE/04_other_errors.yaml
+git add docs/changelogs/$VERSION_MAJOR.$VERSION_MINOR.x/$VERSION_FULL.md
+git add include/constants/expansion.h
+git commit -m "${VERSION_FULL} Release"
+
+# Store the release commit hash
+RELEASE_COMMIT=$(git log | head -n 1 | awk -F "commit " '{print $2}')
+
+# New cycle 
+if ((RELEASE_TYPE == RELEASE_PATCH)); then
+    NEW_MAJOR=$VERSION_MAJOR
+    NEW_MINOR=$VERSION_MINOR
+    NEW_PATCH=$VERSION_PATCH+1
+elif ((RELEASE_TYPE == RELEASE_MINOR)); then
+    NEW_MAJOR=$VERSION_MAJOR
+    NEW_MINOR=$VERSION_MINOR+1
+    NEW_PATCH=0
+else
+    NEW_MAJOR=$VERSION_MAJOR+1
+    NEW_MINOR=0
+    NEW_PATCH=0
+fi
+
+# X.Y.Z format
+NEW_FULL="${NEW_MAJOR}.${NEW_MINOR}.${NEW_PATCH}"
+
+echo "Release changes committed. Please review."
+echo "Please return Yes (1) when ready to to run newcycle_updates.py for ${NEW_FULL}, else return No (2) to terminate this routine."
+select yn in "Yes" "No"; do
+    case $yn in
+        Yes ) break;;
+        No ) exit 1;;
+    esac
+done
+
+echo "Secondary confirmation..."
+select yn in "Yes" "No"; do
+    case $yn in
+        Yes ) break;;
+        No ) exit 1;;
+    esac
+done
+
+# Run the new cycle commit updates
+python3 newcycle_updates.py $NEW_FULL
+
+echo "New cycle changes applied. Please review."
+echo "Please return Yes (1) when ready to commit the new cycle changes, else return No (2) to terminate this routine."
+select yn in "Yes" "No"; do
+    case $yn in
+        Yes ) break;;
+        No ) exit 1;;
+    esac
+done
+
+echo "Secondary confirmation..."
+select yn in "Yes" "No"; do
+    case $yn in
+        Yes ) break;;
+        No ) exit 1;;
+    esac
+done
+
+# Commit new cycle changes
+git add include/constants/expansion.h
+git commit -m "Start of ${NEW_FULL} cycle"
+
+echo "New cycle changes committed."
+echo "A release branch will be pushed to RHH and the release PR will now be raised."
+echo "Please make it clear in the description that it is not to be squashed."
+echo "Please return Yes (1) when ready to raise the release PR, else return No (2) to terminate this routine."
+select yn in "Yes" "No"; do
+    case $yn in
+        Yes ) break;;
+        No ) exit 1;;
+    esac
+done
+
+echo "Secondary confirmation..."
+select yn in "Yes" "No"; do
+    case $yn in
+        Yes ) break;;
+        No ) exit 1;;
+    esac
+done
+
+# Push release branch to the repo
+git push --set-upstream expansion-$VERSION_MAJOR-$VERSION_MINOR-$VERSION_PATCH
+
+# Raise the PR with the release and new cycle commits
+gh pr new -t "Expansion ${VERSION_FULL} Release" -T pull_request_template.md -B master --draft=false
+
+echo "The release PR has been raised. Please notify the maintainers and only proceed once merged."
+echo "Please return Yes (1) when the release PR has been raised, else return No (2) to terminate this routine."
+select yn in "Yes" "No"; do
+    case $yn in
+        Yes ) break;;
+        No ) exit 1;;
+    esac
+done
+
+echo "Secondary confirmation..."
+select yn in "Yes" "No"; do
+    case $yn in
+        Yes ) break;;
+        No ) exit 1;;
+    esac
+done
+
+# Update release target commit to the release commit in Github
+if ! gh release edit expansion/$VERSION_FULL --target $RELEASE_COMMIT >/dev/null 2>&1; then
+    echo "ERROR: Unable to update release commit in Github. The draft release has not been deleted."
+    echo "Exiting."
+    exit 1
+else
+    echo "Release expansion/${VERSION_FULL} target commit updated to ${RELEASE_COMMIT}."
+    echo "Please review and publish."
+    echo "Expansion release script complete."
+fi
 
 deactivate
