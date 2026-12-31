@@ -18,7 +18,7 @@ fi
 #Check for exactly 3 args
 #el
 if [ $# -ne 3 ]; then
-    echo "Usage: ./expansion_release_part1.sh VERSION_MAJOR VERSION_MINOR VERSION_PATCH"
+    echo "Usage: sudo bash expansion_release.sh VERSION_MAJOR VERSION_MINOR VERSION_PATCH"
     exit 1
 #   DRY_RUN=false
 fi
@@ -90,7 +90,7 @@ gh release view expansion/$VERSION_FULL > input.md
 
 # Run the conversion script and write to ./output.md
 #if ! 
-python3 main.py $VERSION_FULL 
+python3 changelog_converter.py $VERSION_FULL
 chmod +rw output.md
 <<comment 
 >/dev/null 2>&1; then
@@ -144,17 +144,26 @@ if ! gh release edit expansion/$VERSION_FULL -F output.md >/dev/null 2>&1; then
 fi
 
 echo "Release notes updated."
+echo "output.md will now be deleted."
+rm output.md
 
-deactivate
-
-<<comment2 
 echo "Release tag expansion/${VERSION_FULL} has been drafted on Github https://github.com/rh-hideout/pokeemerald-expansion/releases/."
-echo "Do you wish to install this program?"
+echo "Please return Yes (1) when ready to run prerelease_updates.py, else return No (2) to terminate this routine."
 select yn in "Yes" "No"; do
     case $yn in
-        Yes ) make install; break;;
-        No ) exit;;
+        Yes ) break;;
+        No ) exit 1;;
     esac
 done
-comment2
 
+echo "Secondary confirmation..."
+select yn in "Yes" "No"; do
+    case $yn in
+        Yes ) break;;
+        No ) exit 1;;
+    esac
+done
+
+python3 prerelease_updates.py $VERSION_FULL $RELEASE_TYPE
+
+deactivate
