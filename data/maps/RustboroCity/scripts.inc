@@ -58,9 +58,7 @@ RustboroCity_EventScript_DoErikaBattle::
 	multi_2_vs_1 TRAINER_ERIKA_RUSTBORO, RustboroCity_Text_ErikaDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, RustboroCity_EventScript_ErikaVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 RustboroCity_EventScript_ErikaVictory::
 	msgbox RustboroCity_Text_ErikaPostBattle, MSGBOX_AUTOCLOSE

@@ -988,9 +988,7 @@ PetalburgCity_Gym_EventScript_ParkerDoMultiBattle::
 	multi_2_vs_1 TRAINER_TYRONE, PetalburgCity_Gym_Text_ParkerDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, PetalburgCity_Gym_EventScript_ParkerVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 PetalburgCity_Gym_EventScript_ParkerVictory::
 	msgbox PetalburgCity_Gym_Text_ParkerPostBattle, MSGBOX_AUTOCLOSE
@@ -1030,9 +1028,7 @@ PetalburgCity_Gym_EventScript_GeorgeDoMultiBattle::
 	multi_2_vs_1 TRAINER_JAS, PetalburgCity_Gym_Text_GeorgeDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, PetalburgCity_Gym_EventScript_GeorgeVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 PetalburgCity_Gym_EventScript_GeorgeVictory::
 	msgbox PetalburgCity_Gym_Text_GeorgePostBattle, MSGBOX_AUTOCLOSE
@@ -1071,9 +1067,7 @@ PetalburgCity_Gym_EventScript_BerkeDoMultiBattle::
 	multi_2_vs_1 TRAINER_STEPH, PetalburgCity_Gym_Text_BerkeDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, PetalburgCity_Gym_EventScript_BerkeVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 PetalburgCity_Gym_EventScript_BerkeVictory::
 	msgbox PetalburgCity_Gym_Text_BerkePostBattle, MSGBOX_AUTOCLOSE
@@ -1113,9 +1107,7 @@ PetalburgCity_Gym_EventScript_MaryDoMultiBattle::
 	multi_2_vs_1 TRAINER_PORY, PetalburgCity_Gym_Text_MaryDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, PetalburgCity_Gym_EventScript_MaryVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 PetalburgCity_Gym_EventScript_MaryVictory::
 	msgbox PetalburgCity_Gym_Text_MaryPostBattle, MSGBOX_AUTOCLOSE
@@ -1154,9 +1146,7 @@ PetalburgCity_Gym_EventScript_AlexiaDoMultiBattle::
 	multi_2_vs_1 TRAINER_ZOE, PetalburgCity_Gym_Text_AlexiaDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, PetalburgCity_Gym_EventScript_AlexiaVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 PetalburgCity_Gym_EventScript_AlexiaVictory::
 	msgbox PetalburgCity_Gym_Text_AlexiaPostBattle, MSGBOX_AUTOCLOSE
@@ -1195,9 +1185,7 @@ PetalburgCity_Gym_EventScript_JodyDoMultiBattle::
 	multi_2_vs_1 TRAINER_BAZZO, PetalburgCity_Gym_Text_JodyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, PetalburgCity_Gym_EventScript_JodyVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 PetalburgCity_Gym_EventScript_JodyVictory::
 	msgbox PetalburgCity_Gym_Text_JodyPostBattle, MSGBOX_AUTOCLOSE

@@ -247,9 +247,7 @@ MauvilleCity_Gym_EventScript_KirkVivianDoMultiBattle::
 	multi_2_vs_2 TRAINER_KIRK, MauvilleCity_Gym_Text_KirkDefeated, TRAINER_VIVIAN, MauvilleCity_Gym_Text_VivianDefeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, MauvilleCity_Gym_EventScript_KirkVivianVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MauvilleCity_Gym_EventScript_KirkVivianVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp
@@ -295,9 +293,7 @@ MauvilleCity_Gym_EventScript_ShawnAngeloDoMultiBattle::
 	multi_2_vs_2 TRAINER_SHAWN, MauvilleCity_Gym_Text_ShawnDefeated, TRAINER_ANGELO, MauvilleCity_Gym_Text_AngeloDefeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, MauvilleCity_Gym_EventScript_ShawnAngeloVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MauvilleCity_Gym_EventScript_ShawnAngeloVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterLeft

@@ -56,9 +56,7 @@ EverGrandeCity_PhoebesRoom_EventScript_PhoebeDoMultiBattle::
 	multi_2_vs_1 TRAINER_PHOEBE, EverGrandeCity_PhoebesRoom_Text_Defeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, EverGrandeCity_PhoebesRoom_EventScript_PhoebeVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 EverGrandeCity_PhoebesRoom_EventScript_PhoebeVictory::		
 	goto EverGrandeCity_PhoebesRoom_EventScript_Defeated

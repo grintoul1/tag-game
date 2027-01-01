@@ -72,9 +72,7 @@ MtPyre1F_EventScript_Grunts_Fight_A::
 	multi_2_vs_2 TRAINER_PYRE_MAGMAGRUNT6, MtPyre_1F_Text_Pyre_MagmaGrunt6Defeat, TRAINER_PYRE_AQUAGRUNT4, MtPyre_1F_Text_Pyre_AquaGrunt4Defeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, MtPyre_1F_EventScript_Pyre_AquaGrunt4Pyre_MagmaGrunt6Victory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MtPyre1F_EventScript_Grunts_Fight_B::
 	applymovement LOCALID_PYRE_AQUAGRUNT4, MtPyre_1F_Movement_Grunt_Advance_B
@@ -85,9 +83,7 @@ MtPyre1F_EventScript_Grunts_Fight_B::
 	multi_2_vs_2 TRAINER_PYRE_AQUAGRUNT4, MtPyre_1F_Text_Pyre_AquaGrunt4Defeat, TRAINER_PYRE_MAGMAGRUNT6, MtPyre_1F_Text_Pyre_MagmaGrunt6Defeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, MtPyre_1F_EventScript_Pyre_AquaGrunt4Pyre_MagmaGrunt6Victory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MtPyre1F_EventScript_Grunts_Fight_C::
 	applymovement LOCALID_PYRE_AQUAGRUNT4, MtPyre_1F_Movement_Grunt_Advance_C
@@ -98,9 +94,7 @@ MtPyre1F_EventScript_Grunts_Fight_C::
 	multi_2_vs_2 TRAINER_PYRE_AQUAGRUNT4, MtPyre_1F_Text_Pyre_AquaGrunt4Defeat, TRAINER_PYRE_MAGMAGRUNT6, MtPyre_1F_Text_Pyre_MagmaGrunt6Defeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, MtPyre_1F_EventScript_Pyre_AquaGrunt4Pyre_MagmaGrunt6Victory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MtPyre_1F_EventScript_Pyre_AquaGrunt4Pyre_MagmaGrunt6Victory::
 	applymovement LOCALID_PYRE_AQUAGRUNT4, Common_Movement_WalkInPlaceFasterLeft

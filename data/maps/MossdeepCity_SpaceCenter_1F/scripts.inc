@@ -425,9 +425,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_Grunt1Grunt2DoMultiBattle::
 	switch VAR_RESULT
 	case 1, MossdeepCity_SpaceCenter_1F_EventScript_Grunt1Grunt2Victory
 	changefollowerbattler PARTNER_EMMIE
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MossdeepCity_SpaceCenter_1F_EventScript_Grunt1Grunt2Victory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp
@@ -536,6 +534,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_AquaGrunt1Grunt2BrockScriptJoin::
 	playse SE_NOT_EFFECTIVE
 	applymovement VAR_0x8008, MossdeepCity_SpaceCenter_1F_Movement_EmmieGruntKnockedBack
 	waitmovement
+	changefollowerbattler PARTNER_BROCK_MOSSDEEP
 	delay 4
 	playse SE_PIN
 	applymovement VAR_0x8008, Common_Movement_ExclamationMark
@@ -567,9 +566,8 @@ MossdeepCity_SpaceCenter_1F_EventScript_AquaGrunt1Grunt2DoMultiBattle::
 	multi_2_vs_2 TRAINER_AQUA_GRUNT_SPACE_CENTER_1, MossdeepCity_SpaceCenter_1F_Text_Grunt1Defeat, TRAINER_AQUA_GRUNT_SPACE_CENTER_2, MossdeepCity_SpaceCenter_1F_Text_Grunt2Defeat, PARTNER_BROCK_MOSSDEEP
 	switch VAR_RESULT
 	case 1, MossdeepCity_SpaceCenter_1F_EventScript_Grunt1Grunt2Victory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	changefollowerbattler PARTNER_EMMIE
+	call Common_EventScript_MultibattleWipe
 
 MossdeepCity_SpaceCenter_1F_EventScript_EmmieGrunt::
 	lockall
@@ -823,9 +821,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_Grunt3Grunt4DoMultiBattle::
 	switch VAR_RESULT
 	case 1, MossdeepCity_SpaceCenter_1F_EventScript_Grunt3Grunt4Victory
 	changefollowerbattler PARTNER_EMMIE
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MossdeepCity_SpaceCenter_1F_EventScript_Grunt3Grunt4Victory::
 	msgbox MossdeepCity_SpaceCenter_1F_Text_Grunt3PostBattle, MSGBOX_AUTOCLOSE
@@ -878,9 +874,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_AquaGrunt3Grunt4DoMultiBattle::
 	multi_2_vs_2 TRAINER_AQUA_GRUNT_SPACE_CENTER_3, MossdeepCity_SpaceCenter_1F_Text_Grunt3Defeat, TRAINER_AQUA_GRUNT_SPACE_CENTER_4, MossdeepCity_SpaceCenter_1F_Text_Grunt4Defeat, PARTNER_MISTY_MOSSDEEP
 	switch VAR_RESULT
 	case 1, MossdeepCity_SpaceCenter_1F_EventScript_Grunt3Grunt4Victory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MossdeepCity_SpaceCenter_1F_EventScript_AquaGrunt3Grunt4Victory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown
@@ -1204,9 +1198,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_Grunt5Grunt6DoMultiBattle::
 	switch VAR_RESULT
 	case 1, MossdeepCity_SpaceCenter_1F_EventScript_Grunt5Grunt6Victory
 	changefollowerbattler PARTNER_EMMIE
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MossdeepCity_SpaceCenter_1F_EventScript_Grunt5Grunt6Victory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp
@@ -1318,9 +1310,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_AquaGrunt5Grunt6DoMultiBattle::
 	multi_2_vs_2 TRAINER_AQUA_GRUNT_SPACE_CENTER_5, MossdeepCity_SpaceCenter_1F_Text_Grunt5Defeat, TRAINER_AQUA_GRUNT_SPACE_CENTER_6, MossdeepCity_SpaceCenter_1F_Text_Grunt6Defeat, PARTNER_SURGE_MOSSDEEP
 	switch VAR_RESULT
 	case 1, MossdeepCity_SpaceCenter_1F_EventScript_Grunt5Grunt6Victory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MossdeepCity_SpaceCenter_1F_Movement_EmmieReturnFromSurge:
 	walk_up

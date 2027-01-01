@@ -122,54 +122,42 @@ Route114_EventScript_MayBattleTreecko::
 	multi_2_vs_2 TRAINER_MAY_ROUTE_114_TREECKO, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114_M_MUDKIP, Route114_Text_WallyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route114_EventScript_RivalWallyVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route114_EventScript_MayBattleTorchic::
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
 	multi_2_vs_2 TRAINER_MAY_ROUTE_114_TORCHIC, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114_M_MUDKIP, Route114_Text_WallyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route114_EventScript_RivalWallyVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route114_EventScript_MayBattleMudkip::
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
 	multi_2_vs_2 TRAINER_MAY_ROUTE_114_MUDKIP, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114_M_MUDKIP, Route114_Text_WallyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route114_EventScript_RivalWallyVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route114_EventScript_BrendanBattleTreecko::
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
 	multi_2_vs_2 TRAINER_BRENDAN_ROUTE_114_TREECKO, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114_M_MUDKIP, Route114_Text_WallyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route114_EventScript_RivalWallyVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route114_EventScript_BrendanBattleTorchic::
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
 	multi_2_vs_2 TRAINER_BRENDAN_ROUTE_114_TORCHIC, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114_M_MUDKIP, Route114_Text_WallyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route114_EventScript_RivalWallyVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route114_EventScript_BrendanBattleMudkip::
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
 	multi_2_vs_2 TRAINER_BRENDAN_ROUTE_114_MUDKIP, Route114_Text_RivalDefeat, TRAINER_WALLY_ROUTE_114_M_MUDKIP, Route114_Text_WallyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route114_EventScript_RivalWallyVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route114_EventScript_RivalWallyVictory::
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_FaceLeft

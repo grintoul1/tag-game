@@ -172,9 +172,7 @@ MtChimney_EventScript_MaxieDoMultiBattle::
 	multi_2_vs_1 TRAINER_MAXIE_MT_CHIMNEY, MtChimney_Text_MaxieDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, MtChimney_EventScript_MaxieVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MtChimney_EventScript_MaxieVictory::
 	msgbox MtChimney_Text_MaxieYouHaventSeenLastOfMagma, MSGBOX_DEFAULT
@@ -623,9 +621,7 @@ MtChimney_EventScript_TabithaDoMultiBattle::
 	multi_2_vs_1 TRAINER_TABITHA_MT_CHIMNEY, MtChimney_Text_TabithaDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, MtChimney_EventScript_TabithaVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MtChimney_EventScript_TabithaVictory::
 applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterLeft

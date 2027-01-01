@@ -71,9 +71,7 @@ SlateportCity_OceanicMuseum_2F_EventScript_ArchieDoMultiBattle::
 	multi_2_vs_1 TRAINER_ARCHIE_SLATEPORT_CITY, SlateportCity_OceanicMuseum_2F_Text_ArchieDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, SlateportCity_OceanicMuseum_2F_EventScript_ArchieVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 SlateportCity_OceanicMuseum_2F_EventScript_ArchieVictory::
 	msgbox SlateportCity_OceanicMuseum_2F_Text_ArchieWarning, MSGBOX_DEFAULT

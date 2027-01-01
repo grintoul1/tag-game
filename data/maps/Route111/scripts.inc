@@ -322,9 +322,7 @@ Route111_EventScript_BattleWinstrates::
 	multi_2_vs_2 TRAINER_VICTOR, Route111_Text_VictorDefeat, TRAINER_VICTORIA, Route111_Text_VictoriaDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route111_EventScript_VictorVictoriaVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route111_EventScript_EmmieMakeSpaceForWinstrates1::
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Route111_Movement_EmmieMakeSpaceForWinstrates
@@ -384,9 +382,7 @@ Route111_EventScript_VictorVictoriaVictory::
 	multi_2_vs_2 TRAINER_VIVI, Route111_Text_ViviDefeat, TRAINER_VICKY, Route111_Text_VickyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route111_EventScript_ViviVickyVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 	Route111_EventScript_ViviVickyVictory::
 	applymovement LOCALID_VIVI, Common_Movement_WalkInPlaceFasterDown
@@ -418,9 +414,7 @@ Route111_EventScript_VictorVictoriaVictory::
 	multi_2_vs_1 TRAINER_VITO_ROUTE111, Route111_Text_VitoDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route111_EventScript_VitoVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route111_EventScript_VitoVictory::
 	msgbox Route111_Text_VitoPostBattle, MSGBOX_DEFAULT

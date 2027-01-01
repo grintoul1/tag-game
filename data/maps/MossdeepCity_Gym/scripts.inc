@@ -205,6 +205,7 @@ MossdeepCity_Gym_EventScript_SetUpLeaderBattle_LeaderBattleTateAndLiza::
 	applymovement LOCALID_MOSSDEEP_CITY_GYM_SABRINA, Common_Movement_WalkInPlaceFasterUp
 	waitmovement
 	msgbox MossdeepCity_Gym_Text_LetsGo, MSGBOX_AUTOCLOSE
+	changefollowerbattler PARTNER_SABRINA_MOSSDEEP
 	goto MossdeepCity_Gym_EventScript_TateAndLizaDoMultiBattle
 
 MossdeepCity_Gym_EventScript_TateAndLizaDoMultiBattle::
@@ -212,9 +213,7 @@ MossdeepCity_Gym_EventScript_TateAndLizaDoMultiBattle::
 	multi_2_vs_2 TRAINER_TATE, MossdeepCity_Gym_Text_Leader1Defeat, TRAINER_LIZA, MossdeepCity_Gym_Text_Leader2Defeat, PARTNER_SABRINA_MOSSDEEP
 	switch VAR_RESULT
 	case 1, MossdeepCity_Gym_EventScript_TateAndLizaVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MossdeepCity_Gym_EventScript_SetUpLeaderBattle_LeaderBattleTateAndSabrina::
 	delay 16
@@ -238,6 +237,7 @@ MossdeepCity_Gym_EventScript_SetUpLeaderBattle_LeaderBattleTateAndSabrina::
 	applymovement LOCALID_MOSSDEEP_CITY_GYM_LIZA, Common_Movement_WalkInPlaceFasterUp
 	waitmovement
 	msgbox MossdeepCity_Gym_Text_LetsGo, MSGBOX_AUTOCLOSE
+	changefollowerbattler PARTNER_LIZA_MOSSDEEP
 	goto MossdeepCity_Gym_EventScript_TateAndSabrinaDoMultiBattle
 
 MossdeepCity_Gym_EventScript_TateAndSabrinaDoMultiBattle::
@@ -245,9 +245,7 @@ MossdeepCity_Gym_EventScript_TateAndSabrinaDoMultiBattle::
 	multi_2_vs_2 TRAINER_TATE, MossdeepCity_Gym_Text_Leader1Defeat, TRAINER_SABRINA_MOSSDEEP, MossdeepCity_Gym_Text_Leader2Defeat, PARTNER_LIZA_MOSSDEEP
 	switch VAR_RESULT
 	case 1, MossdeepCity_Gym_EventScript_TateAndLizaVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MossdeepCity_Gym_EventScript_SetUpLeaderBattle_LeaderBattleLizaAndTate::
 	delay 16
@@ -271,6 +269,7 @@ MossdeepCity_Gym_EventScript_SetUpLeaderBattle_LeaderBattleLizaAndTate::
 	applymovement LOCALID_MOSSDEEP_CITY_GYM_SABRINA, Common_Movement_WalkInPlaceFasterUp
 	waitmovement
 	msgbox MossdeepCity_Gym_Text_LetsGo, MSGBOX_AUTOCLOSE
+	changefollowerbattler PARTNER_SABRINA_MOSSDEEP
 	goto MossdeepCity_Gym_EventScript_LizaAndTateDoMultiBattle
 
 MossdeepCity_Gym_EventScript_LizaAndTateDoMultiBattle::
@@ -278,9 +277,7 @@ MossdeepCity_Gym_EventScript_LizaAndTateDoMultiBattle::
 	multi_2_vs_2 TRAINER_LIZA, MossdeepCity_Gym_Text_Leader1Defeat, TRAINER_TATE, MossdeepCity_Gym_Text_Leader2Defeat, PARTNER_SABRINA_MOSSDEEP
 	switch VAR_RESULT
 	case 1, MossdeepCity_Gym_EventScript_TateAndLizaVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MossdeepCity_Gym_EventScript_SetUpLeaderBattle_LeaderBattleLizaAndSabrina::
 	delay 16
@@ -304,6 +301,7 @@ MossdeepCity_Gym_EventScript_SetUpLeaderBattle_LeaderBattleLizaAndSabrina::
 	applymovement LOCALID_MOSSDEEP_CITY_GYM_TATE, Common_Movement_WalkInPlaceFasterUp
 	waitmovement
 	msgbox MossdeepCity_Gym_Text_LetsGo, MSGBOX_AUTOCLOSE
+	changefollowerbattler PARTNER_TATE_MOSSDEEP
 	goto MossdeepCity_Gym_EventScript_LizaAndSabrinaDoMultiBattle
 
 MossdeepCity_Gym_EventScript_LizaAndSabrinaDoMultiBattle::
@@ -311,9 +309,7 @@ MossdeepCity_Gym_EventScript_LizaAndSabrinaDoMultiBattle::
 	multi_2_vs_2 TRAINER_LIZA, MossdeepCity_Gym_Text_Leader1Defeat, TRAINER_SABRINA_MOSSDEEP, MossdeepCity_Gym_Text_Leader2Defeat, PARTNER_TATE_MOSSDEEP
 	switch VAR_RESULT
 	case 1, MossdeepCity_Gym_EventScript_TateAndLizaVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MossdeepCity_Gym_EventScript_SetUpLeaderBattle_LeaderBattleSabrinaAndTate::
 	delay 16
@@ -337,6 +333,7 @@ MossdeepCity_Gym_EventScript_SetUpLeaderBattle_LeaderBattleSabrinaAndTate::
 	applymovement LOCALID_MOSSDEEP_CITY_GYM_LIZA, Common_Movement_WalkInPlaceFasterUp
 	waitmovement
 	msgbox MossdeepCity_Gym_Text_LetsGo, MSGBOX_AUTOCLOSE
+	changefollowerbattler PARTNER_LIZA_MOSSDEEP
 	goto MossdeepCity_Gym_EventScript_SabrinaAndTateDoMultiBattle
 
 MossdeepCity_Gym_EventScript_SabrinaAndTateDoMultiBattle::
@@ -344,9 +341,7 @@ MossdeepCity_Gym_EventScript_SabrinaAndTateDoMultiBattle::
 	multi_2_vs_2 TRAINER_SABRINA_MOSSDEEP, MossdeepCity_Gym_Text_Leader1Defeat, TRAINER_TATE, MossdeepCity_Gym_Text_Leader2Defeat, PARTNER_LIZA_MOSSDEEP
 	switch VAR_RESULT
 	case 1, MossdeepCity_Gym_EventScript_TateAndLizaVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MossdeepCity_Gym_EventScript_SetUpLeaderBattle_LeaderBattleSabrinaAndLiza::
 	delay 16
@@ -370,6 +365,7 @@ MossdeepCity_Gym_EventScript_SetUpLeaderBattle_LeaderBattleSabrinaAndLiza::
 	applymovement LOCALID_MOSSDEEP_CITY_GYM_TATE, Common_Movement_WalkInPlaceFasterUp
 	waitmovement
 	msgbox MossdeepCity_Gym_Text_LetsGo, MSGBOX_AUTOCLOSE
+	changefollowerbattler PARTNER_TATE_MOSSDEEP
 	goto MossdeepCity_Gym_EventScript_SabrinaAndLizaDoMultiBattle
 
 MossdeepCity_Gym_EventScript_SabrinaAndLizaDoMultiBattle::
@@ -377,9 +373,7 @@ MossdeepCity_Gym_EventScript_SabrinaAndLizaDoMultiBattle::
 	multi_2_vs_2 TRAINER_SABRINA_MOSSDEEP, MossdeepCity_Gym_Text_Leader1Defeat, TRAINER_LIZA, MossdeepCity_Gym_Text_Leader2Defeat, PARTNER_TATE_MOSSDEEP
 	switch VAR_RESULT
 	case 1, MossdeepCity_Gym_EventScript_TateAndLizaVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MossdeepCity_Gym_EventScript_TateAndLizaVictory::
 	goto MossdeepCity_Gym_EventScript_TateAndLizaDefeated

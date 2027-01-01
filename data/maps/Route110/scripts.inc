@@ -208,9 +208,7 @@ Route110_EventScript_TimmyEdwardDoMultiBattle::
 	multi_2_vs_2 TRAINER_TIMMY, Route110_Text_TimmyDefeated, TRAINER_EDWARD, Route110_Text_EdwardDefeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route110_EventScript_TimmyEdwardVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route110_EventScript_TimmyEdwardVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown
@@ -292,9 +290,7 @@ Route110_EventScript_AnthonyAbigailDoMultiBattle::
 	multi_2_vs_2 TRAINER_ANTHONY, Route110_Text_AnthonyDefeated, TRAINER_ABIGAIL_1, Route110_Text_AbigailDefeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route110_EventScript_AnthonyAbigailVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route110_EventScript_AnthonyAbigailVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
@@ -361,9 +357,7 @@ Route110_EventScript_JasmineJacobDoMultiBattle::
 	multi_2_vs_2 TRAINER_JASMINE, Route110_Text_JasmineDefeated, TRAINER_JACOB, Route110_Text_JacobDefeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route110_EventScript_JasmineJacobVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route110_EventScript_JasmineJacobVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
@@ -431,9 +425,7 @@ Route110_EventScript_IsabelKalebDoMultiBattle::
 	multi_2_vs_2 TRAINER_ISABEL_1, Route110_Text_IsabelDefeated, TRAINER_KALEB, Route110_Text_KalebDefeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route110_EventScript_IsabelKalebVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route110_EventScript_IsabelKalebVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp
@@ -508,9 +500,7 @@ Route110_EventScript_JosephEdwinDoMultiBattle::
 	multi_2_vs_2 TRAINER_JOSEPH, Route110_Text_JosephDefeated, TRAINER_EDWIN_1, Route110_Text_EdwinDefeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route110_EventScript_JosephEdwinVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route110_EventScript_JosephEdwinVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
@@ -556,9 +546,7 @@ Route110_EventScript_AlyssaBenjaminDoMultiBattle::
 	multi_2_vs_2 TRAINER_ALYSSA, Route110_Text_AlyssaDefeated, TRAINER_BENJAMIN_1, Route110_Text_BenjaminDefeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route110_EventScript_AlyssaBenjaminVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route110_EventScript_AlyssaBenjaminVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
@@ -718,25 +706,19 @@ Route110_EventScript_MayBattleTreecko::
 	multi_2_vs_1 TRAINER_MAY_ROUTE_110_TREECKO, Route110_Text_MayDefeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route110_EventScript_MayDefeated
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route110_EventScript_MayBattleTorchic::
 	multi_2_vs_1 TRAINER_MAY_ROUTE_110_TORCHIC, Route110_Text_MayDefeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route110_EventScript_MayDefeated
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route110_EventScript_MayBattleMudkip::
 	multi_2_vs_1 TRAINER_MAY_ROUTE_110_MUDKIP, Route110_Text_MayDefeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route110_EventScript_MayDefeated
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route110_EventScript_MayDefeated::
 	msgbox Route110_Text_MayTakeThis, MSGBOX_DEFAULT
@@ -757,25 +739,19 @@ Route110_EventScript_BrendanBattleTreecko::
 	multi_2_vs_1 TRAINER_BRENDAN_ROUTE_110_TREECKO, Route110_Text_BrendanDefeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route110_EventScript_BrendanDefeated
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route110_EventScript_BrendanBattleTorchic::
 	multi_2_vs_1 TRAINER_BRENDAN_ROUTE_110_TORCHIC, Route110_Text_BrendanDefeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route110_EventScript_BrendanDefeated
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route110_EventScript_BrendanBattleMudkip::
 	multi_2_vs_1 TRAINER_BRENDAN_ROUTE_110_MUDKIP, Route110_Text_BrendanDefeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route110_EventScript_BrendanDefeated
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route110_EventScript_BrendanDefeated::
 	msgbox Route110_Text_BrendanTakeThis, MSGBOX_DEFAULT

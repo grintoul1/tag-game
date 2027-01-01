@@ -56,9 +56,7 @@ Route102_EventScript_CalvinRickDoMultiBattle::
 	multi_2_vs_2 TRAINER_CALVIN_1, Route102_Text_CalvinDefeated, TRAINER_RICK, Route102_Text_RickDefeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route102_EventScript_CalvinRickVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route102_EventScript_CalvinRickVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp
@@ -109,9 +107,7 @@ Route102_EventScript_AllenTianaDoMultiBattle::
 	multi_2_vs_2 TRAINER_ALLEN, Route102_Text_AllenDefeated, TRAINER_TIANA, Route102_Text_TianaDefeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route102_EventScript_AllenTianaVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route102_EventScript_AllenTianaVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp

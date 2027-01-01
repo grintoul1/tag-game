@@ -94,9 +94,7 @@ VictoryRoad_B2F_EventScript_VitoDoMultiBattle::
 	multi_2_vs_1 TRAINER_VITO, VictoryRoad_B2F_Text_VitoDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, VictoryRoad_B2F_EventScript_VitoVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 VictoryRoad_B2F_EventScript_VitoVictory::
 	applymovement LOCALID_VITO, Common_Movement_WalkInPlaceFasterRight

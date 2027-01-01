@@ -1148,6 +1148,7 @@ EverGrandeCity_HallOfFame_EventScript_ResetEliteFour::
 	return
 
 Common_EventScript_MultibattleWipe::
+	changefollowerbattler PARTNER_EMMIE
 	fadescreen FADE_TO_BLACK
 	special SetCB2WhiteOut
 	waitstate

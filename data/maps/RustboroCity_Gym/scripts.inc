@@ -35,9 +35,7 @@ RustboroCity_Gym_EventScript_RoxanneDoMultiBattle::
 	multi_2_vs_1 TRAINER_ROXANNE_1, RustboroCity_Gym_Text_RoxanneDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, RustboroCity_Gym_EventScript_RoxanneVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 RustboroCity_Gym_EventScript_RoxanneVictory::
 	setvar VAR_PARTNER_EMMIE_STATE, 7
@@ -117,9 +115,7 @@ RustboroCity_Gym_EventScript_JoshTommyDoMultiBattle::
 	multi_2_vs_2 TRAINER_JOSH, RustboroCity_Gym_Text_JoshDefeat, TRAINER_TOMMY, RustboroCity_Gym_Text_TommyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, RustboroCity_Gym_EventScript_JoshTommyVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 RustboroCity_Gym_EventScript_JoshTommyVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp

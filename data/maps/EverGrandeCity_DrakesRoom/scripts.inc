@@ -57,9 +57,7 @@ EverGrandeCity_DrakesRoom_EventScript_DrakeDoMultiBattle::
 	multi_2_vs_1 TRAINER_DRAKE, EverGrandeCity_DrakesRoom_Text_Defeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, EverGrandeCity_DrakesRoom_EventScript_DrakeVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 EverGrandeCity_DrakesRoom_EventScript_DrakeVictory::
 	goto EverGrandeCity_DrakesRoom_EventScript_Defeated

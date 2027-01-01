@@ -41,9 +41,7 @@ BattleFrontier_BattleArenaBattleRoom_EventScript_GretaDoMultiBattle::
 	multi_2_vs_1 TRAINER_GRETA, BattleFrontier_BattleArenaBattleRoom_Text_GretaDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, BattleFrontier_BattleArenaBattleRoom_EventScript_GretaVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 BattleFrontier_BattleArenaBattleRoom_Text_GretaDefeat:
 	.string "Hah! I wasn't expecting that!$"

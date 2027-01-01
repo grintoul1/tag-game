@@ -40,9 +40,7 @@ BattleFrontier_BattleFactoryBattleRoom_EventScript_NolandDoMultiBattle::
 	multi_2_vs_1 TRAINER_NOLAND, BattleFrontier_BattleFactoryBattleRoom_Text_NolandDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, BattleFrontier_BattleFactoryBattleRoom_EventScript_NolandVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 BattleFrontier_BattleFactoryBattleRoom_Text_NolandDefeat:
 	.string "Wow, impressive stuff!$"

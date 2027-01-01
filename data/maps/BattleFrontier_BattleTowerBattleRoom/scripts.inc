@@ -41,9 +41,7 @@ BattleFrontier_BattleTowerBattleRoom_EventScript_AnabelDoMultiBattle::
 	multi_2_vs_1 TRAINER_ANABEL, BattleFrontier_BattleTowerBattleRoom_Text_AnabelDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, BattleFrontier_BattleTowerBattleRoom_EventScript_AnabelVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 BattleFrontier_BattleTowerBattleRoom_Text_AnabelDefeat:
 	.string "You've got a promising future ahead of you!$"

@@ -220,9 +220,7 @@ SkyPillar_Top_EventScript_ArchieDoMultiBattle::
 	special LoadPlayerParty
 	switch VAR_RESULT
 	case 1, SkyPillar_Top_EventScript_FinaleVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 SkyPillar_Top_EventScript_Maxie_ChoosePartyForMultiBattle::
 	special SavePlayerParty
@@ -240,9 +238,7 @@ SkyPillar_Top_EventScript_MaxieDoMultiBattle::
 	special LoadPlayerParty
 	switch VAR_RESULT
 	case 1, SkyPillar_Top_EventScript_FinaleVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 SkyPillar_Top_EventScript_FinaleVictory::
 	playse SE_NOT_EFFECTIVE
@@ -889,9 +885,7 @@ SkyPillar_Top_EventScript_MattTabithaDoMultiBattle::
 	multi_2_vs_2 TRAINER_TABITHA_SKY_PILLAR, SkyPillar_Top_Text_TabithaDefeat, TRAINER_MATT_SKY_PILLAR, SkyPillar_Top_Text_MattDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, SkyPillar_Top_EventScript_MattTabithaVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 SkyPillar_Top_EventScript_MattTabithaVictory::
 	playse SE_NOT_EFFECTIVE
@@ -1009,9 +1003,7 @@ SkyPillar_Top_EventScript_CourtneyShellyDoMultiBattle::
 	multi_2_vs_2 TRAINER_SHELLY_SKY_PILLAR, SkyPillar_Top_Text_ShellyDefeat, TRAINER_COURTNEY_SKY_PILLAR, SkyPillar_Top_Text_CourtneyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, SkyPillar_Top_EventScript_CourtneyShellyVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 SkyPillar_Top_EventScript_CourtneyShellyVictory::
 	playse SE_NOT_EFFECTIVE

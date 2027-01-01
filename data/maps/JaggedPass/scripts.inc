@@ -396,9 +396,7 @@ JaggedPass_EventScript_MagmaHideoutGuard::
 	multi_2_vs_1 TRAINER_GRUNT_JAGGED_PASS, JaggedPass_Text_GruntDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, JaggedPass_EventScript_MagmaGruntVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 JaggedPass_EventScript_MagmaGruntVictory::
 	setflag FLAG_BEAT_MAGMA_GRUNT_JAGGED_PASS

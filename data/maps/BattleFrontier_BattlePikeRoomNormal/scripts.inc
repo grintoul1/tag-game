@@ -36,9 +36,7 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_LucyDoMultiBattle::
 	multi_2_vs_1 TRAINER_LUCY, BattleFrontier_BattlePikeRoomNormal_Text_LucyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, BattleFrontier_BattlePikeRoomNormal_EventScript_LucyVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 BattleFrontier_BattlePikeRoomNormal_Text_LucyDefeat:
 	.string "Not half bad…$"

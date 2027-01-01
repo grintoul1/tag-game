@@ -46,9 +46,7 @@ BattleFrontier_BattlePyramidTop_EventScript_BrandonDoMultiBattle::
 	multi_2_vs_1 TRAINER_BRANDON, BattleFrontier_BattlePyramidTop_Text_BrandonDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, BattleFrontier_BattlePyramidTop_EventScript_BrandonVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 BattleFrontier_BattlePyramidTop_Text_BrandonDefeat:
 	.string "Such remarkable strength. Well done.$"

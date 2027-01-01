@@ -553,9 +553,7 @@ MagmaHideout_4F_EventScript_MaxieDoMultiBattle::
 	multi_2_vs_1 TRAINER_MAXIE_MAGMA_HIDEOUT, MagmaHideout_4F_Text_MaxieDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, MagmaHideout_4F_EventScript_MaxieVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MagmaHideout_4F_EventScript_MaxieVictory::
 	msgbox MagmaHideout_4F_Text_MaxiePostBattle, MSGBOX_DEFAULT

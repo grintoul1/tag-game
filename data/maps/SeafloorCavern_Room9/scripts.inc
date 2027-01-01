@@ -155,9 +155,7 @@ SeafloorCavern_Room9_EventScript_MattShellyDoMultiBattle::
 	multi_2_vs_2 TRAINER_SHELLY_SEAFLOOR_CAVERN, SeafloorCavern_Room9_Text_ShellyDefeat, TRAINER_MATT_MT_PYRE, SeafloorCavern_Room9_Text_MattDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, SeafloorCavern_Room9_EventScript_MattShellyVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 SeafloorCavern_Room9_EventScript_MattShellyVictory::
 	playse SE_NOT_EFFECTIVE
@@ -362,9 +360,7 @@ SeafloorCavern_Room9_EventScript_ArchieDoMultiBattle::
 	multi_2_vs_1 TRAINER_ARCHIE_SEAFLOOR_CAVERN, SeafloorCavern_Room9_Text_ArchieDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, SeafloorCavern_Room9_EventScript_ArchieVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 SeafloorCavern_Room9_EventScript_ArchieVictory::
 	playse SE_NOT_EFFECTIVE

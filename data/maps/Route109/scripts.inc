@@ -525,9 +525,7 @@ Route109_EventScript_Rockets3DoMultiBattle::
 	multi_2_vs_1 TRAINER_ROCKETS_ROUTE109_3, Route109_Text_JessieJames3Defeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route109_EventScript_Rockets3Victory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route109_EventScript_Rockets3Victory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
@@ -624,9 +622,7 @@ Route109_EventScript_Rockets2DoMultiBattle::
 	multi_2_vs_1 TRAINER_ROCKETS_ROUTE109_2, Route109_Text_JessieJames2Defeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route109_EventScript_Rockets2Victory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route109_EventScript_Rockets2Victory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
@@ -747,9 +743,7 @@ Route109_EventScript_Rockets1DoMultiBattle::
 	multi_2_vs_1 TRAINER_ROCKETS_ROUTE109_1, Route109_Text_JessieJames1Defeated, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route109_EventScript_Rockets1Victory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route109_EventScript_Rockets1Victory::
 	applymovement LOCALID_ROUTE109_JESSIE, Common_Movement_WalkInPlaceFasterDown

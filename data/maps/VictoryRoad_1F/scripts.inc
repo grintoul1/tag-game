@@ -57,9 +57,7 @@ VictoryRoad_B1F_EventScript_WallyDoMultiBattle::
 	multi_2_vs_1 TRAINER_WALLY_VR_1, VictoryRoad_1F_Text_WallyEntranceDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, VictoryRoad_B1F_EventScript_WallyVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 VictoryRoad_B1F_EventScript_WallyVictory::
 	msgbox VictoryRoad_1F_Text_WallyPostEntranceBattle, MSGBOX_AUTOCLOSE

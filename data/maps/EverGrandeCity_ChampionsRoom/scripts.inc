@@ -103,9 +103,7 @@ EverGrandeCity_ChampionsRoom_EventScript_WallaceStevenDoMultiBattle::
 	multi_2_vs_2 TRAINER_WALLACE, EverGrandeCity_ChampionsRoom_Text_Defeat, TRAINER_STEVEN, EverGrandeCity_ChampionsRoom_Text_StevenDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, EverGrandeCity_ChampionsRoom_EventScript_WallaceStevenVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 EverGrandeCity_ChampionsRoom_EventScript_WallaceStevenVictory::
 	goto EverGrandeCity_ChampionsRoom_EventScript_Defeated

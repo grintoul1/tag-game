@@ -147,9 +147,7 @@ EverGrandeCity_SidneysRoom_EventScript_SidneyDoMultiBattle::
 	multi_2_vs_1 TRAINER_SIDNEY, EverGrandeCity_SidneysRoom_Text_Defeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, EverGrandeCity_SidneysRoom_EventScript_SidneyVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 EverGrandeCity_SidneysRoom_EventScript_SidneyVictory::
 	goto EverGrandeCity_SidneysRoom_EventScript_Defeated

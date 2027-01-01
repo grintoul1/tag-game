@@ -63,9 +63,7 @@ BattleFrontier_BattlePalaceBattleRoom_EventScript_SpenserDoMultiBattle::
 	multi_2_vs_1 TRAINER_SPENSER, BattleFrontier_BattlePalaceBattleRoom_Text_SpenserDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, BattleFrontier_BattlePalaceBattleRoom_EventScript_SpenserVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 BattleFrontier_BattlePalaceBattleRoom_Text_SpenserDefeat:
 	.string "What a fascinating battle style!$"

@@ -76,9 +76,7 @@ MauvilleCity_EventScript_BlueDoMultiBattle::
 	multi_2_vs_1 TRAINER_BLUE_MAUVILLE, MauvilleCity_Text_BlueMauvilleDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, MauvilleCity_EventScript_BlueVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MauvilleCity_EventScript_BlueVictory::
 	applymovement LOCALID_MAUVILLE_CITY_BLUE, Common_Movement_WalkInPlaceFasterDown
@@ -421,9 +419,7 @@ MauvilleCity_EventScript_BattleWally::
 	multi_2_vs_2 TRAINER_WALLY_MAUVILLE, MauvilleCity_Text_WallyDefeat, TRAINER_UNCLE_MAUVILLE, MauvilleCity_Text_UncleDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, MauvilleCity_EventScript_WallyVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 MauvilleCity_EventScript_WallyVictory::
 	applymovement LOCALID_WALLY, Common_Movement_WalkInPlaceFasterRight

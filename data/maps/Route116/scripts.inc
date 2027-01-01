@@ -277,9 +277,7 @@ Route116_EventScript_JoseJoeyDoMultiBattle::
 	multi_2_vs_2 TRAINER_JOSE, Route116_Text_JoseDefeat, TRAINER_JOEY, Route116_Text_JoeyDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route116_EventScript_JoseJoeyVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route116_EventScript_JoseJoeyVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp
@@ -325,9 +323,7 @@ Route116_EventScript_JerryJaniceDoMultiBattle::
 	multi_2_vs_2 TRAINER_JERRY_1, Route116_Text_JerryDefeat, TRAINER_JANICE, Route116_Text_JaniceDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route116_EventScript_JerryJaniceVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route116_EventScript_JerryJaniceVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown
@@ -455,9 +451,7 @@ Route116_EventScript_DawsonSarahDoMultiBattle::
 	multi_2_vs_2 TRAINER_DAWSON, Route116_Text_DawsonDefeat, TRAINER_SARAH, Route116_Text_SarahDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route116_EventScript_DawsonSarahVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route116_EventScript_DawsonSarahVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp
@@ -503,9 +497,7 @@ Route116_EventScript_DevanClarkDoMultiBattle::
 	multi_2_vs_2 TRAINER_DEVAN, Route116_Text_DevanDefeat, TRAINER_CLARK, Route116_Text_ClarkDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route116_EventScript_DevanClarkVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route116_EventScript_DevanClarkVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp
@@ -551,9 +543,7 @@ Route116_EventScript_JohnsonKarenDoMultiBattle::
 	multi_2_vs_2 TRAINER_JOHNSON, Route116_Text_JohnsonDefeat, TRAINER_KAREN_1, Route116_Text_KarenDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route116_EventScript_JohnsonKarenVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route116_EventScript_JohnsonKarenVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp

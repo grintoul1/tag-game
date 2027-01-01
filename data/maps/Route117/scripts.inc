@@ -121,9 +121,7 @@ Route117_EventScript_LydiaIsaacDoMultiBattle::
 	multi_2_vs_2 TRAINER_LYDIA_1, Route117_Text_LydiaDefeat, TRAINER_ISAAC_1, Route117_Text_IsaacDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route117_EventScript_LydiaIsaacVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route117_EventScript_LydiaIsaacVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp
@@ -183,9 +181,7 @@ Route117_EventScript_DylanMariaDoMultiBattle::
 	multi_2_vs_2 TRAINER_DYLAN_1, Route117_Text_DylanDefeat, TRAINER_MARIA_1, Route117_Text_MariaDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route117_EventScript_DylanMariaVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route117_EventScript_DylanMariaVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp
@@ -240,9 +236,7 @@ Route117_EventScript_MelinaDerekDoMultiBattle::
 	multi_2_vs_2 TRAINER_MELINA, Route117_Text_MelinaDefeat, TRAINER_DEREK, Route117_Text_DerekDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route117_EventScript_MelinaDerekVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route117_EventScript_MelinaDerekVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp
@@ -305,9 +299,7 @@ Route117_EventScript_AnnaMegDoMultiBattle::
 	multi_2_vs_1 TRAINER_ANNA_AND_MEG_1, Route117_Text_AnnaDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route117_EventScript_AnnaMegVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route117_EventScript_AnnaMegVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp
@@ -384,9 +376,7 @@ Route117_EventScript_BrandiAishaDoMultiBattle::
 	multi_2_vs_2 TRAINER_BRANDI, Route117_Text_BrandiDefeat, TRAINER_AISHA, Route117_Text_AishaDefeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, Route117_EventScript_BrandiAishaVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 Route117_EventScript_BrandiAishaVictory::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterLeft

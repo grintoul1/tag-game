@@ -56,9 +56,7 @@ EverGrandeCity_GlaciasRoom_EventScript_GlaciaDoMultiBattle::
 	multi_2_vs_1 TRAINER_GLACIA, EverGrandeCity_GlaciasRoom_Text_Defeat, PARTNER_EMMIE
 	switch VAR_RESULT
 	case 1, EverGrandeCity_GlaciasRoom_EventScript_GlaciaVictory
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
+	call Common_EventScript_MultibattleWipe
 
 EverGrandeCity_GlaciasRoom_EventScript_GlaciaVictory::
 	goto EverGrandeCity_GlaciasRoom_EventScript_Defeated
