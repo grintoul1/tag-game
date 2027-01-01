@@ -114,16 +114,9 @@ MossdeepCity_Gym_EventScript_TateAndLiza2::
 	msgbox MossdeepCity_Gym_Text_SabrinaIntro, MSGBOX_AUTOCLOSE
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_FaceUp
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_TATE, Common_Movement_WalkInPlaceFasterDown
 	waitmovement
 	msgbox MossdeepCity_Gym_Text_TateExplanation, MSGBOX_AUTOCLOSE
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_LIZA, Common_Movement_WalkInPlaceFasterDown
-	waitmovement
 	msgbox MossdeepCity_Gym_Text_LizaExplanation, MSGBOX_AUTOCLOSE
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_TATE, Common_Movement_WalkInPlaceFasterDown
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_LIZA, Common_Movement_WalkInPlaceFasterDown
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_SABRINA, Common_Movement_WalkInPlaceFasterRight
-	waitmovement
 	msgbox MossdeepCity_Gym_Text_WhoWillYouChoose, MSGBOX_AUTOCLOSE
 	goto MossdeepCity_Gym_EventScript_SetUpLeaderBattle
 	goto MossdeepCity_Gym_EventScript_TateAndLizaDoMultiBattle
@@ -200,10 +193,6 @@ MossdeepCity_Gym_EventScript_SetUpLeaderBattle_LeaderBattleTateAndLiza::
 	setobjectxy LOCALID_MOSSDEEP_CITY_GYM_SABRINA, 24, 8
 	choosepartyforbattle 3
 	delay 16
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_TATE, Common_Movement_WalkInPlaceFasterDown
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_LIZA, Common_Movement_WalkInPlaceFasterDown
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_SABRINA, Common_Movement_WalkInPlaceFasterUp
-	waitmovement
 	msgbox MossdeepCity_Gym_Text_LetsGo, MSGBOX_AUTOCLOSE
 	changefollowerbattler PARTNER_SABRINA_MOSSDEEP
 	goto MossdeepCity_Gym_EventScript_TateAndLizaDoMultiBattle
@@ -232,10 +221,6 @@ MossdeepCity_Gym_EventScript_SetUpLeaderBattle_LeaderBattleTateAndSabrina::
 	setobjectxy LOCALID_MOSSDEEP_CITY_GYM_LIZA, 24, 8
 	choosepartyforbattle 3
 	delay 16
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_TATE, Common_Movement_WalkInPlaceFasterDown
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_SABRINA, Common_Movement_WalkInPlaceFasterDown
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_LIZA, Common_Movement_WalkInPlaceFasterUp
-	waitmovement
 	msgbox MossdeepCity_Gym_Text_LetsGo, MSGBOX_AUTOCLOSE
 	changefollowerbattler PARTNER_LIZA_MOSSDEEP
 	goto MossdeepCity_Gym_EventScript_TateAndSabrinaDoMultiBattle
@@ -264,10 +249,6 @@ MossdeepCity_Gym_EventScript_SetUpLeaderBattle_LeaderBattleLizaAndTate::
 	setobjectxy LOCALID_MOSSDEEP_CITY_GYM_SABRINA, 24, 8
 	choosepartyforbattle 3
 	delay 16
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_LIZA, Common_Movement_WalkInPlaceFasterDown
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_TATE, Common_Movement_WalkInPlaceFasterDown
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_SABRINA, Common_Movement_WalkInPlaceFasterUp
-	waitmovement
 	msgbox MossdeepCity_Gym_Text_LetsGo, MSGBOX_AUTOCLOSE
 	changefollowerbattler PARTNER_SABRINA_MOSSDEEP
 	goto MossdeepCity_Gym_EventScript_LizaAndTateDoMultiBattle
@@ -296,10 +277,6 @@ MossdeepCity_Gym_EventScript_SetUpLeaderBattle_LeaderBattleLizaAndSabrina::
 	setobjectxy LOCALID_MOSSDEEP_CITY_GYM_TATE, 24, 8
 	choosepartyforbattle 3
 	delay 16
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_LIZA, Common_Movement_WalkInPlaceFasterDown
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_SABRINA, Common_Movement_WalkInPlaceFasterDown
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_TATE, Common_Movement_WalkInPlaceFasterUp
-	waitmovement
 	msgbox MossdeepCity_Gym_Text_LetsGo, MSGBOX_AUTOCLOSE
 	changefollowerbattler PARTNER_TATE_MOSSDEEP
 	goto MossdeepCity_Gym_EventScript_LizaAndSabrinaDoMultiBattle
@@ -328,10 +305,6 @@ MossdeepCity_Gym_EventScript_SetUpLeaderBattle_LeaderBattleSabrinaAndTate::
 	setobjectxy LOCALID_MOSSDEEP_CITY_GYM_LIZA, 24, 8
 	choosepartyforbattle 3
 	delay 16
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_SABRINA, Common_Movement_WalkInPlaceFasterDown
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_TATE, Common_Movement_WalkInPlaceFasterDown
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_LIZA, Common_Movement_WalkInPlaceFasterUp
-	waitmovement
 	msgbox MossdeepCity_Gym_Text_LetsGo, MSGBOX_AUTOCLOSE
 	changefollowerbattler PARTNER_LIZA_MOSSDEEP
 	goto MossdeepCity_Gym_EventScript_SabrinaAndTateDoMultiBattle
@@ -360,10 +333,6 @@ MossdeepCity_Gym_EventScript_SetUpLeaderBattle_LeaderBattleSabrinaAndLiza::
 	setobjectxy LOCALID_MOSSDEEP_CITY_GYM_TATE, 24, 8
 	choosepartyforbattle 3
 	delay 16
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_SABRINA, Common_Movement_WalkInPlaceFasterDown
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_LIZA, Common_Movement_WalkInPlaceFasterDown
-	applymovement LOCALID_MOSSDEEP_CITY_GYM_TATE, Common_Movement_WalkInPlaceFasterUp
-	waitmovement
 	msgbox MossdeepCity_Gym_Text_LetsGo, MSGBOX_AUTOCLOSE
 	changefollowerbattler PARTNER_TATE_MOSSDEEP
 	goto MossdeepCity_Gym_EventScript_SabrinaAndLizaDoMultiBattle
