@@ -71,8 +71,8 @@
 #define TRAINER_ROCKETS_ROUTE109_2            64
 #define TRAINER_SIMON                        65
 #define TRAINER_CHARLIE                      66
-#define TRAINER_RICKY_2                      67
-#define TRAINER_RICKY_3                      68
+#define TRAINER_AQUA_GRUNT_SPACE_CENTER_7                      67
+#define TRAINER_AQUA_GRUNT_SPACE_CENTER_8                      68
 #define TRAINER_RICKY_4                      69
 #define TRAINER_RICKY_5                      70
 #define TRAINER_MIL                        71
