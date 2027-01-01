@@ -1318,7 +1318,7 @@ u16 GetLocationMusic(struct WarpData *warp)
     else if (ShouldDroughtMusicPlayAtLocation(warp) == TRUE)
         song = MUS_WEATHER_GROUDON;
     else if (IsInfiltratedSpaceCenter(warp) == TRUE)
-        song = MUS_ENCOUNTER_MAGMA;
+        song = FlagGet(FLAG_EVIL_TEAM_MAGMA) ? MUS_ENCOUNTER_MAGMA : MUS_ENCOUNTER_AQUA;
     else if (IsInfiltratedWeatherInstitute(warp) == TRUE)
         song = MUS_MT_CHIMNEY;
     else
