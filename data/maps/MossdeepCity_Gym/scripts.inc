@@ -463,11 +463,15 @@ MossdeepCity_Gym_EventScript_TateAndLizaDefeated::
 MossdeepCity_Gym_EventScript_AquaInSpaceCenter::
 	clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_TEAM_AQUA
 	clearflag FLAG_HIDE_MOSSDEEP_CITY_TEAM_AQUA
+	setflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_TEAM_MAGMA
+	setflag FLAG_HIDE_MOSSDEEP_CITY_TEAM_MAGMA
 	return
 
 MossdeepCity_Gym_EventScript_MagmaInSpaceCenter::
 	clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_TEAM_MAGMA
 	clearflag FLAG_HIDE_MOSSDEEP_CITY_TEAM_MAGMA
+	setflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_TEAM_AQUA
+	setflag FLAG_HIDE_MOSSDEEP_CITY_TEAM_AQUA
 	return
 
 MossdeepCity_Gym_EventScript_GiveCalmMind2::
