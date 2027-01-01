@@ -152,6 +152,7 @@ MossdeepCity_SpaceCenter_2F_EventScript_ThreeMagmaGrunts::
 	msgbox MossdeepCity_SpaceCenter_2F_Text_TabithaPinsirAttack, MSGBOX_AUTOCLOSE
 	applymovement LOCALID_MOSSDEEP_CITY_SPACE_CENTER_2F_TABITHA, Common_Movement_FaceUp
 	waitmovement
+	changefollowerbattler PARTNER_BLUE_B2B
 	clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_MAGMA_GRUNTS
 	goto MossdeepCity_SpaceCenter_2F_EventScript_Grunt5Grunt6DoMultiBattle
 
@@ -275,6 +276,7 @@ MossdeepCity_SpaceCenter_2F_EventScript_Grunt5Grunt6DoMultiBattle::
 	multi_2_vs_2 TRAINER_MAGMA_GRUNT_SPACE_CENTER_7, MossdeepCity_SpaceCenter_2F_Text_Grunt5Defeat, TRAINER_MAGMA_GRUNT_SPACE_CENTER_8, MossdeepCity_SpaceCenter_2F_Text_Grunt6Defeat, PARTNER_BLUE_B2B
 	switch VAR_RESULT
 	case 1, MossdeepCity_SpaceCenter_2F_EventScript_Grunt5Grunt6Victory
+	changefollowerbattler PARTNER_EMMIE
 	setflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_MAGMA_GRUNTS
 	setvar VAR_MOSSDEEP_SPACE_CENTER_STATE, 4
 	fadescreen FADE_TO_BLACK
@@ -419,6 +421,7 @@ MossdeepCity_SpaceCenter_2F_EventScript_TabithaDoMultiBattle::
 	multi_2_vs_1 TRAINER_TABITHA_MOSSDEEP, MossdeepCity_SpaceCenter_2F_Text_TabithaDefeat, PARTNER_BLUE_B2B
 	switch VAR_RESULT
 	case 1, MossdeepCity_SpaceCenter_2F_EventScript_TabithaVictory
+	changefollowerbattler PARTNER_EMMIE
 	setflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_MAGMA_GRUNTS
 	setvar VAR_MOSSDEEP_SPACE_CENTER_STATE, 4
 	fadescreen FADE_TO_BLACK
@@ -447,6 +450,7 @@ MossdeepCity_SpaceCenter_2F_EventScript_TabithaVictory::
 	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_WalkInPlaceFasterDown
 	waitmovement
 	msgbox MossdeepCity_SpaceCenter_2F_Text_EmmieMissMuch, MSGBOX_AUTOCLOSE
+	changefollowerbattler PARTNER_EMMIE
 	copyobjectxytoperm LOCALID_MOSSDEEP_CITY_SPACE_CENTER_2F_KOGA
 	copyobjectxytoperm LOCALID_MOSSDEEP_CITY_SPACE_CENTER_2F_JANINE
 	copyobjectxytoperm LOCALID_MOSSDEEP_CITY_SPACE_CENTER_2F_BLUE
@@ -662,10 +666,12 @@ MossdeepCity_SpaceCenter_2F_EventScript_ReadyForBattlePrompt::
 MossdeepCity_SpaceCenter_2F_EventScript_ChoosePartyForMultiBattle::
 	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
+	changefollowerbattler PARTNER_STEVEN_TWELVE
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
 	choosepartyforbattle 3
 	goto_if_ne VAR_RESULT, 0, MossdeepCity_SpaceCenter_2F_EventScript_DoStevenMultiBattle
+	changefollowerbattler PARTNER_EMMIE
 	special LoadPlayerParty
 	goto MossdeepCity_SpaceCenter_2F_EventScript_ReadyForBattlePrompt
 
@@ -673,6 +679,7 @@ MossdeepCity_SpaceCenter_2F_EventScript_DoStevenMultiBattle::
 	multi_2_vs_2 TRAINER_MAXIE_MOSSDEEP, MossdeepCity_SpaceCenter_2F_Text_JustWantToExpandLand, TRAINER_COURTNEY_MOSSDEEP, MossdeepCity_SpaceCenter_Text_CourtneyDefeat, PARTNER_BLUE_TWELVE
 	switch VAR_RESULT
 	case 1, MossdeepCity_SpaceCenter_2F_EventScript_DefeatedMaxieCourtney
+	changefollowerbattler PARTNER_EMMIE
 	fadescreen FADE_TO_BLACK
 	special SetCB2WhiteOut
 
@@ -725,6 +732,7 @@ MossdeepCity_SpaceCenter_2F_EventScript_DefeatedMaxieCourtney::
 	setobjectxyperm LOCALID_SCIENTIST, 5, 6
 	setobjectmovementtype LOCALID_SCIENTIST, MOVEMENT_TYPE_WANDER_AROUND
 	addobject LOCALID_SCIENTIST
+	changefollowerbattler PARTNER_EMMIE
 	fadescreen FADE_FROM_BLACK
 #ifdef BUGFIX
 	releaseall
