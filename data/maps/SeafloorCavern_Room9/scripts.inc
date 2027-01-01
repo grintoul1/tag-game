@@ -688,7 +688,7 @@ SeafloorCavern_Room9_Text_ArchieHoldItRightThere:
 	.string "But not for much longer.$"
 
 SeafloorCavern_Room9_Text_ArchieSoItWasYou:
-	.string "ARCHIE: Fufufu…\n"
+	.string "[Archie]: Fufufu…\n"
 	.string "So it was you, after all.$"
 
 SeafloorCavern_Room9_Text_ArchieBeholdKyogre:
@@ -701,7 +701,7 @@ SeafloorCavern_Room9_Text_ArchieBeholdKyogre:
 	.string "With this Red Orb, I will awaken Kyogre…$"
 
 SeafloorCavern_Room9_Text_ArchieYouMustDisappear:
-	.string "ARCHIE: It surprises me, how you've\n"
+	.string "[Archie]: It surprises me, how you've\n"
 	.string "managed to chase me here.\p"
 	.string "But that's all over now.\p"
 	.string "For the realization of my dream,\n"
@@ -722,7 +722,7 @@ SeafloorCavern_Room9_Text_ArchieWithThisRedOrb:
 	.string "Kyogre and…$"
 
 SeafloorCavern_Room9_Text_RedOrbShinesByItself:
-	.string "The RED ORB suddenly began shining\n"
+	.string "The [Red Orb] suddenly began shining\n"
 	.string "by itself!$"
 
 SeafloorCavern_Room9_Text_ArchieWhereDidKyogreGo:

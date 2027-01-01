@@ -468,7 +468,7 @@ static void HandleSetEffectRemoveStatus(struct BattleCalcValues *cv, struct SetE
 {
     if (cv->onlyChecking) return;
 
-    bool32 canCureNonVolatile = (NumAffectedSpreadMoveTargets() > 1 || !IsMoveEffectBlockedByTarget(cv->abilities[se->effectBattler]));
+    bool32 canCureNonVolatile = (NumAffectedSpreadMoveTargets() > 1 || !IsMoveEffectBlockedByTarget(se->effectBattler, cv->abilities[se->effectBattler], cv->holdEffects[se->effectBattler]));
     u32 argStatus = GetMoveEffectArg_Status(cv->move);
     CureNonVolatile(cv, se, argStatus, canCureNonVolatile);
 }
@@ -1082,7 +1082,7 @@ static void HandleSetEffectFling(struct BattleCalcValues *cv, struct SetEffect *
 
         enum HoldEffect holdEffect = GetItemHoldEffect(item);
 
-        if (IsMoveEffectBlockedByTarget(cv->abilities[se->effectBattler]))
+        if (IsMoveEffectBlockedByTarget(se->effectBattler, cv->abilities[se->effectBattler], cv->holdEffects[se->effectBattler]))
         {
             BattleScriptPushAndSet(se->script, BattleScript_FlingBlockedByShieldDust);
             return;
@@ -1936,8 +1936,6 @@ static void HandleSetEffectSpeedSwap(struct BattleCalcValues *cv, struct SetEffe
 
     u32 temp;
     SWAP(gBattleMons[cv->battlerAtk].speed, gBattleMons[se->effectBattler].speed, temp);
-    gBattleMons[cv->battlerAtk].volatiles.speedSwapped = TRUE;
-    gBattleMons[se->effectBattler].volatiles.speedSwapped = TRUE;
     PrepareStringBattleWithWait(STRINGID_ATTACKERSWITCHEDSTATWITHTARGET, se->effectBattler);
     BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
 }
@@ -2174,7 +2172,7 @@ static void HandleSetEffectEncore(struct BattleCalcValues *cv, struct SetEffect 
 {
     enum BattlerId aromaVeilBattler = B_BATTLER_0;
     enum Move lastMove = gLastMoves[se->effectBattler];
-    s32 moveIndex;
+    enum MoveSlot moveIndex;
 
     if (IsMaxMove(lastMove) && GetActiveGimmick(se->effectBattler) != GIMMICK_DYNAMAX)
     {
@@ -2354,7 +2352,7 @@ static void TrySubstitute(struct BattleCalcValues *cv, struct SetEffect *se)
 
     if (se->moveEffect == MOVE_EFFECT_SUBSTITUTE)
     {
-        hp = GetNonDynamaxMaxHP(se->effectBattler) / factor;
+        hp = max(1, GetNonDynamaxMaxHP(se->effectBattler) / factor);
     }
     else // Shed Tail
     {
@@ -3087,7 +3085,9 @@ static void HandleSetEffectPsychoShift(struct BattleCalcValues *cv, struct SetEf
 
         gBattleScripting.savedStringId = GetStatus1String(attackerStatus);
 
-        TryActivateSleepClause(se->effectBattler, gBattlerPartyIndexes[se->effectBattler]);
+        if (attackerStatus & STATUS1_SLEEP)
+            TryActivateSleepClause(se->effectBattler, gBattlerPartyIndexes[se->effectBattler]);
+
         TrySynchronizeActivation(cv->battlerAtk, se->effectBattler, synchronizeEffect);
 
         BattleScriptPushAndSet(se->script, BattleScript_MoveEffectPsychoShift);
@@ -3579,12 +3579,12 @@ static void HandleSetEffectAfterYou(struct BattleCalcValues *cv, struct SetEffec
 
 static void HandleSetEffectReflectType(struct BattleCalcValues *cv, struct SetEffect *se)
 {
-    enum Species targetBaseSpecies = GetBaseSpecies(gBattleMons[se->effectBattler].species);
+    enum Species userBaseSpecies = GetBaseSpecies(gBattleMons[cv->battlerAtk].species);
     enum Type targetTypes[3];
     GetBattlerTypes(se->effectBattler, FALSE, targetTypes);
 
-    bool32 speciesTypeImmutable = targetBaseSpecies == SPECIES_ARCEUS
-                               || targetBaseSpecies == SPECIES_SILVALLY;
+    bool32 speciesTypeImmutable = userBaseSpecies == SPECIES_ARCEUS
+                               || userBaseSpecies == SPECIES_SILVALLY;
 
     bool32 isTeraActive = GetActiveGimmick(cv->battlerAtk) == GIMMICK_TERA;
 
@@ -4394,6 +4394,9 @@ static void HandleSetEffectFellStinger(struct BattleCalcValues *cv, struct SetEf
 
 static void HandleSetEffectHitEscape(struct BattleCalcValues *cv, struct SetEffect *se)
 {
+    if (cv->onlyChecking)
+        return;
+
     if ((HasAnyBattlerQueuedSwitch() && GetConfig(B_QUEUED_SWITCH_TIMINGS) < GEN_CHAMPIONS)
      || gBattleStruct->battlerState[cv->battlerAtk].originalBattlerPartyId != PARTY_SIZE
      || !IsBattlerAlive(cv->battlerAtk)
@@ -4401,11 +4404,22 @@ static void HandleSetEffectHitEscape(struct BattleCalcValues *cv, struct SetEffe
      || NoAliveMonsForBattlerSide(cv->battlerDef))
         return;
 
+    gSpecialStatuses[cv->battlerAtk].queuedSwitch = QUEUED_SWITCH_OPEN_PARTY_SCREEN;
+    BattleScriptPushAndSet(se->script, BattleScript_EffectHitEscape);
+}
+
+static void HandleSetEffectRapidSpin(struct BattleCalcValues *cv, struct SetEffect *se)
+{
     if (cv->onlyChecking)
         return;
 
-    gSpecialStatuses[cv->battlerAtk].queuedSwitch = QUEUED_SWITCH_OPEN_PARTY_SCREEN;
-    BattleScriptPushAndSet(se->script, BattleScript_EffectHitEscape);
+    if (!IsBattlerTurnDamaged(cv->battlerDef, INCLUDING_SUBSTITUTES))
+        return;
+
+    if (!IsBattlerAlive(cv->battlerAtk) && GetConfig(B_FAINT_MOVE_EFFECT_TIMING) < GEN_CHAMPIONS)
+        return;
+
+    BattleScriptPushAndSet(se->script, BattleScript_RapidSpinAway);
 }
 
 static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct SetEffect *se) =
@@ -4562,6 +4576,7 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_STEAL_ITEM] = HandleSetEffectStealItem,
     [MOVE_EFFECT_FELL_STINGER] = HandleSetEffectFellStinger,
     [MOVE_EFFECT_HIT_ESCAPE] = HandleSetEffectHitEscape,
+    [MOVE_EFFECT_RAPID_SPIN] = HandleSetEffectRapidSpin,
     [MOVE_EFFECT_SUN] = HandleSetEffectWeather,
     [MOVE_EFFECT_RAIN] = HandleSetEffectWeather,
     [MOVE_EFFECT_SANDSTORM] = HandleSetEffectWeather,
@@ -4621,7 +4636,7 @@ static bool32 ShouldTryToApplyEffect(struct BattleCalcValues *cv, struct SetEffe
     if (cv->isStatusMove)
         return TRUE;
 
-    if (!se->primary && !affectsUser && IsMoveEffectBlockedByTarget(cv->abilities[se->effectBattler]))
+    if (!se->primary && !affectsUser && IsMoveEffectBlockedByTarget(se->effectBattler, cv->abilities[se->effectBattler], cv->holdEffects[se->effectBattler]))
         return FALSE;
 
     if (!se->primary
@@ -4701,6 +4716,7 @@ static inline bool32 IgnoreTargetingForMoveEffect(enum MoveEffect moveEffect) //
     case MOVE_EFFECT_KNOCK_OFF:
     case MOVE_EFFECT_REMOVE_TERRAIN:
     case MOVE_EFFECT_STEAL_ITEM:
+    case MOVE_EFFECT_RAPID_SPIN:
         return TRUE;
     default:
         return FALSE;

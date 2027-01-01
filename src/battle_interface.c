@@ -2599,7 +2599,7 @@ static void PrintBattlerOnAbilityPopUp(enum BattlerId battler, u8 spriteId1, u8 
     lastChar = gStringVar1[totalChar - 1];
     StringAppend(gStringVar1, COMPOUND_STRING("'"));
     if (lastChar != CHAR_S && lastChar != CHAR_s)
-        StringAppend(gStringVar1, COMPOUND_STRING("s"));
+        StringAppend(gStringVar1, COMPOUND_STRING("[s]"));
 
     u32 x;
     u32 y = 0;
@@ -2658,7 +2658,7 @@ void CreateAbilityPopUp(enum BattlerId battler, enum Ability ability, bool32 isD
     if (gBattleScripting.abilityPopupOverwrite)
         ability = gBattleScripting.abilityPopupOverwrite;
 
-    if (gTestRunnerEnabled)
+    if (TESTING)
     {
         TestRunner_Battle_RecordAbilityPopUp(battler, ability);
         if (gTestRunnerHeadless)
@@ -2816,7 +2816,7 @@ void CreateItemPopUp(enum BattlerId battler)
     struct SpriteTemplate template;
     const s16 (*coords)[2];
 
-    if (gTestRunnerEnabled)
+    if (TESTING)
     {
         TestRunner_Battle_RecordItemPopUp(battler, gLastUsedItem);
         if (gTestRunnerHeadless)

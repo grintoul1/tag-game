@@ -607,11 +607,15 @@ static enum CancelerResult CancelerCallSubmove(struct BattleCalcValues *cv)
 
     if (calledMove != MOVE_NONE)
     {
+        gBattleStruct->baseMove = calledMove;
         if (GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE && !IsBattleMoveStatus(calledMove))
+        {
             calledMove = GetTypeBasedZMove(calledMove);
+        }
         if (cv->moveEffect == EFFECT_COPYCAT && IsMaxMove(calledMove))
+        {
             calledMove = gBattleStruct->lastUsedBaseMove;
-
+        }
         gBattleStruct->submoveAnnouncement = SUBMOVE_SUCCESS;
         gCalledMove = calledMove;
         if (GetBattlerMoveTargetType(cv->battlerAtk, cv->move) == TARGET_DEPENDS) // originally using a move without a set target
@@ -2509,7 +2513,7 @@ static enum CancelerResult CancelerSubstitute(struct BattleCalcValues *cv)
 
     for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
     {
-        if (ShouldSkipFailureCheckOnBattler(cv->battlerDef))
+        if (ShouldSkipFailureCheckOnBattler(battler))
             continue;
 
         if (IsSubstituteProtected(cv->battlerAtk, battler, cv->abilities[cv->battlerAtk], cv->move))
@@ -2996,6 +3000,7 @@ static enum CancelerResult CancelerMoveAnimation(struct BattleCalcValues *cv)
 
     BtlController_EmitMoveAnimation(
         cv->battlerAtk,
+        cv->battlerDef,
         B_COMM_TO_CONTROLLER,
         cv->move,
         gBattleScripting.animTurn,
@@ -3079,19 +3084,13 @@ static enum CancelerResult CancelerEffectivenessSound(struct BattleCalcValues *c
     {
     case MOVE_RESULT_SUPER_EFFECTIVE:
     case MOVE_RESULT_EXTREMELY_EFFECTIVE:
-        #if TESTING
-        if (gTestRunnerEnabled)
-            TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_SUPER_EFFECTIVE);
-        #endif
+        TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_SUPER_EFFECTIVE);
         BtlController_EmitPlaySE(gBattlerTarget, B_COMM_TO_CONTROLLER, SE_SUPER_EFFECTIVE);
         MarkBattlerForControllerExec(gBattlerTarget);
         break;
     case MOVE_RESULT_NOT_VERY_EFFECTIVE:
     case MOVE_RESULT_MOSTLY_INEFFECTIVE:
-        #if TESTING
-        if (gTestRunnerEnabled)
-            TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_NOT_EFFECTIVE);
-        #endif
+        TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_NOT_EFFECTIVE);
         BtlController_EmitPlaySE(gBattlerTarget, B_COMM_TO_CONTROLLER, SE_NOT_EFFECTIVE);
         MarkBattlerForControllerExec(gBattlerTarget);
         break;
@@ -3105,28 +3104,19 @@ static enum CancelerResult CancelerEffectivenessSound(struct BattleCalcValues *c
     default:
         if (moveResultFlags & MOVE_RESULT_HIGH_EFFECTIVENESS)
         {
-            #if TESTING
-            if (gTestRunnerEnabled)
-                TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_SUPER_EFFECTIVE);
-            #endif
+            TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_SUPER_EFFECTIVE);
             BtlController_EmitPlaySE(gBattlerTarget, B_COMM_TO_CONTROLLER, SE_SUPER_EFFECTIVE);
             MarkBattlerForControllerExec(gBattlerTarget);
         }
         else if (moveResultFlags & MOVE_RESULT_LOW_EFFECTIVENESS)
         {
-            #if TESTING
-            if (gTestRunnerEnabled)
-                TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_NOT_EFFECTIVE);
-            #endif
+            TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_NOT_EFFECTIVE);
             BtlController_EmitPlaySE(gBattlerTarget, B_COMM_TO_CONTROLLER, SE_NOT_EFFECTIVE);
             MarkBattlerForControllerExec(gBattlerTarget);
         }
         else if (!(moveResultFlags & (MOVE_RESULT_DOESNT_AFFECT_FOE | MOVE_RESULT_FAILED)))
         {
-            #if TESTING
-            if (gTestRunnerEnabled)
-                TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_EFFECTIVE);
-            #endif
+            TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_EFFECTIVE);
             BtlController_EmitPlaySE(gBattlerTarget, B_COMM_TO_CONTROLLER, SE_EFFECTIVE);
             MarkBattlerForControllerExec(gBattlerTarget);
         }
@@ -3193,13 +3183,6 @@ static bool32 TryMoveDamageUpdate(struct BattleCalcValues *cv)
             TestRunner_Battle_RecordSubHit(cv->battlerDef, gBattleMons[cv->battlerDef].volatiles.substituteHP, TRUE);
             gBattleStruct->moveDamage[cv->battlerDef] = gBattleMons[cv->battlerDef].volatiles.substituteHP;
             gBattleMons[cv->battlerDef].volatiles.substituteHP = 0;
-        }
-        // check substitute fading
-        if (gBattleMons[cv->battlerDef].volatiles.substituteHP == 0)
-        {
-            gBattleScripting.battler = cv->battlerDef;
-            BattleScriptCall(BattleScript_SubstituteFade);
-            return TRUE;
         }
         return FALSE;
     }
@@ -4377,7 +4360,7 @@ static enum MoveEndResult MoveEndDamagedEffectsBlock(struct BattleCalcValues *cv
                 break;
             case DAMAGED_EFFECTS_BLOCK_BEAK_BLAST:
                 if (IsBattlerUsingBeakBlast(battlerDef)
-                 && IsMoveMakingContact(cv->battlerAtk, battlerDef, cv->abilities[cv->battlerAtk], cv->holdEffects[cv->battlerAtk], cv->move)
+                 && !CanBattlerAvoidContactEffects(cv->battlerAtk, battlerDef, cv->abilities[cv->battlerAtk], cv->holdEffects[cv->battlerAtk], cv->move)
                  && CanBeBurned(cv->battlerAtk, cv->battlerAtk, cv->abilities[cv->battlerAtk]))
                 {
                     gBattleMons[cv->battlerAtk].status1 = STATUS1_BURN;
@@ -4639,7 +4622,15 @@ static enum MoveEndResult MoveEndUpdateLastMoves(struct BattleCalcValues *cv)
         {
             if (!gSpecialStatuses[cv->battlerAtk].dancerUsedMove)
             {
-                gLastMoves[cv->battlerAtk] = gChosenMove;
+                enum Move chosenMoveByPosition = GetBattlerChosenMove(cv->battlerAtk);
+                if (MoveHasAdditionalEffectSelf(chosenMoveByPosition, MOVE_EFFECT_SNATCH))
+                {
+                    gLastMoves[cv->battlerAtk] = chosenMoveByPosition;
+                }
+                else
+                {
+                    gLastMoves[cv->battlerAtk] = gChosenMove;
+                }
                 gLastResultingMoves[cv->battlerAtk] = cv->move;
                 gLastUsedMoveType[cv->battlerAtk] = GetBattleMoveType(cv->move);
             }
@@ -4658,14 +4649,11 @@ static enum MoveEndResult MoveEndUpdateLastMoves(struct BattleCalcValues *cv)
              && !gSpecialStatuses[cv->battlerAtk].dancerUsedMove)
             {
                 gLastUsedMove = cv->move;
-                if (IsMaxMove(cv->move))
-                    gBattleStruct->lastUsedBaseMove = gBattleStruct->baseMoves[cv->battlerAtk];
+                gBattleStruct->lastUsedBaseMove = gBattleStruct->baseMoves[cv->battlerAtk];
             }
 
             if (cv->battlerAtk == battlerDef || IsBattlerMoveResultSet(battlerDef, MOVE_RESULT_NOT_TARGETED))
                 continue;
-
-            gLastHitBy[cv->battlerDef] = cv->battlerAtk; // Used by switch AI only
 
             if (!gBattleStruct->unableToUseMove && !IsBattlerUnaffectedByMove(battlerDef))
             {
@@ -4959,7 +4947,7 @@ static enum MoveEndResult MoveEndFirstMoveBlock(struct BattleCalcValues *cv)
     while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
     {
         enum BattlerId battlerDef = gEffectBattler = GetTargetBySlot(cv->battlerAtk, gBattleStruct->eventState.moveEndBattler);
-        
+
         u32 numAdditionalEffects = GetMoveAdditionalEffectCount(cv->move);
 
         if (numAdditionalEffects > gBattleStruct->additionalEffectsCounter)
@@ -5043,15 +5031,6 @@ static enum MoveEndResult MoveEndFirstMoveBlock(struct BattleCalcValues *cv)
             }
             TryUpdateEvolutionTracker(IF_RECOIL_DAMAGE_GE, gBattleStruct->passiveHpUpdate[cv->battlerAtk], MOVE_NONE);
             BattleScriptCall(BattleScript_MoveEffectRecoil);
-            result = MOVEEND_RESULT_RUN_SCRIPT;
-        }
-        break;
-    case EFFECT_RAPID_SPIN:
-        if (GetConfig(B_SPEED_BUFFING_RAPID_SPIN) == GEN_8
-         && IsAnyTargetTurnDamaged(cv->battlerAtk, INCLUDING_SUBSTITUTES)
-         && IsBattlerAlive(cv->battlerAtk))
-        {
-            BattleScriptCall(BattleScript_RapidSpinAway);
             result = MOVEEND_RESULT_RUN_SCRIPT;
         }
         break;
@@ -5156,17 +5135,6 @@ static enum MoveEndResult MoveEndSecondMoveBlock(struct BattleCalcValues *cv)
                     if (gBattlescriptCurrInstr != moveEndScript)
                         return MOVEEND_RESULT_RUN_SCRIPT;
                 }
-            }
-            break;
-        case EFFECT_RAPID_SPIN:
-            if (GetConfig(B_SPEED_BUFFING_RAPID_SPIN) != GEN_8
-             && IsBattlerTurnDamaged(battlerDef, INCLUDING_SUBSTITUTES))
-            {
-                if (!IsBattlerAlive(cv->battlerAtk) && GetConfig(B_FAINT_MOVE_EFFECT_TIMING) < GEN_CHAMPIONS)
-                    break;
-
-                BattleScriptCall(BattleScript_RapidSpinAway);
-                return MOVEEND_RESULT_RUN_SCRIPT;
             }
             break;
         case EFFECT_DEFOG:
@@ -5375,7 +5343,7 @@ static enum MoveEndResult MoveEndPledgeComboEffectBlock(struct BattleCalcValues 
     while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
     {
         enum BattlerId battlerDef = gEffectBattler = GetTargetBySlot(cv->battlerAtk, gBattleStruct->eventState.moveEndBattler);
-        
+
         u32 numAdditionalEffects = GetMoveAdditionalEffectCount(cv->move);
 
         if (numAdditionalEffects > gBattleStruct->additionalEffectsCounter)
@@ -5534,7 +5502,7 @@ static enum MoveEndResult MoveEndMoveSwitchUser(struct BattleCalcValues *cv)
     while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
     {
         enum BattlerId battlerDef = gEffectBattler = GetTargetBySlot(cv->battlerAtk, gBattleStruct->eventState.moveEndBattler);
-        
+
         u32 numAdditionalEffects = GetMoveAdditionalEffectCount(cv->move);
 
         if (numAdditionalEffects > gBattleStruct->additionalEffectsCounter)
@@ -5778,7 +5746,7 @@ static enum MoveEndResult MoveEndThirdMoveBlock(struct BattleCalcValues *cv)
     while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
     {
         enum BattlerId battlerDef = gEffectBattler = GetTargetBySlot(cv->battlerAtk, gBattleStruct->eventState.moveEndBattler);
-        
+
         u32 numAdditionalEffects = GetMoveAdditionalEffectCount(cv->move);
 
         if (numAdditionalEffects > gBattleStruct->additionalEffectsCounter)
@@ -6446,9 +6414,10 @@ static enum MoveResult StatChangeBeforeChange(struct BattleCalcValues *cv)
         }
         break;
     case EFFECT_TAKE_HEART:
-        if (WillAnyStatChange() || gBattleMons[cv->battlerAtk].status1 != 0)
+        if (gBattleMons[cv->battlerAtk].status1 != 0)
         {
             u32 status = gBattleMons[cv->battlerAtk].status1;
+
             if (status & STATUS1_SLEEP)
                 TryDeactivateSleepClause(cv->battlerAtk, gBattlerPartyIndexes[cv->battlerAtk]);
 
@@ -6466,10 +6435,15 @@ static enum MoveResult StatChangeBeforeChange(struct BattleCalcValues *cv)
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FROSTBITE;
 
             gBattleScripting.battler = cv->battlerAtk;
-            gBattleMons[gBattlerAttacker].status1 = 0;
+            gBattleMons[cv->battlerAtk].status1 = 0;
             BtlController_EmitSetMonData(cv->battlerAtk, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0, sizeof(gBattleMons[cv->battlerAtk].status1), &gBattleMons[cv->battlerAtk].status1);
             MarkBattlerForControllerExec(cv->battlerAtk);
             BattleScriptCall(BattleScript_TakeHeart);
+            return MOVE_RESULT_RUN_SCRIPT_INCREMENT;
+        }
+        else if (WillAnyStatChange())
+        {
+            BattleScriptCall(BattleScript_PlayMoveAnim);
             return MOVE_RESULT_RUN_SCRIPT_INCREMENT;
         }
         break;

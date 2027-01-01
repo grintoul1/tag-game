@@ -516,6 +516,7 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
     {
         .onSwitchIn = TRUE,
         .onEffect = TRUE,
+        .onTerrain = TRUE,
     },
 
     [HOLD_EFFECT_ADRENALINE_ORB] =
@@ -542,6 +543,7 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
     {
         .onSwitchIn = TRUE,
         .onEffect = TRUE,
+        .onTrickRoom = TRUE,
     },
 
     [HOLD_EFFECT_BLUNDER_POLICY] =

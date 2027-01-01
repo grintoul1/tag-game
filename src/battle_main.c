@@ -189,7 +189,6 @@ EWRAM_DATA u16 gLastUsedMoveType[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u16 gLastResultingMoves[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u16 gLockedMoves[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u16 gLastUsedMove = 0;
-EWRAM_DATA u8 gLastHitBy[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u32 gHitMarker = 0;
 EWRAM_DATA u8 gBideTarget[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u32 gSideStatuses[NUM_BATTLE_SIDES] = {0};
@@ -386,56 +385,56 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_SUSPICIOUS_GRUNT_MAGMA_F] = { _("Suspicious Grunt"), 15, BALL_ULTRA },
     [TRAINER_CLASS_SUSPICIOUS_GRUNTS_MAGMA] = { _("Suspicious Grunts"), 15, BALL_ULTRA },
 
-    [TRAINER_CLASS_YOUNGSTER_FRLG] =       { _("YOUNGSTER"), 4 },
-    [TRAINER_CLASS_BUG_CATCHER_FRLG] =     { _("BUG CATCHER"), 3 },
-    [TRAINER_CLASS_LASS_FRLG] =            { _("LASS"), 4 },
-    [TRAINER_CLASS_SAILOR_FRLG] =          { _("SAILOR"), 8 },
-    [TRAINER_CLASS_CAMPER_FRLG] =          { _("CAMPER"), 5 },
-    [TRAINER_CLASS_PICNICKER_FRLG] =       { _("PICNICKER"), 5 },
-    [TRAINER_CLASS_POKEMANIAC_FRLG] =      { _("POKéMANIAC"), 12 },
-    [TRAINER_CLASS_SUPER_NERD_FRLG] =      { _("SUPER NERD"), 6 },
-    [TRAINER_CLASS_HIKER_FRLG] =           { _("HIKER"), 9 },
-    [TRAINER_CLASS_BIKER_FRLG] =           { _("BIKER"), 5 },
-    [TRAINER_CLASS_BURGLAR_FRLG] =         { _("BURGLAR"), 22 },
-    [TRAINER_CLASS_ENGINEER_FRLG] =        { _("ENGINEER"), 12 },
-    [TRAINER_CLASS_FISHERMAN_FRLG] =       { _("FISHERMAN"), 9, B_TRAINER_CLASS_POKE_BALLS >= GEN_8 ? BALL_DIVE : BALL_LURE },
-    [TRAINER_CLASS_SWIMMER_M_FRLG] =       { _("SWIMMER♂"), 1 },
-    [TRAINER_CLASS_CUE_BALL_FRLG] =        { _("CUE BALL"), 6 },
-    [TRAINER_CLASS_GAMER_FRLG] =           { _("GAMER"), 18 },
-    [TRAINER_CLASS_BEAUTY_FRLG] =          { _("BEAUTY"), 18 },
-    [TRAINER_CLASS_SWIMMER_F_FRLG] =       { _("SWIMMER♀"), 1, BALL_DIVE },
-    [TRAINER_CLASS_PSYCHIC_FRLG] =         { _("PSYCHIC"), 5 },
-    [TRAINER_CLASS_ROCKER_FRLG] =          { _("ROCKER"), 6 },
-    [TRAINER_CLASS_JUGGLER_FRLG] =         { _("JUGGLER"), 10 },
-    [TRAINER_CLASS_TAMER_FRLG] =           { _("TAMER"), 10 },
-    [TRAINER_CLASS_BIRD_KEEPER_FRLG] =     { _("BIRD KEEPER"), 6 },
-    [TRAINER_CLASS_BLACK_BELT_FRLG] =      { _("BLACK BELT"), 6, BALL_ULTRA },
-    [TRAINER_CLASS_RIVAL_EARLY_FRLG] =     { _("RIVAL"), 4 },
-    [TRAINER_CLASS_SCIENTIST_FRLG] =       { _("SCIENTIST"), 12 },
-    [TRAINER_CLASS_BOSS_FRLG] =            { _("BOSS"), 25 },
-    [TRAINER_CLASS_LEADER_FRLG] =          { _("LEADER"), 25 },
-    [TRAINER_CLASS_TEAM_ROCKET_FRLG] =     { _("TEAM ROCKET"), 8 },
-    [TRAINER_CLASS_COOLTRAINER_FRLG] =     { _("COOLTRAINER"), 9, BALL_ULTRA },
-    [TRAINER_CLASS_ELITE_FOUR_FRLG] =      { _("ELITE FOUR"), 25, BALL_ULTRA },
-    [TRAINER_CLASS_GENTLEMAN_FRLG] =       { _("GENTLEMAN"), 18, BALL_LUXURY },
-    [TRAINER_CLASS_RIVAL_LATE_FRLG] =      { _("RIVAL"), 9 },
-    [TRAINER_CLASS_CHAMPION_FRLG] =        { _("CHAMPION"), 25 },
-    [TRAINER_CLASS_CHANNELER_FRLG] =       { _("CHANNELER"), 8 },
-    [TRAINER_CLASS_TWINS_FRLG] =           { _("TWINS"), 3 },
-    [TRAINER_CLASS_COOL_COUPLE_FRLG] =     { _("COOL COUPLE"), 6 },
-    [TRAINER_CLASS_YOUNG_COUPLE_FRLG] =    { _("YOUNG COUPLE"), 7 },
-    [TRAINER_CLASS_CRUSH_KIN_FRLG] =       { _("CRUSH KIN"), 6 },
-    [TRAINER_CLASS_SIS_AND_BRO_FRLG] =     { _("SIS AND BRO"), 1 },
-    [TRAINER_CLASS_PKMN_PROF_FRLG] =       { _("{PKMN} PROF."), 25 },
-    [TRAINER_CLASS_PLAYER_FRLG] =          { _("{PKMN} TRAINER"), 1 },
-    [TRAINER_CLASS_CRUSH_GIRL_FRLG] =      { _("CRUSH GIRL"), 6 },
-    [TRAINER_CLASS_TUBER_FRLG] =           { _("TUBER"), 1 },
-    [TRAINER_CLASS_PKMN_BREEDER_FRLG] =    { _("{PKMN} BREEDER"), 7, B_TRAINER_CLASS_POKE_BALLS >= GEN_8 ? BALL_HEAL : BALL_FRIEND },
-    [TRAINER_CLASS_PKMN_RANGER_FRLG] =     { _("{PKMN} RANGER"), 9 },
-    [TRAINER_CLASS_AROMA_LADY_FRLG] =      { _("AROMA LADY"), 7 },
-    [TRAINER_CLASS_RUIN_MANIAC_FRLG] =     { _("RUIN MANIAC"), 12 },
-    [TRAINER_CLASS_LADY_FRLG] =            { _("LADY"), 50 },
-    [TRAINER_CLASS_PAINTER_FRLG] =         { _("PAINTER"), 4 },
+    [TRAINER_CLASS_YOUNGSTER_FRLG] =       { _("[Youngster]"), 4 },
+    [TRAINER_CLASS_BUG_CATCHER_FRLG] =     { _("[Bug Catcher]"), 3 },
+    [TRAINER_CLASS_LASS_FRLG] =            { _("[Lass]"), 4 },
+    [TRAINER_CLASS_SAILOR_FRLG] =          { _("[Sailor]"), 8 },
+    [TRAINER_CLASS_CAMPER_FRLG] =          { _("[Camper]"), 5 },
+    [TRAINER_CLASS_PICNICKER_FRLG] =       { _("[Picnicker]"), 5 },
+    [TRAINER_CLASS_POKEMANIAC_FRLG] =      { _("[Pokémaniac]"), 12 },
+    [TRAINER_CLASS_SUPER_NERD_FRLG] =      { _("[Super Nerd]"), 6 },
+    [TRAINER_CLASS_HIKER_FRLG] =           { _("[Hiker]"), 9 },
+    [TRAINER_CLASS_BIKER_FRLG] =           { _("[Biker]"), 5 },
+    [TRAINER_CLASS_BURGLAR_FRLG] =         { _("[Burglar]"), 22 },
+    [TRAINER_CLASS_ENGINEER_FRLG] =        { _("[Engineer]"), 12 },
+    [TRAINER_CLASS_FISHERMAN_FRLG] =       { _("[Fisherman]"), 9, B_TRAINER_CLASS_POKE_BALLS >= GEN_8 ? BALL_DIVE : BALL_LURE },
+    [TRAINER_CLASS_SWIMMER_M_FRLG] =       { _("[Swimmer♂]"), 1 },
+    [TRAINER_CLASS_CUE_BALL_FRLG] =        { _("[Cue Ball]"), 6 },
+    [TRAINER_CLASS_GAMER_FRLG] =           { _("[Gamer]"), 18 },
+    [TRAINER_CLASS_BEAUTY_FRLG] =          { _("[Beauty]"), 18 },
+    [TRAINER_CLASS_SWIMMER_F_FRLG] =       { _("[Swimmer♀]"), 1, BALL_DIVE },
+    [TRAINER_CLASS_PSYCHIC_FRLG] =         { _("[Psychic]"), 5 },
+    [TRAINER_CLASS_ROCKER_FRLG] =          { _("[Rocker]"), 6 },
+    [TRAINER_CLASS_JUGGLER_FRLG] =         { _("[Juggler]"), 10 },
+    [TRAINER_CLASS_TAMER_FRLG] =           { _("[Tamer]"), 10 },
+    [TRAINER_CLASS_BIRD_KEEPER_FRLG] =     { _("[Bird Keeper]"), 6 },
+    [TRAINER_CLASS_BLACK_BELT_FRLG] =      { _("[Black Belt]"), 6, BALL_ULTRA },
+    [TRAINER_CLASS_RIVAL_EARLY_FRLG] =     { _("[Rival]"), 4 },
+    [TRAINER_CLASS_SCIENTIST_FRLG] =       { _("[Scientist]"), 12 },
+    [TRAINER_CLASS_BOSS_FRLG] =            { _("[Boss]"), 25 },
+    [TRAINER_CLASS_LEADER_FRLG] =          { _("[Leader]"), 25 },
+    [TRAINER_CLASS_TEAM_ROCKET_FRLG] =     { _("[Team Rocker]"), 8 },
+    [TRAINER_CLASS_COOLTRAINER_FRLG] =     { _("[Cooltrainer]"), 9, BALL_ULTRA },
+    [TRAINER_CLASS_ELITE_FOUR_FRLG] =      { _("[Elite Four]"), 25, BALL_ULTRA },
+    [TRAINER_CLASS_GENTLEMAN_FRLG] =       { _("[Gentleman]"), 18, BALL_LUXURY },
+    [TRAINER_CLASS_RIVAL_LATE_FRLG] =      { _("[Rival]"), 9 },
+    [TRAINER_CLASS_CHAMPION_FRLG] =        { _("[Champion]"), 25 },
+    [TRAINER_CLASS_CHANNELER_FRLG] =       { _("[Channeler]"), 8 },
+    [TRAINER_CLASS_TWINS_FRLG] =           { _("[Twins]"), 3 },
+    [TRAINER_CLASS_COOL_COUPLE_FRLG] =     { _("[Cool Couple]"), 6 },
+    [TRAINER_CLASS_YOUNG_COUPLE_FRLG] =    { _("[Young Couple]"), 7 },
+    [TRAINER_CLASS_CRUSH_KIN_FRLG] =       { _("[Crush King]"), 6 },
+    [TRAINER_CLASS_SIS_AND_BRO_FRLG] =     { _("[Sis and Bro]"), 1 },
+    [TRAINER_CLASS_PKMN_PROF_FRLG] =       { _("{PKMN} [Prof.]"), 25 },
+    [TRAINER_CLASS_PLAYER_FRLG] =          { _("{PKMN} [Trainer]"), 1 },
+    [TRAINER_CLASS_CRUSH_GIRL_FRLG] =      { _("[Crush Girl]"), 6 },
+    [TRAINER_CLASS_TUBER_FRLG] =           { _("[Tuber]"), 1 },
+    [TRAINER_CLASS_PKMN_BREEDER_FRLG] =    { _("{PKMN} [Breeder]"), 7, B_TRAINER_CLASS_POKE_BALLS >= GEN_8 ? BALL_HEAL : BALL_FRIEND },
+    [TRAINER_CLASS_PKMN_RANGER_FRLG] =     { _("{PKMN} [Ranger]"), 9 },
+    [TRAINER_CLASS_AROMA_LADY_FRLG] =      { _("[Aroma Lady]"), 7 },
+    [TRAINER_CLASS_RUIN_MANIAC_FRLG] =     { _("[Ruin Maniac]"), 12 },
+    [TRAINER_CLASS_LADY_FRLG] =            { _("[Lady]"), 50 },
+    [TRAINER_CLASS_PAINTER_FRLG] =         { _("[Painter]"), 4 },
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =
@@ -1798,7 +1797,7 @@ void CB2_QuitRecordedBattle(void)
     {
         m4aMPlayStop(&gMPlayInfo_SE1);
         m4aMPlayStop(&gMPlayInfo_SE2);
-        if (gTestRunnerEnabled)
+        if (TESTING)
         {
             // Clean up potentially-leaking tasks.
             // I think these leak when the battle ends soon after a
@@ -2778,9 +2777,8 @@ static void ClearSetBScriptingStruct(void)
 
     gBattleScripting.windowsType = temp;
     gBattleScripting.battleStyle = gSaveBlock2Ptr->optionsBattleStyle;
-    #if TESTING
-    gBattleScripting.battleStyle = OPTIONS_BATTLE_STYLE_SET;
-    #endif
+    if (TESTING)
+        gBattleScripting.battleStyle = OPTIONS_BATTLE_STYLE_SET;
     gBattleScripting.expOnCatch = (GetConfig(B_EXP_CATCH) >= GEN_6);
     gBattleScripting.specialTrainerBattleType = specialBattleType;
 }
@@ -2807,7 +2805,6 @@ static void BattleStartClearSetData(void)
         gLastHitByType[i] = 0;
         gLastUsedMoveType[i] = 0;
         gLastResultingMoves[i] = MOVE_NONE;
-        gLastHitBy[i] = 0xFF;
         gLockedMoves[i] = MOVE_NONE;
         gLastPrintedMoves[i] = MOVE_NONE;
         gSelectionBattleScripts[i] = NULL;
@@ -2948,7 +2945,6 @@ static void ClearSetDataOnLeave(enum BattlerId battlerLeavingField)
     gLastUsedMoveType[battlerLeavingField] = 0;
     gLastResultingMoves[battlerLeavingField] = MOVE_NONE;
     gLastPrintedMoves[battlerLeavingField] = MOVE_NONE;
-    gLastHitBy[battlerLeavingField] = 0xFF;
 
     for (u32 side = 0; side < NUM_BATTLE_SIDES; side++)
     {
@@ -3073,13 +3069,10 @@ void SwitchInClearSetData(enum BattlerId battlerLeavingField, struct Volatiles *
 
     // Allow for illegal abilities within tests.
     #if TESTING
-    if (gTestRunnerEnabled)
-    {
-        enum BattleTrainer trainer = GetBattlerTrainer(battlerLeavingField);
-        enum PartySlot partyIndex = gBattlerPartyIndexes[battlerLeavingField];
-        if (TestRunner_Battle_GetForcedAbility(trainer, partyIndex))
-            gBattleMons[battlerLeavingField].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
-    }
+    enum BattleTrainer trainer = GetBattlerTrainer(battlerLeavingField);
+    enum PartySlot partyIndex = gBattlerPartyIndexes[battlerLeavingField];
+    if (TestRunner_Battle_GetForcedAbility(trainer, partyIndex))
+        gBattleMons[battlerLeavingField].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
     #endif // TESTING
 
     Ai_UpdateSwitchInData(battlerLeavingField);
@@ -3185,13 +3178,10 @@ static void DoBattleIntro(void)
                 for (i = 0; i < NUM_BATTLE_STATS; i++)
                     gBattleMons[battler].statStages[i] = DEFAULT_STAT_STAGE;
                 #if TESTING
-                if (gTestRunnerEnabled)
-                {
-                    enum BattleTrainer trainer = GetBattlerTrainer(battler);
-                    enum PartySlot partyIndex = gBattlerPartyIndexes[battler];
-                    if (TestRunner_Battle_GetForcedAbility(trainer, partyIndex))
-                        gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
-                }
+                enum BattleTrainer trainer = GetBattlerTrainer(battler);
+                enum PartySlot partyIndex = gBattlerPartyIndexes[battler];
+                if (TestRunner_Battle_GetForcedAbility(trainer, partyIndex))
+                    gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
                 #endif
             }
 
@@ -3497,15 +3487,12 @@ static void TryDoEventsBeforeFirstTurn(void)
 
         // Allow for illegal abilities within tests.
         #if TESTING
-        if (gTestRunnerEnabled)
+        for (enum BattlerId battler = 0; battler < gBattlersCount; ++battler)
         {
-            for (enum BattlerId battler = 0; battler < gBattlersCount; ++battler)
-            {
-                enum BattleTrainer trainer = GetBattlerTrainer(battler);
-                enum PartySlot partyIndex = gBattlerPartyIndexes[battler];
-                if (TestRunner_Battle_GetForcedAbility(trainer, partyIndex))
-                    gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
-            }
+            enum BattleTrainer trainer = GetBattlerTrainer(battler);
+            enum PartySlot partyIndex = gBattlerPartyIndexes[battler];
+            if (TestRunner_Battle_GetForcedAbility(trainer, partyIndex))
+                gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
         }
         #endif // TESTING
 
@@ -3934,7 +3921,7 @@ static void HandleTurnActionSelectionState(void)
                     {
                         gBattleStruct->chosenMovePositions[battler] = gBattleMons[battler].volatiles.encoredMovePos;
                         gBattleCommunication[battler] = STATE_WAIT_ACTION_CONFIRMED_STANDBY;
-                        if (gTestRunnerEnabled)
+                        if (TESTING)
                         {
                             UNUSED enum Gimmick gimmick = GIMMICK_NONE;
                             if (gBattleResources->bufferB[battler][2] & RET_GIMMICK)
@@ -3981,7 +3968,7 @@ static void HandleTurnActionSelectionState(void)
                                             | BATTLE_TYPE_FRONTIER_NO_PYRAMID
                                             | BATTLE_TYPE_EREADER_TRAINER
                                             | BATTLE_TYPE_RECORDED_LINK)
-                                            && !gTestRunnerEnabled)
+                                            && !TESTING)
                                             // Or if currently held by Sky Drop
                                             || gBattleMons[battler].volatiles.semiInvulnerable == STATE_SKY_DROP_TARGET)
                     {
@@ -4186,9 +4173,10 @@ static void HandleTurnActionSelectionState(void)
                             {
                                 gBattleStruct->baseMoves[battler] = GetBattlerChosenMove(battler);
                             }
+
                             gBattleCommunication[battler]++;
 
-                            if (gTestRunnerEnabled)
+                            if (TESTING)
                             {
                                 UNUSED enum Gimmick gimmick = GIMMICK_NONE;
                                 if (gBattleResources->bufferB[battler][2] & RET_GIMMICK)
@@ -5348,7 +5336,7 @@ static void HandleEndTurn_FinishBattle(void)
                 CalculateMonStats(&gParties[B_TRAINER_PLAYER][i]);
         }
         RecordedBattle_SetPlaybackFinished();
-        if (gTestRunnerEnabled)
+        if (TESTING)
             TestRunner_Battle_AfterLastTurn();
 
         // Set Battle Controllers to BATTLE_CONTROLLER_NONE

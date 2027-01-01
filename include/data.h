@@ -222,6 +222,11 @@ extern const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT];
 extern const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT];
 extern const struct Trainer gBattlePartners[DIFFICULTY_COUNT][PARTNER_COUNT];
 
+#if TESTING
+extern const struct Trainer gTestTrainers[DIFFICULTY_COUNT][TRAINER_TEST_COUNT];
+extern const struct Trainer gTestBattlePartners[DIFFICULTY_COUNT][PARTNER_TEST_COUNT];
+#endif
+
 extern const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT];
 
 extern const u16 gTrainerApproachMusicStyles[TRAINER_ENCOUNTER_MUSIC_COUNT];
@@ -243,8 +248,14 @@ extern const struct FollowerMsgInfo gFollowerPoisonedMessages[];
 
 static inline bool8 IsPartnerTrainerId(u16 trainerId)
 {
+#if TESTING
+    if (trainerId > PARTNER_TEST_START && trainerId - PARTNER_TEST_START < PARTNER_TEST_COUNT)
+        return TRUE;
+#endif
+
     if (trainerId > TRAINER_PARTNER(PARTNER_NONE) && trainerId < TRAINER_PARTNER(PARTNER_COUNT))
         return TRUE;
+
     return FALSE;
 }
 
@@ -290,19 +301,36 @@ static inline u16 GetPartnerIdFromTrainerId(u16 trainerId)
 
 static inline const struct Trainer *GetTrainerStructFromId(u16 trainerId)
 {
-    u32 sanitizedTrainerId = 0;
     if (gIsDebugBattle) return GetDebugAiTrainer();
-    sanitizedTrainerId = SanitizeTrainerId(trainerId);
+
+#if TESTING
+    if (trainerId > PARTNER_TEST_START)
+    {
+        enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(trainerId);
+        if (trainerId - PARTNER_TEST_START < PARTNER_TEST_COUNT)
+            return &gTestBattlePartners[difficulty][trainerId - PARTNER_TEST_START];
+        else
+            return &gBattlePartners[DIFFICULTY_NORMAL][PARTNER_NONE];
+    }
+    else if (trainerId > TRAINER_TEST_START)
+    {
+        enum DifficultyLevel difficulty = GetTrainerDifficultyLevel(trainerId);
+        if (trainerId - TRAINER_TEST_START < TRAINER_TEST_COUNT)
+            return &gTestTrainers[difficulty][trainerId - TRAINER_TEST_START];
+        else
+            return &gTrainers[DIFFICULTY_NORMAL][TRAINER_NONE];
+    }
+#endif
 
     if (IsPartnerTrainerId(trainerId))
     {
-        enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(sanitizedTrainerId);
-        return &gBattlePartners[difficulty][sanitizedTrainerId - TRAINER_PARTNER(PARTNER_NONE)];
+        enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(trainerId);
+        return &gBattlePartners[difficulty][trainerId - TRAINER_PARTNER(PARTNER_NONE)];
     }
     else
     {
-        enum DifficultyLevel difficulty = GetTrainerDifficultyLevel(sanitizedTrainerId);
-        return &gTrainers[difficulty][sanitizedTrainerId];
+        enum DifficultyLevel difficulty = GetTrainerDifficultyLevel(trainerId);
+        return &gTrainers[difficulty][SanitizeTrainerId(trainerId)];
     }
 }
 

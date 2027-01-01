@@ -1031,9 +1031,8 @@
 	callnative BS_ApplyTerastallization
 	.endm
 
-	.macro trywindriderpower battler:req, failInstr:req
+	.macro trywindriderpower failInstr:req
 	callnative BS_TryWindRiderPower
-	.byte \battler
 	.4byte \failInstr
 	.endm
 
@@ -1397,9 +1396,11 @@
 	.byte \battler
 	.endm
 
-	.macro playmoveanimation move:req
+	.macro playmoveanimation move:req, attacker=BS_ATTACKER, target=BS_TARGET
 	callnative BS_PlayMoveAnimation
 	.2byte \move
+	.byte \attacker
+	.byte \target
 	.endm
 
 	.macro setluckychant failInstr:req
@@ -1435,12 +1436,6 @@
 	.4byte \jumpInstr
 	.endm
 
-	.macro trypsychoshift failInstr:req sleepClauseFailInstr:req
-	callnative BS_TryPsychoShift
-	.4byte \failInstr
-	.4byte \sleepClauseFailInstr
-	.endm
-
 	.macro curestatus battler:req
 	callnative BS_CureStatus
 	.byte \battler
@@ -1465,10 +1460,8 @@
 	callnative BS_ActivateItemEffects
 	.endm
 
-	.macro tryroomservice battler:req, failInstr:req
+	.macro tryroomservice
 	callnative BS_TryRoomService
-	.byte \battler
-	.4byte \failInstr
 	.endm
 
 	.macro tryterrainseed battler:req, failInstr:req

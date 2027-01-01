@@ -15,7 +15,7 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_GIMMICK: AI will tera if it enables a ko")
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_SEED_BOMB, gimmick: GIMMICK_TERA); SEND_OUT(player, 1); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet terastallized into the Grass type!");
+        MESSAGE("The opposing Wobbuffet Terastallized into the Grass type!");
         MESSAGE("Wobbuffet fainted!");
     }
 }
@@ -33,7 +33,7 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_GIMMICK: AI will not tera if it gets outspe
     } WHEN {
         TURN {}
     } SCENE {
-        NOT MESSAGE("The opposing Wobbuffet terastallized into the Grass type!");
+        NOT MESSAGE("The opposing Wobbuffet Terastallized into the Grass type!");
     }
 }
 
@@ -49,7 +49,7 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_GIMMICK: AI will not tera if it gets ko'd b
     } WHEN {
         TURN {  }
     } SCENE {
-        NOT MESSAGE("The opposing Wobbuffet terastallized into the Grass type!");
+        NOT MESSAGE("The opposing Wobbuffet Terastallized into the Grass type!");
     }
 }
 
@@ -67,7 +67,7 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_GIMMICK: AI might tera if it gets saved fro
     } WHEN {
         TURN { MOVE(player, MOVE_SEED_BOMB); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet terastallized into the Fire type!");
+        MESSAGE("The opposing Wobbuffet Terastallized into the Fire type!");
     }
 }
 */
